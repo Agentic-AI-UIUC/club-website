@@ -216,31 +216,51 @@ const ways = [
       error.hidden = false;
     };
 
-    form.addEventListener("submit", (event) => {
-      // system.js blocks an invalid form and says what to fix
-      if (!form.checkValidity()) return;
-      error.hidden = true;
-      if (!navigator.onLine) {
-        event.preventDefault();
-        fail();
-        return;
-      }
-      submitted = true;
-      button.disabled = true;
-      button.setAttribute("aria-busy", "true");
-      button.textContent = "Sending";
-      clearTimeout(timer);
-      timer = window.setTimeout(fail, SEND_TIMEOUT_MS);
-    });
-
-    // Google gives no CORS/response signal; the hidden iframe's load after a submit is the only "it went through" we get.
-    sink.addEventListener("load", () => {
-      if (!submitted) return;
+    const succeed = () => {
       clearTimeout(timer);
       form.hidden = true;
       error.hidden = true;
       done.hidden = false;
       done.querySelector<HTMLElement>(".signup-done__title")?.focus();
+    };
+    // a direct post to Google, used only where /api/signup isn't deployed (a local preview)
+    const postDirect = () => {
+      submitted = true;
+      clearTimeout(timer);
+      timer = window.setTimeout(fail, SEND_TIMEOUT_MS);
+      form.submit();
+    };
+
+    form.addEventListener("submit", async (event) => {
+      // system.js blocks an invalid form and says what to fix
+      if (!form.checkValidity()) return;
+      event.preventDefault();
+      error.hidden = true;
+      if (!navigator.onLine) {
+        fail();
+        return;
+      }
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Sending";
+      try {
+        const res = await fetch("/api/signup", {
+          method: "POST",
+          body: new URLSearchParams([...new FormData(form)].map(([key, value]) => [key, String(value)])),
+          signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+        });
+        if (res.status === 404) return postDirect();
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (data.ok) succeed();
+        else fail();
+      } catch {
+        fail();
+      }
+    });
+
+    // on the direct path, the hidden iframe's load is the only "it went through" Google gives
+    sink.addEventListener("load", () => {
+      if (submitted) succeed();
     });
   }
 </script>
