@@ -35,14 +35,11 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
       <mark>Build AI agents</mark> with other students every week, and ship software for startups backed by
       <mark>Y Combinator and a16z</mark>
     </Fragment>
-    <p class="who">Open to every major. No experience needed.</p>
-    <p class="next">
-      {nextDate ? (
-        <>Next build night: <span class="next__date">{nextDate}, 7 to 9 PM</span></>
-      ) : (
-        <>Build nights return next semester. Dates go up on <a href={links.discord} target="_blank" rel="noopener">the Discord</a>.</>
-      )}
-    </p>
+    <ul class="facts" aria-label="Who can join">
+      <li>Open to every major</li>
+      <li>No experience needed</li>
+    </ul>
+    {nextDate && <p class="next">Next build night: <span class="next__date">{nextDate}, 7 to 9 PM</span></p>}
     <div class="btn-row hero-actions">
       <a class="btn btn--primary btn--xl" href="#join">Join us</a>
       <a class="btn btn--secondary btn--xl" href="/partners">Work with us</a>
@@ -144,12 +141,25 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
     width: auto;
     flex: 0 0 auto;
   }
-  .who {
-    margin: var(--s-3, 12px) 0 0;
-    color: var(--p-muted);
+  .facts {
+    list-style: none;
+    margin: var(--s-5, 24px) 0 var(--s-6, 32px);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2, 8px);
+  }
+  .facts li {
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent);
+    border-radius: 999px;
+    font-size: var(--t-small, 14px);
+  }
+  .facts:has(+ .next) {
+    margin-bottom: 0;
   }
   .next {
-    margin: var(--s-1, 4px) 0 var(--s-6, 32px);
+    margin: var(--s-3, 12px) 0 var(--s-6, 32px);
     color: var(--p-muted);
   }
   .next__date {
