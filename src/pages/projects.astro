@@ -1,182 +1,484 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects | Agentic AI @ UIUC</title>
-<meta name="description" content="30+ member-built agent projects shipped last semester at UIUC's largest AI club.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+---
+import Base from "../layouts/Base.astro";
+import Entry from "../components/Entry.astro";
+import { people } from "../data/people";
+import { contact, links, meta } from "../data/site";
+import { work } from "../data/work";
+import type { Entry as LogEntry } from "../lib/log";
 
-<nav>
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Agentic AI"></a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="projects.html" aria-current="page">Projects</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="events.html">Events</a></li>
-  </ul>
-  <a class="btn btn-fill btn-sm" href="join.html">Join us →</a>
-</nav>
+const now = new Date();
+const ofKind = (kind: LogEntry["kind"]) => work.filter((e) => e.kind === kind);
+const byId = (id: string) => work.find((e) => e.id === id) as LogEntry;
 
-<header class="hero">
-  <h1 class="mega">
-    <span class="reveal">30+ things</span>
-    <span class="stroke reveal">we shipped.</span>
-  </h1>
-</header>
+const clients = ofKind("Client");
+const nanoclaw = byId("nanoclaw");
+const citl = byId("citl");
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">&nbsp;AGENTS ✦ RAG ✦ MULTI-AGENT ✦ EVALS ✦ VOICE ✦ BUILT WITH CLAUDE CODE · CODEX · OPENCLAW ✦&nbsp;AGENTS ✦ RAG ✦ MULTI-AGENT ✦ EVALS ✦ VOICE ✦ BUILT WITH CLAUDE CODE · CODEX · OPENCLAW ✦</div>
-</div>
-
-<section>
-  <div class="section-head">
-    <h2>Current projects</h2>
-    <span class="count">FALL 2026 · CLIENT WORK</span>
-  </div>
-  <a class="feature-row" href="https://voiceos.com" target="_blank" rel="noopener" style="color:inherit; text-decoration:none">
-    <div class="video-wrap">
-      <img src="assets/projects/voiceos.png" alt="VoiceOS: Voice is your new keyboard">
-    </div>
-    <div class="feature-copy">
-      <p class="cat">Client project · VoiceOS (YC P25)</p>
-      <h3>MCP integrations for VoiceOS (YC P25) ↗</h3>
-      <p>We're building MCP integrations that connect VoiceOS's voice-first OS to the tools people already use.</p>
-      <p><strong>Project managers:</strong> Anirudh Konidala, Syafino Yunalfian</p>
-      <p><strong>Developers:</strong> Pranav Palagummi, Ekansh Arora, David Song, Yue Wu, Thomas Isaac, Duc Vo, Rishabh Bansal, Prerak Modi</p>
-    </div>
-  </a>
-</section>
-
-<section>
-  <div class="section-head">
-    <h2>Past work</h2>
-    <span class="count">SHIPPED &amp; RECOGNIZED</span>
-  </div>
-  <div class="feature-row">
-    <div class="video-wrap">
-      <iframe src="https://www.youtube.com/embed/ONOMo_dVYHA" title="Agentic AI @ UIUC: featured by the Center for Innovation in Teaching &amp; Learning" allowfullscreen></iframe>
-    </div>
-    <div class="feature-copy">
-      <p class="cat">Recognition</p>
-      <h3>Featured by UIUC's Center for Innovation in Teaching &amp; Learning</h3>
-      <p>CITL at Illinois made a video about the club and how it brings agentic AI to campus.</p>
-    </div>
-  </div>
-  <div class="grid-3" style="margin-top:18px">
-    <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7458550226455511040" target="_blank" rel="noopener">
-      <p class="cat">Voice · Healthcare</p>
-      <h3>Agentic Medical Voice Agent ↗</h3>
-      <p>Handles appointment scheduling, triage, and rescheduling for campus clinics. Patients book by talking to it on a call, and staff watch a live dashboard.</p>
-    </a>
-    <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7459603273407283200" target="_blank" rel="noopener">
-      <p class="cat">RAG · Healthcare</p>
-      <h3>Metalist ↗</h3>
-      <p>A multi-agent medical assistant with a source-grounded Patient Mode for medical Q&amp;A and a Doctor Practice Mode that scores clinical interview simulations.</p>
-    </a>
-    <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7459335691009937409" target="_blank" rel="noopener">
-      <p class="cat">Automation</p>
-      <h3>Resrv ↗</h3>
-      <p>An autonomous queue system for UIUC's Student Creative Design facility, with Discord integration, staff analytics, and AI-powered feedback collection.</p>
-    </a>
-    <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7458261049910345728" target="_blank" rel="noopener">
-      <p class="cat">Data · Agents</p>
-      <h3>Aegis ↗</h3>
-      <p>An open-source agent that monitors databases for data-quality issues, finds root causes, scopes the impact, and proposes or executes fixes on its own.</p>
-    </a>
-    <a class="card" href="https://www.linkedin.com/feed/update/urn:li:activity:7449814474099724290" target="_blank" rel="noopener">
-      <p class="cat">Competition</p>
-      <h3>NanoClaw Competition ↗</h3>
-      <p>A club-run challenge to build a lightweight AI agent that helps you study, with a $1,000 prize for the best submission.</p>
-    </a>
-  </div>
-</section>
-
-<section>
-  <div class="section-head">
-    <h2>Project archive</h2>
-    <span class="count" id="proj-count"></span>
-  </div>
-
-  <div class="filters" role="group" aria-label="Filter projects by category">
-    <button class="active" data-filter="all">All</button>
-    <button data-filter="finance">Finance</button>
-    <button data-filter="healthcare">Healthcare</button>
-    <button data-filter="sports">Sports</button>
-    <button data-filter="campus">Campus</button>
-    <button data-filter="lifestyle">Lifestyle</button>
-    <button data-filter="infra">Infra &amp; Data</button>
-  </div>
-
-  <div class="grid-3" id="proj-grid">
-    <a class="card" data-cat="healthcare" href="https://github.com/Agentic-AI-UIUC/Agentic-Medical-Voice-Agent" target="_blank" rel="noopener"><p class="cat">In-house · Healthcare · Voice</p><h3>Agentic-Medical-Voice-Agent</h3><p>Voice agent that handles appointment scheduling, triage, and rescheduling for campus clinics over natural-language calls.</p></a>
-    <a class="card" data-cat="healthcare" href="https://github.com/Agentic-AI-UIUC/agentic-ai-healthcare-search" target="_blank" rel="noopener"><p class="cat">In-house · Healthcare · RAG</p><h3>agentic-ai-healthcare-search</h3><p>Metalist: a multi-agent medical assistant with source-grounded Patient Mode and a scored Doctor Practice Mode.</p></a>
-    <a class="card" data-cat="campus" href="https://github.com/Agentic-AI-UIUC/Resrv" target="_blank" rel="noopener"><p class="cat">In-house · Campus</p><h3>Resrv</h3><p>An autonomous queue-based system for accessing fabrication machines at UIUC's Student Creative Design facility.</p></a>
-    <a class="card" data-cat="finance" href="https://github.com/Agentic-AI-UIUC/Agentic-Equity-Analyst" target="_blank" rel="noopener"><p class="cat">In-house · Finance</p><h3>Agentic-Equity-Analyst</h3><p>An agent that researches and analyzes equities end to end. Built by the spring cohort.</p></a>
-    <a class="card" data-cat="finance" href="https://github.com/Agentic-AI-UIUC/fall-agentic-ai-equity-analyst" target="_blank" rel="noopener"><p class="cat">In-house · Finance</p><h3>fall-agentic-ai-equity-analyst</h3><p>The fall cohort's take on an autonomous equity research analyst.</p></a>
-    <a class="card" data-cat="finance" href="https://github.com/Agentic-AI-UIUC/fall-agentic-ai-portfolio-manager" target="_blank" rel="noopener"><p class="cat">In-house · Finance</p><h3>fall-agentic-ai-portfolio-manager</h3><p>An agentic portfolio manager that reasons about allocation and rebalancing.</p></a>
-    <a class="card" data-cat="sports" href="https://github.com/Agentic-AI-UIUC/Agentic-Sports-Analyst" target="_blank" rel="noopener"><p class="cat">In-house · Sports</p><h3>Agentic-Sports-Analyst</h3><p>An agent that digs through sports data to produce analysis and picks. Built by the spring cohort.</p></a>
-    <a class="card" data-cat="sports" href="https://github.com/Agentic-AI-UIUC/agentic-ai-sports-analyst" target="_blank" rel="noopener"><p class="cat">In-house · Sports</p><h3>agentic-ai-sports-analyst</h3><p>The fall cohort's sports analysis agent, notebook-first.</p></a>
-    <a class="card" data-cat="lifestyle" href="https://github.com/Agentic-AI-UIUC/Agentic-Food-Finder-Project" target="_blank" rel="noopener"><p class="cat">In-house · Lifestyle</p><h3>Agentic-Food-Finder-Project</h3><p>An agent that finds what and where to eat, so you don't have to decide.</p></a>
-    <a class="card" data-cat="lifestyle" href="https://github.com/Agentic-AI-UIUC/fall-agentic-ai-music-recommendation-system" target="_blank" rel="noopener"><p class="cat">In-house · Lifestyle</p><h3>fall-agentic-ai-music-recommendation-system</h3><p>An agentic music recommender built by the fall cohort.</p></a>
-    <a class="card" data-cat="finance" href="https://github.com/OpenAgents-Illinois/market-pulse" target="_blank" rel="noopener"><p class="cat">Open source · Finance</p><h3>market-pulse</h3><p>A terminal dashboard that reads your real brokerage holdings via Plaid, fans out to market/news/macro agents, and explains in plain English why your portfolio shifted today.</p></a>
-    <a class="card" data-cat="finance" href="https://github.com/OpenAgents-Illinois/vaultra" target="_blank" rel="noopener"><p class="cat">Open source · Finance</p><h3>vaultra</h3><p>A fintech agent that small businesses bring on to improve their credit and get ready to apply for funding.</p></a>
-    <a class="card" data-cat="finance" href="https://github.com/OpenAgents-Illinois/personal-finance-agent" target="_blank" rel="noopener"><p class="cat">Open source · Finance</p><h3>personal-finance-agent</h3><p>A personal finance agent built with Ruby on Rails and Plaid.</p></a>
-    <a class="card" data-cat="sports" href="https://github.com/OpenAgents-Illinois/illini-intel" target="_blank" rel="noopener"><p class="cat">Open source · Sports</p><h3>illini-intel</h3><p>Agentic business intelligence for the Fighting Illini basketball team.</p></a>
-    <a class="card" data-cat="sports" href="https://github.com/OpenAgents-Illinois/f1-strategist.ai" target="_blank" rel="noopener"><p class="cat">Open source · Sports</p><h3>f1-strategist.ai</h3><p>Real-time F1 race strategy recommendations from a multi-agent swarm running on live OpenF1 telemetry.</p></a>
-    <a class="card" data-cat="infra" href="https://github.com/OpenAgents-Illinois/Aegis" target="_blank" rel="noopener"><p class="cat">Open source · Infra &amp; Data</p><h3>Aegis</h3><p>An agent that monitors databases for data-quality issues, finds root causes, and proposes or executes fixes.</p></a>
-    <a class="card" data-cat="infra" href="https://github.com/OpenAgents-Illinois/ev-battery-agent" target="_blank" rel="noopener"><p class="cat">Open source · Infra &amp; Data</p><h3>ev-battery-agent</h3><p>A Go agent that monitors EV battery health and files Jira tickets when safety thresholds are violated.</p></a>
-    <a class="card" data-cat="infra" href="https://github.com/OpenAgents-Illinois/UrbanOps" target="_blank" rel="noopener"><p class="cat">Open source · Infra &amp; Data</p><h3>UrbanOps</h3><p>A smart-city operations platform that puts live traffic, transit, incident, and weather data on one map for city operators.</p></a>
-    <a class="card" data-cat="campus" href="https://github.com/OpenAgents-Illinois/design-loop" target="_blank" rel="noopener"><p class="cat">Open source · Campus</p><h3>design-loop</h3><p>LeetCode for system design: practice interviews run by AI agents.</p></a>
-    <a class="card" data-cat="campus" href="https://github.com/OpenAgents-Illinois/PitchPilot" target="_blank" rel="noopener"><p class="cat">Open source · Campus</p><h3>PitchPilot</h3><p>An AI mock presentation panel that evaluates your content, delivery, and Q&amp;A readiness before class presentations.</p></a>
-    <a class="card" data-cat="lifestyle" href="https://github.com/OpenAgents-Illinois/soul-sync" target="_blank" rel="noopener"><p class="cat">Open source · Lifestyle</p><h3>soul-sync</h3><p>Using AI agents to improve your dating life.</p></a>
-  </div>
-  <p style="margin-top:26px; display:flex; gap:12px; flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="https://github.com/orgs/Agentic-AI-UIUC/repositories" target="_blank" rel="noopener">In-house projects · Agentic-AI-UIUC ↗</a><a class="btn btn-ghost btn-sm" href="https://github.com/orgs/OpenAgents-Illinois/repositories" target="_blank" rel="noopener">Open-source projects · OpenAgents-Illinois ↗</a></p>
-</section>
-
-<div class="cta-band">
-  <h2>Your project<br>goes here.</h2>
-  <p>Every card above started with someone showing up to a Monday build night.</p>
-  <a class="btn btn-fill" href="join.html">Join Agentic AI</a>
-</div>
-
-<footer>
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Agentic AI"></a>
-  <ul>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="events.html">Events</a></li>
-    <li><a href="join.html">Join</a></li>
-  </ul>
-  <span>Agentic AI @ UIUC · Urbana-Champaign, IL</span>
-</footer>
-
-<script is:inline>
-  const buttons = document.querySelectorAll('.filters button');
-  const cards = document.querySelectorAll('#proj-grid .card');
-  const count = document.getElementById('proj-count');
-  function apply(filter) {
-    let shown = 0;
-    cards.forEach(c => {
-      const show = filter === 'all' || c.dataset.cat === filter;
-      c.style.display = show ? '' : 'none';
-      if (show) shown++;
-    });
-    count.textContent = shown + ' PROJECTS';
-  }
-  buttons.forEach(b => b.addEventListener('click', () => {
-    buttons.forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    apply(b.dataset.filter);
+// Details the old projects page had that work.ts lacks.
+const fuller: Record<string, string> = {
+  "agentic-medical-voice-agent":
+    "Voice agent that handles appointment scheduling, triage, and rescheduling for campus clinics over natural-language calls. Patients book by talking to it on a call, and staff watch a live dashboard.",
+  "agentic-ai-healthcare-search":
+    "Metalist: a multi-agent medical assistant with a source-grounded Patient Mode for medical Q&A and a Doctor Practice Mode that scores clinical interview simulations.",
+  resrv:
+    "An autonomous queue-based system for accessing fabrication machines at UIUC's Student Creative Design facility. It has Discord integration, staff analytics, and AI-powered feedback collection.",
+  aegis:
+    "An agent that monitors databases for data-quality issues, finds root causes, scopes the impact, and proposes or executes fixes on its own.",
+};
+const archive = (kind: LogEntry["kind"]) =>
+  ofKind(kind).map((e) => ({
+    ...e,
+    summary: fuller[e.id] ?? e.summary,
+    repo: e.links.find((l) => l.label === "GitHub")?.href,
+    extra: e.links.filter((l) => l.label !== "GitHub"),
   }));
-  apply('all');
+const inHouse = archive("In-house");
+const openSource = archive("Open source");
+const groups = [
+  { id: "in-house", title: "In-house", org: "Agentic-AI-UIUC", orgHref: links.github, items: inHouse },
+  { id: "open-source", title: "Open source", org: "OpenAgents-Illinois", orgHref: links.githubOpenSource, items: openSource },
+];
+
+const index = [
+  { href: "#clients", n: clients.length, label: "Client projects", sub: clients.map((c) => c.client).join(", ") },
+  { href: "#competition", n: ofKind("Competition").length, label: "Competition", sub: nanoclaw.title },
+  { href: "#in-house", n: inHouse.length, label: "In-house projects", sub: "Agentic-AI-UIUC" },
+  { href: "#open-source", n: openSource.length, label: "Open-source projects", sub: "OpenAgents-Illinois" },
+];
+
+const lead = `${clients.length} projects for client companies, the NanoClaw competition, and ${inHouse.length + openSource.length} projects you can read on GitHub. Members built them with Claude Code, Codex and OpenClaw.`;
+
+const voiceos = byId("voiceos");
+const roles = [
+  { label: "Project managers", ids: voiceos.people.slice(0, 2) },
+  { label: "Developers", ids: voiceos.people.slice(2) },
+];
+const youtubeId = "ONOMo_dVYHA";
+---
+
+<Base title={meta.projects.title} description={meta.projects.description} current="work">
+  <section class="hero work-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap grid work-hero__grid">
+      <div class="hero-text span-7">
+        <h1 id="hero-h">What we've built</h1>
+        <p class="hero__lead">{lead}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--xl" href="#clients">See client work</a>
+          <a class="btn btn--secondary btn--xl" href="#archive">Browse the archive</a>
+        </div>
+      </div>
+      <nav class="kinds span-5 start-8" aria-label="Jump to a kind of work">
+        {index.map((k) => (
+          <a class="kind" href={k.href}>
+            <span class="kind__n">{k.n}</span>
+            <span class="kind__label">
+              {k.label}
+              <span class="kind__sub">{k.sub}</span>
+            </span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section clients" id="clients" aria-labelledby="clients-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="clients-h">Client work</h2>
+        <p class="t-lead">Teams of members build for client companies. Open a row to see the team and links.</p>
+      </div>
+      <ol class="log" data-log aria-label="Client work">
+        {clients.map((entry) => (
+          <Entry entry={entry} now={now} open={entry.id === "voiceos"} maxFaces={6} photoHeight="auto">
+            {entry.id === "voiceos" &&
+              roles.map((r) => (
+                <p class="roles">
+                  <span class="roles__label">{r.label}</span>
+                  {r.ids.map((id, i) => (
+                    <>
+                      <a class="person-link" data-person={id} href={people[id]?.linkedin ?? `/team#${id}`} target="_blank" rel="noopener">{people[id]?.name ?? id}</a>
+                      {i < r.ids.length - 1 && ", "}
+                    </>
+                  ))}
+                </p>
+              ))}
+          </Entry>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="competition" aria-labelledby="competition-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="competition-h">Competition and recognition</h2>
+      </div>
+      <div class="grid feature">
+        <article class="nanoclaw span-5" aria-labelledby="nanoclaw-h">
+          <p class="prize" aria-hidden="true">$1,000</p>
+          <h3 id="nanoclaw-h">{nanoclaw.title}</h3>
+          <p>{nanoclaw.summary}</p>
+          <p class="feature__links">
+            {nanoclaw.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+          </p>
+        </article>
+        <article class="citl span-7 start-6" aria-labelledby="citl-h">
+          <div class="citl__video">
+            <iframe
+              src={`https://www.youtube.com/embed/${youtubeId}`}
+              title="Agentic AI @ UIUC: featured by the Center for Innovation in Teaching & Learning"
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen></iframe>
+          </div>
+          <h3 id="citl-h">{citl.title}</h3>
+          <p>{citl.summary}</p>
+          <p class="feature__links">
+            {citl.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="archive" aria-labelledby="archive-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="archive-h">Project archive</h2>
+        <p class="t-lead">
+          {inHouse.length + openSource.length} projects members have built. Each title opens its repository on GitHub.
+        </p>
+      </div>
+      {groups.map((g) => (
+        <div class="group" id={g.id} aria-labelledby={`${g.id}-h`} role="region">
+          <div class="group__head">
+            <h3 id={`${g.id}-h`}>
+              {g.title} <span class="group__count">{g.items.length}</span>
+            </h3>
+            <a href={g.orgHref} target="_blank" rel="noopener">{g.org} on GitHub</a>
+          </div>
+          <ul class="repos">
+            {g.items.map((p) => (
+              <li class="repo">
+                <span class="repo__domain">{p.domain}</span>
+                <h4 class="repo__title">
+                  <a class="repo__link" href={p.repo} target="_blank" rel="noopener">{p.title}</a>
+                </h4>
+                <p class="repo__text">{p.summary}</p>
+                {p.extra.length > 0 && (
+                  <p class="repo__extra">
+                    {p.extra.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Fragment slot="close">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Have something for us to build?</h2>
+        <p class="t-lead close-address">{contact.email}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Work with us</a>
+        <button class="copy-link" type="button" data-copy={contact.email}>Copy address</button>
+      </div>
+      <p class="close-students">
+        Students who want to build projects like these can <a href="/join">join the club</a>.
+      </p>
+    </div>
+  </Fragment>
+</Base>
+
+<script>
+  import { initLog } from "../scripts/log-client";
+  initLog();
 </script>
 
-</body>
-</html>
+<style>
+  .work-hero__grid {
+    align-items: start;
+  }
+  .hero-text h1 {
+    font-size: clamp(36px, 4.6vw, 68px);
+    line-height: 1.08;
+    max-width: 16ch;
+  }
+  .hero-text .hero__lead {
+    margin-top: var(--s-5, 24px);
+    max-width: 48ch;
+  }
+  .work-hero .btn-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--s-3, 12px);
+    margin-top: var(--s-6, 32px);
+  }
+  .work-hero .btn-row .btn {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .kinds {
+    align-self: stretch;
+    max-height: 620px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--s-3, 12px);
+  }
+  .kind {
+    display: grid;
+    align-content: space-between;
+    gap: var(--s-5, 24px);
+    min-height: 168px;
+    padding: var(--s-5, 24px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    text-decoration: none;
+    transition: transform 160ms ease-out, border-color 160ms ease-out;
+  }
+  .kind:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-accent);
+  }
+  .kind:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .kind__n {
+    font-size: clamp(44px, 4.4vw, 64px);
+    font-weight: 500;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .kind__label {
+    display: grid;
+    gap: 2px;
+  }
+  .kind__sub {
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .section-head .t-lead {
+    margin-top: var(--s-3, 12px);
+  }
+  .log {
+    list-style: none;
+    margin: var(--s-6, 32px) 0 0;
+    padding: 0;
+  }
+  .clients :global(.entry__photo) {
+    height: auto;
+    aspect-ratio: 1200 / 630;
+  }
+  .clients :global([data-entry="voiceos"] .entry__people) {
+    display: none;
+  }
+  .roles__label {
+    display: block;
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .feature {
+    margin-top: var(--s-6, 32px);
+    align-items: start;
+  }
+  .feature h3 {
+    margin: 0;
+    font-size: 22px;
+  }
+  .feature p {
+    margin: var(--s-3, 12px) 0 0;
+    max-width: 52ch;
+  }
+  .nanoclaw {
+    padding: var(--s-6, 32px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+  }
+  .nanoclaw .prize {
+    margin: 0 0 var(--s-6, 32px);
+    font-size: clamp(56px, 6vw, 88px);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--p-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .citl__video {
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--s-5, 24px);
+    border-radius: var(--r-md, 12px);
+    overflow: hidden;
+    background: var(--p-surface);
+  }
+  .citl__video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .feature__links a,
+  .group__head a,
+  .repo__extra a,
+  .close-students a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .group {
+    margin-top: var(--s-7, 48px);
+  }
+  .group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--s-4, 16px);
+    padding-bottom: var(--s-3, 12px);
+    border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 18%, transparent);
+  }
+  .group__head a {
+    color: var(--p-ink);
+    text-decoration: underline 2px var(--p-accent);
+    text-underline-offset: 3px;
+  }
+  .group__head h3 {
+    margin: 0;
+    font-size: 24px;
+  }
+  .group__count {
+    margin-left: var(--s-2, 8px);
+    font-size: var(--t-small, 14px);
+    font-weight: 400;
+    color: var(--p-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .repos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--gutter, 24px);
+  }
+  .repo {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--s-2, 8px);
+    padding: var(--s-5, 24px) 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent);
+  }
+  .repo__domain {
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .repo__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .repo__link {
+    color: var(--p-ink);
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 160ms ease-out;
+  }
+  .repo__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .repo:hover .repo__link {
+    text-decoration-color: var(--p-accent);
+  }
+  .repo__link:focus-visible {
+    outline: none;
+  }
+  .repo:has(.repo__link:focus-visible) {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  .repo__text,
+  .repo__extra {
+    margin: 0;
+  }
+  .repo__text {
+    color: var(--p-muted);
+  }
+  .repo__extra {
+    position: relative;
+    z-index: 1;
+  }
+  .copy-link {
+    all: unset;
+    cursor: pointer;
+    align-self: center;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
+  }
+  .copy-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .close-students {
+    margin-top: var(--s-6, 32px);
+  }
+  @media (max-width: 1023px) {
+    .kinds {
+      margin-top: var(--s-7, 48px);
+    }
+    .repos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .citl {
+      margin-top: var(--s-6, 32px);
+    }
+  }
+  @media (max-width: 639px) {
+    .kinds {
+      grid-template-columns: 1fr;
+      gap: var(--s-2, 8px);
+    }
+    .kind {
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: var(--s-3, 12px);
+      min-height: 72px;
+      padding: var(--s-3, 12px) var(--s-4, 16px);
+    }
+    .kind__n {
+      font-size: 36px;
+    }
+    .repos {
+      grid-template-columns: 1fr;
+    }
+    .nanoclaw {
+      padding: var(--s-5, 24px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kind,
+    .repo__link {
+      transition: none;
+    }
+    .kind:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,107 +1,564 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join | Agentic AI @ UIUC</title>
-<meta name="description" content="Join UIUC's largest AI club: Discord and membership signup.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+---
+import Base from "../layouts/Base.astro";
+import { contact, interestForm, links, meta, type FormField } from "../data/site";
+import { work } from "../data/work";
 
-<nav>
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Agentic AI"></a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="events.html">Events</a></li>
-  </ul>
-  <a class="btn btn-fill btn-sm" href="join.html" aria-current="page">Join us →</a>
-</nav>
+const field = (id: string) => interestForm.fields.find((f) => f.id === id) as FormField;
+const [name, email, major, position, questions] = ["name", "email", "major", "position", "questions"].map(field);
+const [member, mts] = position.options ?? [];
+const openSource = work.filter((e) => e.kind === "Open source");
+const ways = [
+  {
+    option: member,
+    num: "01",
+    title: "Member",
+    text: `Come to the Monday lectures and workshops, and work on the club's ${openSource.length} open-source projects on GitHub.`,
+    img: "/assets/lecture.png",
+  },
+  {
+    option: mts,
+    num: "02 · MTS",
+    title: "Member of Technical Staff",
+    text: "Go to the lectures and join a team building a project for a client, like VoiceOS or ChatOverflow.",
+    img: "/assets/projects/voiceos.png",
+  },
+];
+---
 
-<header class="hero">
-  <p class="kicker reveal">No experience required</p>
-  <h1 class="mega">
-    <span class="reveal">Come build</span>
-    <span class="stroke reveal">with us.</span>
-  </h1>
-  <div class="hero-row">
-    <p class="hero-sub">Two steps: hop in the Discord for day-to-day chatter, and sign up so we can count you and send the weekly schedule.</p>
-  </div>
-</header>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">&nbsp;ALL MAJORS ✦ NO PREREQUISITES ✦ FREE TO JOIN ✦ LECTURE + BUILD NIGHT MONDAYS ✦&nbsp;ALL MAJORS ✦ NO PREREQUISITES ✦ FREE TO JOIN ✦ LECTURE + BUILD NIGHT MONDAYS ✦</div>
-</div>
-
-<section>
-  <div class="join-grid">
-    <div class="join-panel">
-      <h3>01 · Discord</h3>
-      <p>Where everything happens: announcements, workshop help, project teams, memes. Join this first.</p>
-      <a class="btn btn-fill" href="https://discord.gg/PyGcv3VufB" target="_blank" rel="noopener">Join the Discord →</a>
+<Base title={meta.join.title} description={meta.join.description} current="join">
+  <section class="hero join-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap grid join-hero__grid">
+      <div class="hero-text span-7">
+        <h1 id="hero-h">Join the club</h1>
+        <p class="hero__lead">
+          Joining takes two steps: get on the Discord, then fill out the sign-up form so we can count you and send you
+          the weekly schedule.
+        </p>
+        <ul class="facts" aria-label="Who can join">
+          <li>All majors</li>
+          <li>No prerequisites</li>
+          <li>Free to join</li>
+          <li>Lecture + build night Mondays</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
+          <a class="btn btn--secondary btn--xl" href="#signup">Fill out the form</a>
+        </div>
+      </div>
+      <img
+        class="join-hero__photo span-5 start-8"
+        src="/assets/team-hero.jpg"
+        alt="Students at the Replit build night"
+        width="1600"
+        height="1200"
+        fetchpriority="high"
+      />
     </div>
-    <div class="join-panel">
-      <h3>02 · Interest form</h3>
-      <p>Get on the member list for Fall 26. Your answers go straight into the club's records.</p>
-      <!-- Submits into the "Agentic AI @ UIUC Interest Form Fall 26" Google Form via its formResponse endpoint -->
-      <form id="interest-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdP7zYvn85gYaoUmBA7N0ISmbwy2xSZNMWbFw03sqRao8aJ4Q/formResponse" method="post" target="gform-sink">
-        <label for="name">Name</label>
-        <input id="name" name="entry.1332259574" type="text" autocomplete="name" required>
-        <label for="email">Email</label>
-        <input id="email" name="entry.688562147" type="email" placeholder="netid@illinois.edu" autocomplete="email" required>
-        <label for="major">Major</label>
-        <input id="major" name="entry.1487627158" type="text">
-        <label for="position">Interested position</label>
-        <select id="position" name="entry.1738427521" required>
-          <option value="Member-Attend lectures and workshops">Member: attend lectures &amp; workshops</option>
-          <option value="MTS(Project Developer)-Attend lectures and actively participate in projects">MTS (Project Developer): lectures + club projects</option>
-          <option value="MTS(Open-Source Developer) - Attend lectures and contribute to opensource projects">MTS (Open-Source Developer): lectures + open-source projects</option>
-        </select>
-        <label for="questions">Questions? <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
-        <input id="questions" name="entry.1791381479" type="text">
-        <button class="btn btn-fill" type="submit">Sign me up</button>
-        <p id="form-done" hidden style="color:#3ddc84; font-weight:600; margin-top:16px">You're signed up. See you Monday.</p>
-      </form>
-      <iframe name="gform-sink" style="display:none" aria-hidden="true"></iframe>
+  </section>
+
+  <section class="section" id="steps" aria-label="How to join">
+    <div class="wrap">
+      <ol class="steps">
+        <li class="step grid">
+          <div class="step__head span-4">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h2>Join the Discord</h2>
+          </div>
+          <div class="step__body card-box discord span-8 start-5">
+            <img class="discord__icon" src="/assets/social/discord.svg" alt="" width="40" height="40" />
+            <p class="discord__text">
+              Announcements, workshop help, project teams and memes all happen there. Join it first.
+            </p>
+            <a class="btn btn--primary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
+            <span class="discord__url">{links.discord.replace("https://", "")}</span>
+          </div>
+        </li>
+
+        <li class="step grid" id="signup">
+          <div class="step__head span-4">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h2 id="signup-h">Sign up</h2>
+            <p class="step__text">Get on the member list for Fall 26. Your answers go straight into the club's records.</p>
+          </div>
+          <div class="step__body card-box span-8 start-5">
+            <form
+              class="form signup-form"
+              id="interest-form"
+              action={interestForm.action}
+              method="post"
+              target={interestForm.target}
+              aria-labelledby="signup-h"
+            >
+              <fieldset class="ways field--full" aria-describedby="ways-hint">
+                <legend class="ways__legend">How do you want to take part?</legend>
+                <p class="ways__hint" id="ways-hint">Both start with the Monday lecture.</p>
+                <div class="ways__grid">
+                  {ways.map((w, i) => (
+                    <label class="way">
+                      <img class="way__visual" src={w.img} alt="" loading="lazy" decoding="async" />
+                      <span class="way__row">
+                        <span class="way__num" id={`way-${i}-n`}>{w.num}</span>
+                        <input
+                          class="way__radio"
+                          type="radio"
+                          name={position.name}
+                          value={w.option.value}
+                          checked={i === 0}
+                          required
+                          aria-labelledby={`way-${i}-n way-${i}-t`}
+                          aria-describedby={`way-${i}-d`}
+                        />
+                      </span>
+                      <span class="way__title" id={`way-${i}-t`}>{w.title}</span>
+                      <span class="way__text" id={`way-${i}-d`}>{w.text}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for={name.id}>{name.label}</label>
+                <input id={name.id} name={name.name} type="text" autocomplete={name.autocomplete} required data-error="Add your name." />
+              </div>
+              <div class="field">
+                <label for={email.id}>{email.label}</label>
+                <input
+                  id={email.id}
+                  name={email.name}
+                  type="email"
+                  placeholder={email.placeholder}
+                  autocomplete={email.autocomplete}
+                  required
+                  data-error="Enter your email, like netid@illinois.edu."
+                />
+              </div>
+              <div class="field">
+                <label for={major.id}>{major.label} <span class="field__opt">(optional)</span></label>
+                <input id={major.id} name={major.name} type="text" />
+              </div>
+              <div class="field">
+                <label for={questions.id}>Questions? <span class="field__opt">(optional)</span></label>
+                <input id={questions.id} name={questions.name} type="text" />
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn--primary btn--xl" type="submit">Sign me up</button>
+              </div>
+              <p class="form__status" data-form-status></p>
+              <p class="form__status signup-error" id="signup-error" role="alert" hidden>
+                That didn't go through. Check your connection and try again, or email
+                us at <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+              </p>
+            </form>
+
+            <div class="signup-done" id="signup-done" hidden>
+              <svg class="signup-done__mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <h3 tabindex="-1">You're signed up. See you Monday</h3>
+              <p>We'll send you the weekly schedule. If you haven't joined the Discord yet, do that next.</p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
+                <a class="btn btn--secondary" href="/events">See the schedule</a>
+              </div>
+            </div>
+            <iframe name={interestForm.target} title="Sign-up form response" hidden tabindex="-1" aria-hidden="true"></iframe>
+          </div>
+        </li>
+      </ol>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="cta-band">
-  <h2>See you Monday.</h2>
-  <a class="btn btn-ghost" href="events.html">Check the schedule</a>
-</div>
+  <Fragment slot="close">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Rather email?</h2>
+        <p class="t-lead close-address">{contact.email}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email us</a>
+        <button class="copy-link" type="button" data-copy={contact.email}>Copy address</button>
+      </div>
+      <p class="close-students">Not sure yet? <a href="/events">See what the club has run</a></p>
+    </div>
+  </Fragment>
+</Base>
 
-<script is:inline>
-  // Google gives no CORS/response signal; the hidden iframe's load event after a
-  // submit is the only "it went through" we get.
-  const form = document.getElementById('interest-form');
-  const sink = document.querySelector('iframe[name="gform-sink"]');
-  let submitted = false;
-  form.addEventListener('submit', () => { submitted = true; });
-  sink.addEventListener('load', () => {
-    if (!submitted) return;
-    document.getElementById('form-done').hidden = false;
-    form.querySelector('button').disabled = true;
-  });
+<script>
+  import { initLog } from "../scripts/log-client";
+  initLog();
+
+  const SEND_TIMEOUT_MS = 15000;
+  const form = document.querySelector<HTMLFormElement>("#interest-form");
+  const sink = document.querySelector<HTMLIFrameElement>("iframe[name='gform-sink']");
+  const done = document.querySelector<HTMLElement>("#signup-done");
+  const error = document.querySelector<HTMLElement>("#signup-error");
+  const button = form?.querySelector<HTMLButtonElement>("[type='submit']");
+
+  if (form && sink && done && error && button) {
+    const label = button.textContent;
+    let submitted = false;
+    let timer: number | undefined;
+    const idle = () => {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      button.textContent = label;
+    };
+    const fail = () => {
+      idle();
+      error.hidden = false;
+    };
+
+    form.addEventListener("submit", (event) => {
+      // system.js blocks an invalid form and says what to fix
+      if (!form.checkValidity()) return;
+      error.hidden = true;
+      if (!navigator.onLine) {
+        event.preventDefault();
+        fail();
+        return;
+      }
+      submitted = true;
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Sending";
+      clearTimeout(timer);
+      timer = window.setTimeout(fail, SEND_TIMEOUT_MS);
+    });
+
+    // Google gives no CORS/response signal; the hidden iframe's load after a submit is the only "it went through" we get.
+    sink.addEventListener("load", () => {
+      if (!submitted) return;
+      clearTimeout(timer);
+      form.hidden = true;
+      error.hidden = true;
+      done.hidden = false;
+      done.querySelector("h3")?.focus();
+    });
+  }
 </script>
 
-<footer>
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Agentic AI"></a>
-  <ul>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="events.html">Events</a></li>
-    <li><a href="join.html">Join</a></li>
-  </ul>
-  <span>Agentic AI @ UIUC · Urbana-Champaign, IL</span>
-</footer>
+<style>
+  .join-hero__grid {
+    align-items: start;
+  }
+  .join-hero__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--r-md, 12px);
+  }
+  .hero-text h1 {
+    font-size: clamp(36px, 4.6vw, 68px);
+    line-height: 1.08;
+    max-width: 16ch;
+  }
+  .hero-text .hero__lead {
+    margin-top: var(--s-5, 24px);
+    max-width: 46ch;
+  }
+  .join-hero .btn-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--s-3, 12px);
+  }
+  .join-hero .btn-row .btn {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .facts {
+    list-style: none;
+    margin: var(--s-5, 24px) 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2, 8px);
+  }
+  .facts li {
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent);
+    border-radius: 999px;
+    font-size: var(--t-small, 14px);
+  }
 
-</body>
-</html>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-8, 64px);
+  }
+  .step {
+    position: relative;
+    align-items: start;
+    row-gap: var(--s-5, 24px);
+  }
+  .step + .step::before {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: calc(-1 * var(--s-8, 64px) + 8px);
+    height: calc(var(--s-8, 64px) - 16px);
+    border-left: 1px dashed color-mix(in srgb, var(--p-ink) 30%, transparent);
+  }
+  .step__head {
+    display: grid;
+    gap: var(--s-4, 16px);
+    justify-items: start;
+  }
+  .step__head h2 {
+    margin: 0;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+  }
+  .step__num {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--p-ink) 40%, transparent);
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .step__text {
+    margin: 0;
+    max-width: 36ch;
+    color: var(--p-muted);
+  }
+  .card-box {
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+  }
+  .discord {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-4, 16px) var(--s-5, 24px);
+  }
+  .discord__icon {
+    width: 40px;
+    height: 40px;
+  }
+  .discord__text {
+    margin: 0;
+    max-width: 52ch;
+  }
+  .discord .btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .discord__url {
+    grid-column: 2;
+    margin-top: calc(-1 * var(--s-2, 8px));
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+
+  .signup-form {
+    gap: var(--s-5, 24px) var(--s-4, 16px);
+  }
+  .signup-form[hidden] {
+    display: none;
+  }
+  .ways {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .ways__legend {
+    padding: 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .ways__hint {
+    margin: var(--s-1, 4px) 0 var(--s-4, 16px);
+    color: var(--p-muted);
+    font-size: var(--t-small, 14px);
+  }
+  .ways__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3, 12px);
+  }
+  .way {
+    display: grid;
+    align-content: start;
+    gap: var(--s-1, 4px);
+    padding: var(--s-3, 12px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-bg);
+    cursor: pointer;
+    transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+  }
+  .way:hover {
+    border-color: color-mix(in srgb, var(--p-ink) 45%, transparent);
+  }
+  .way:has(:checked) {
+    border-color: var(--p-accent);
+    box-shadow: inset 0 0 0 1px var(--p-accent);
+  }
+  .way:has(:focus-visible) {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .way__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2, 8px);
+  }
+  .way__radio {
+    appearance: none;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 2px solid var(--p-ink);
+    border-radius: 50%;
+    background: var(--p-bg);
+    cursor: pointer;
+  }
+  .way__radio:checked {
+    border-color: var(--p-accent);
+    background: radial-gradient(circle, var(--p-accent) 0 5px, var(--p-bg) 6px);
+  }
+  .way__radio:focus-visible {
+    outline: none;
+  }
+  .way__visual {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--r-sm, 8px);
+    margin-bottom: var(--s-2, 8px);
+  }
+  .way__num {
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .way__title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .way__text {
+    font-size: var(--t-small, 14px);
+    line-height: 1.5;
+  }
+  .field__opt {
+    font-weight: 400;
+    color: var(--p-muted);
+  }
+  .signup-form .btn-row {
+    margin-top: var(--s-2, 8px);
+  }
+  .signup-error {
+    color: var(--error);
+  }
+
+  .signup-done {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4, 16px);
+    padding: var(--s-5, 24px) 0;
+  }
+  .signup-done[hidden] {
+    display: none;
+  }
+  .signup-done__mark {
+    width: 56px;
+    height: 56px;
+    padding: 14px;
+    border-radius: 50%;
+    background: var(--p-accent);
+    color: var(--p-accent-ink);
+  }
+  .signup-done h3 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.15;
+    max-width: 18ch;
+  }
+  .signup-done h3:focus {
+    outline: none;
+  }
+  .signup-done h3:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 4px;
+  }
+  .signup-done p {
+    margin: 0;
+    max-width: 46ch;
+  }
+  .signup-done .btn-row {
+    margin-top: var(--s-2, 8px);
+  }
+
+  .section-head .t-lead {
+    margin-top: var(--s-3, 12px);
+  }
+  .copy-link {
+    all: unset;
+    cursor: pointer;
+    align-self: center;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
+  }
+  .copy-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .close-students {
+    margin-top: var(--s-6, 32px);
+  }
+  .close-students a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 1023px) {
+    .join-hero__photo {
+      display: none;
+    }
+    .step + .step::before {
+      display: none;
+    }
+  }
+  @media (max-width: 820px) {
+    .ways__grid {
+      grid-template-columns: 1fr;
+    }
+    .way {
+      padding: var(--s-4, 16px);
+    }
+    .way__visual {
+      display: none;
+    }
+  }
+  @media (max-width: 639px) {
+    .discord {
+      grid-template-columns: 1fr;
+    }
+    .discord .btn,
+    .discord__url {
+      grid-column: 1;
+    }
+    .discord .btn {
+      justify-self: stretch;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .way {
+      transition: none;
+    }
+  }
+</style>

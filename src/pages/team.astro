@@ -1,134 +1,225 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team | Agentic AI @ UIUC</title>
-<meta name="description" content="The board, members of technical staff, and founding exec of Agentic AI @ UIUC.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body class="home">
+---
+import Base from "../layouts/Base.astro";
+import MarkStrip from "../components/MarkStrip.astro";
+import { currentTeam, foundingExec, initials, people, type Seat } from "../data/people";
+import { meta } from "../data/site";
 
-<nav class="topnav">
-  <a class="topnav-logo" href="index.html"><img src="assets/agentic-white.png" alt="Agentic AI @ UIUC"></a>
-  <div class="topnav-links">
-    <a href="index.html#services">Services</a>
-    <a href="index.html#work">Work</a>
-    <a href="index.html#community">Community</a>
-    <a href="team.html" aria-current="page">People</a>
-    <a href="socials.html">Socials</a>
-  </div>
-  <div class="button-row button-row-tight">
-    <a class="button button-sm button-ghost" href="#join">Join</a>
-    <a class="button button-sm button-orange" href="#join">Work with us</a>
-  </div>
-</nav>
+const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small?: boolean }[] = [
+  { id: "current", heading: "2026-27 team", seats: currentTeam },
+  {
+    id: "founding",
+    heading: "Founding executive board",
+    lead: "The founding board still mentors the team.",
+    seats: foundingExec,
+    small: true,
+  },
+];
+---
 
-<header class="wrap page-head">
-  <div class="eyebrow">TEAM · 2026-27</div>
-  <h1>Who runs the club.</h1>
-  <p class="page-lede">The board and members of technical staff run client work and build nights. The founding exec still mentor.</p>
-</header>
-
-<div class="light">
-  <section class="wrap">
-    <div class="devs">
-      <div class="eyebrow">OUR MTS STUDENTS HAVE WORKED AT</div>
-      <div class="dev-grid">
-        <div class="dev-tile"><img src="assets/devs/brunswick.png" alt="Brunswick" style="height:14px"></div>
-        <div class="dev-tile"><img src="assets/devs/tmobile.png" alt="T-Mobile" style="height:26px"></div>
-        <div class="dev-tile"><img class="dev-wordmark dev-mono" src="assets/clients/voiceos-white.png" alt="VoiceOS"></div>
-        <div class="dev-tile"><img src="assets/devs/illinois.png" alt="Illinois" style="height:26px"></div>
-        <div class="dev-tile"><img class="dev-wordmark-svg" src="assets/devs/samsung.svg" alt="Samsung"></div>
-        <div class="dev-tile"><img src="assets/devs/nvidia.svg" alt="NVIDIA" style="height:26px"></div>
-        <div class="dev-tile"><img src="assets/devs/snowflake.svg" alt="Snowflake" style="height:34px"></div>
-        <div class="dev-tile"><img class="dev-wordmark-svg" style="height:24px" src="assets/devs/ibm.svg" alt="IBM"></div>
-        <div class="dev-tile"><img src="assets/devs/ycombinator.svg" alt=""><span class="yc-word">Combinator</span></div>
-        <div class="dev-tile"><img class="dev-wordmark" src="assets/devs/databricks.png" alt="Databricks"></div>
-        <div class="dev-tile"><img src="assets/devs/openai.svg" alt="OpenAI" style="height:26px"></div>
-        <div class="dev-tile"><img src="assets/devs/ericsson.svg" alt="Ericsson" style="height:44px"></div>
-        <div class="dev-tile"><img src="assets/devs/epicgames.svg" alt="Epic Games" style="height:42px"></div>
-        <div class="dev-tile"><img src="assets/devs/rivian.png" alt="Rivian" style="height:22px"></div>
-        <div class="dev-tile"><img src="assets/devs/amazon.png" alt="Amazon" style="height:30px"></div>
-        <div class="dev-tile"><img src="assets/devs/palantir.svg" alt="Palantir" style="height:26px"></div>
-      </div>
-    </div>
-    <div class="eyebrow eyebrow-board">MEMBERS OF TECHNICAL STAFF</div>
-    <div class="staff-grid">
-      <a class="board-card" href="https://www.linkedin.com/in/anirudh-konidala/" target="_blank" rel="noopener">
-        <img class="board-photo" src="assets/team/anirudh-konidala.png" alt="Anirudh Konidala">
-        <div class="board-body"><div class="board-name">Anirudh Konidala</div><div class="board-role">President · MTS · PM</div></div>
-      </a>
-      <a class="board-card" href="https://www.linkedin.com/in/syafino-yunalfian/" target="_blank" rel="noopener">
-        <img class="board-photo" src="assets/team/syafino-yunalfian.png" alt="Syafino Yunalfian">
-        <div class="board-body"><div class="board-name">Syafino Yunalfian</div><div class="board-role">Board · MTS · PM</div></div>
-      </a>
-      <a class="board-card" href="https://www.linkedin.com/in/aadivya-raushan-245264240/" target="_blank" rel="noopener">
-        <img class="board-photo" src="assets/team/aadivya-raushan.png" alt="Aadivya Raushan">
-        <div class="board-body"><div class="board-name">Aadivya Raushan</div><div class="board-role">Board · MTS</div></div>
-      </a>
-      <a class="staff" href="https://www.linkedin.com/in/jonah-chiss/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/jonah-chiss.png" alt="Jonah Chiss"><div class="staff-name">Jonah Chiss</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/omersajid9/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/omer-sajid.png" alt="Omer Sajid"><div class="staff-name">Omer Sajid</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/pranavp27/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/pranav-palagummi.jpg" alt="Pranav Palagummi"><div class="staff-name">Pranav Palagummi</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/ekansh-arora/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/ekansh-arora.jpg" alt="Ekansh Arora"><div class="staff-name">Ekansh Arora</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/jinseop-song/" target="_blank" rel="noopener"><div class="staff-photo staff-initials" aria-hidden="true">DS</div><div class="staff-name">David Song</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/wuyuedev/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/yue-wu.jpg" alt="Yue Wu"><div class="staff-name">Yue Wu</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/thomas-isaac1/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/thomas-isaac.png" alt="Thomas Isaac"><div class="staff-name">Thomas Isaac</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/ducvo121/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/duc-vo.jpg" alt="Duc Vo"><div class="staff-name">Duc Vo</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/rb-rishabh/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/rishabh-bansal.png" alt="Rishabh Bansal"><div class="staff-name">Rishabh Bansal</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/prerakmodi/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/prerak-modi.jpg" alt="Prerak Modi"><div class="staff-name">Prerak Modi</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/aslanwang/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/aslan-wang.png" alt="Aslan Wang"><div class="staff-name">Aslan Wang</div><div class="board-role">MTS</div></a>
-      <a class="staff" href="https://www.linkedin.com/in/aaravmittal/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/aarav-mittal.jpg" alt="Aarav Mittal"><div class="staff-name">Aarav Mittal</div><div class="board-role">MTS</div></a>
-    </div>
-
-    <div class="staff-block">
-      <div class="eyebrow eyebrow-staff">ALUMNI EXEC · FOUNDING BOARD</div>
-      <div class="staff-grid">
-        <a class="staff" href="https://www.linkedin.com/in/ashleyn-castelino/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/ashleyn-castelino.png" alt="Ashleyn Castelino"><div class="staff-name">Ashleyn Castelino</div><div class="board-role">Founder &amp; President</div></a>
-        <a class="staff" href="https://www.linkedin.com/in/yaseenhalabi/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/yaseen-halabi.png" alt="Yaseen Halabi"><div class="staff-name">Yaseen Halabi</div><div class="board-role">Co-founder · VP of Education</div></a>
-        <a class="staff" href="https://www.linkedin.com/in/dannysilverstein/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/danny-silverstein.png" alt="Danny Silverstein"><div class="staff-name">Danny Silverstein</div><div class="board-role">Co-founder · VP of Education</div></a>
-        <a class="staff" href="https://www.linkedin.com/in/aadivya-raushan-245264240/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/aadivya-raushan.png" alt="Aadivya Raushan"><div class="staff-name">Aadivya Raushan</div><div class="board-role">VP of Education</div></a>
-        <a class="staff" href="https://www.linkedin.com/in/anton-charov/" target="_blank" rel="noopener"><img class="staff-photo" src="assets/team/anton-charov.png" alt="Anton Charov"><div class="staff-name">Anton Charov</div><div class="board-role">Co-founder · VP of Education</div></a>
-        <div class="staff"><div class="staff-photo staff-initials" aria-hidden="true">AW</div><div class="staff-name">Aaron Wang</div><div class="board-role">VP of Education</div></div>
+<Base title={meta.team.title} description={meta.team.description} current="people">
+  <section class="hero team-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-h">Who runs the club</h1>
+        <p class="hero__lead t-lead">A board and members of technical staff (MTS) run client work and build nights.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--xl" href="/join">Join the club</a>
+        </div>
       </div>
     </div>
   </section>
-</div>
 
-<section id="join" class="wrap">
-  <div class="doors">
-    <div class="door">
-      <div class="eyebrow">FOR COMPANIES</div>
-      <div class="door-title">Bring us a problem.</div>
-      <a class="button button-light door-cta" href="mailto:agenticaiuiuc@gmail.com">Email agenticaiuiuc@gmail.com</a>
-    </div>
-    <div class="door door-orange">
-      <div class="eyebrow">FOR STUDENTS</div>
-      <div class="door-title">Join a delivery team.</div>
-      <div class="button-row">
-        <a class="button button-outline-ink" href="https://discord.gg/PyGcv3VufB" target="_blank" rel="noopener">Join the Discord</a>
+  {groups.map((group) => (
+    <section class="section" id={group.id} aria-labelledby={`${group.id}-h`}>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id={`${group.id}-h`}>{group.heading}</h2>
+          {group.lead && <p class="t-lead">{group.lead}</p>}
+        </div>
+        <ul class:list={["people", { "people--small": group.small }]}>
+          {group.seats.map((seat) => {
+            const member = people[seat.id];
+            const Card = member.linkedin ? "a" : "div";
+            return (
+              <li>
+                <Card
+                  class="member"
+                  href={member.linkedin}
+                  target={member.linkedin ? "_blank" : undefined}
+                  rel={member.linkedin ? "noopener" : undefined}
+                  aria-label={member.linkedin ? `${member.name}, ${seat.role}, on LinkedIn` : undefined}
+                >
+                  {member.photo ? (
+                    <img class="member__photo" src={member.photo} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <span class="member__photo member__initials" aria-hidden="true">{initials(member.name)}</span>
+                  )}
+                  <span class="member__name">{member.name}</span>
+                  <span class="member__role">{seat.role}</span>
+                  {member.linkedin && <img class="member__in" src="/assets/social/linkedin.svg" alt="" width="16" height="16" />}
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+  ))}
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <img src="assets/agentic-white.png" alt="Agentic AI @ UIUC">
-    <div class="footer-links">
-      <a href="https://discord.gg/PyGcv3VufB" target="_blank" rel="noopener">Discord</a>
-      <a href="https://github.com/orgs/Agentic-AI-UIUC/repositories" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/orgs/OpenAgents-Illinois/repositories" target="_blank" rel="noopener">Open source</a>
-      <a href="socials.html">Socials</a>
+  <section class="section" id="worked-at" aria-labelledby="worked-h">
+    <div class="wrap">
+      <h2 id="worked-h">Our members of technical staff have experience at</h2>
+      <MarkStrip columns={5} />
     </div>
-    <div class="footer-copy">© 2026 · Urbana-Champaign, IL</div>
-  </div>
-</footer>
+  </section>
+</Base>
 
-</body>
-</html>
+<style>
+  /* a content page: the hero holds one line and a button, so it sizes to them instead of a full screen */
+  :global(main) > .hero.team-hero {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .team-hero h1 {
+    font-size: clamp(36px, 4.6vw, 68px);
+    line-height: 1.08;
+  }
+  .team-hero .hero__lead {
+    margin-top: var(--s-5, 24px);
+    max-width: 52ch;
+  }
+  .team-hero .btn-row {
+    display: flex;
+    margin-top: var(--s-6, 32px);
+  }
+  .team-hero .btn-row .btn {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gutter, 24px);
+  }
+  .people--small {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--s-4, 16px);
+  }
+  .people > li {
+    display: flex;
+  }
+  .member {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--s-2, 8px) var(--s-2, 8px) var(--s-4, 16px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    text-decoration: none;
+    transition:
+      transform 160ms ease-out,
+      border-color 160ms ease-out;
+  }
+  a.member:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-accent);
+  }
+  a.member:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .member__photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--r-sm, 8px);
+    margin-bottom: var(--s-3, 12px);
+    background: var(--p-bg);
+  }
+  .member__initials {
+    display: grid;
+    place-items: center;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 500;
+    color: var(--p-muted);
+  }
+  .member__name,
+  .member__role {
+    padding-inline: var(--s-2, 8px);
+  }
+  .member__name {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .member__role {
+    font-size: var(--t-small, 14px);
+    line-height: 1.3;
+    color: var(--p-muted);
+    padding-right: 32px;
+  }
+  .member__in {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: var(--s-4, 16px);
+    bottom: var(--s-4, 16px);
+    opacity: 0.45;
+    transition: opacity 160ms ease-out;
+  }
+  a.member:hover .member__in,
+  a.member:focus-visible .member__in {
+    opacity: 1;
+  }
+  .people--small .member__name {
+    font-size: 16px;
+  }
+  #worked-at h2 {
+    margin-bottom: var(--s-6, 32px);
+  }
+  @media (max-width: 1279px) {
+    .people {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .people--small {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 820px) {
+    .people,
+    .people--small {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .people,
+    .people--small {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-3, 12px);
+    }
+    .member__name,
+    .people--small .member__name {
+      font-size: 15px;
+    }
+    .member__role {
+      font-size: 13px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .member,
+    .member__in {
+      transition: none;
+    }
+    a.member:hover {
+      transform: none;
+    }
+  }
+</style>

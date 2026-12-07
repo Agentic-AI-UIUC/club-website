@@ -1,100 +1,212 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Events | Agentic AI @ UIUC</title>
-<meta name="description" content="Fall 2026 events: Monday lectures and build nights, plus company talks and recruiting events.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+---
+import Base from "../layouts/Base.astro";
+import LogList from "../components/LogList.astro";
+import { events, nextBuildNight } from "../data/events";
+import { contact, links, meta, partnerMarks } from "../data/site";
+import { nextBuildNightText, type Entry as LogEntry } from "../lib/log";
 
-<div class="photo-hero events">
-<nav>
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Agentic AI"></a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="events.html" aria-current="page">Events</a></li>
-  </ul>
-  <a class="btn btn-fill btn-sm" href="join.html">Join us →</a>
-</nav>
+const now = new Date();
+const nextText = nextBuildNightText(nextBuildNight, now);
+const dated = nextText !== nextBuildNightText(null, now);
 
-<header class="hero">
-  <p class="kicker reveal">Fall 2026 · Mondays 7-9 PM</p>
-  <h1 class="mega">
-    <span class="reveal">The</span>
-    <span class="stroke reveal">events.</span>
-  </h1>
-  <div class="hero-row">
-    <p class="hero-sub">Every Monday there's a short lecture, then a build night. Companies also come in for talks, workshops, and recruiting events.</p>
-  </div>
-</header>
-</div>
+const weekday = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
+const venuePhoto = { src: "/assets/scd-night.png", alt: "Siebel Center for Design at night" };
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">&nbsp;MON = LECTURE + BUILD NIGHT ✦ NO PREREQUISITES ✦ ALL MAJORS WELCOME ✦ BRING A LAPTOP ✦&nbsp;MON = LECTURE + BUILD NIGHT ✦ NO PREREQUISITES ✦ ALL MAJORS WELCOME ✦ BRING A LAPTOP ✦</div>
-</div>
+// events.ts leaves most records blank; the day, guest count and partner site give every row something to open.
+const rows: LogEntry[] = events.map((e) => {
+  const day = e.summary || `${weekday.format(new Date(`${e.date}T00:00:00Z`))}.`;
+  const partners = partnerMarks.filter((m) => m.href && e.client?.toLowerCase().includes(m.name.toLowerCase()));
+  return {
+    ...e,
+    summary: e.guests ? `${day} ${e.guests} guests.` : day,
+    links: [...e.links, ...partners.map((m) => ({ label: m.name, href: m.href as string }))],
+    photo: e.photo ?? (e.id === "2026-10-12-microsoft-copilot" ? venuePhoto : undefined),
+  };
+});
+---
 
-<section>
-  <div class="section-head">
-    <h2>This semester</h2>
-    <span class="count">BUILD NIGHTS · MONDAYS 7-9 PM</span>
-  </div>
+<Base title={meta.events.title} description={meta.events.description} current="events">
+  <section class="hero ev-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap grid ev-hero__grid">
+      <div class="hero-text span-6">
+        <h1 id="hero-h">Every Monday, a lecture and a build night</h1>
+        <p class="hero__lead">
+          Bring a laptop. Companies also come in for talks, workshops and recruiting events.
+        </p>
+        <ul class="facts" aria-label="Who can come">
+          <li>No prerequisites</li>
+          <li>All majors welcome</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--xl" href="/join">Join the club</a>
+          <a class="btn btn--secondary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
+        </div>
+      </div>
+      <aside class="sched span-5 start-8" aria-labelledby="sched-h">
+        <h2 class="sched__when" id="sched-h">Mondays, 7 to 9 PM</h2>
+        <ol class="sched__steps">
+          <li>
+            <img src="/assets/lecture.png" alt="A lecture at the club" width="1280" height="960" fetchpriority="high" />
+            <span class="sched__n">01</span>
+            <span class="sched__what">A short lecture</span>
+          </li>
+          <li>
+            <img src="/assets/events-hero.jpg" alt="Students at a build night" width="1400" height="932" fetchpriority="high" />
+            <span class="sched__n">02</span>
+            <span class="sched__what">Build night</span>
+          </li>
+        </ol>
+        <p class="sched__next">
+          {dated && <span class="sched__label">Next build night</span>}
+          {nextText}
+        </p>
+      </aside>
+    </div>
+  </section>
 
-  <div class="week">
-    <div class="wk">Oct 12</div>
-    <div class="slot"><p class="day">Mon · 7:30 PM · Build Night</p><h4>Agent Build Night supported by <span class="co">Microsoft Copilot</span></h4></div>
-    <div class="slot"><p>Siebel Center for Design · 50 guests</p></div>
-  </div>
-  <div class="week">
-    <div class="wk">Oct 5</div>
-    <div class="slot"><p class="day">Mon · 7:00 PM · Build Night</p><h4><span class="co">Jev</span> Build Night</h4></div>
-    <div class="slot"><p>Siebel Center for Design · 34 guests</p></div>
-  </div>
-  <div class="week">
-    <div class="wk">Sep 21</div>
-    <div class="slot"><p class="day">Mon · Talk</p><h4><span class="co">Optiver</span> Talk &amp; Recruiting Event</h4></div>
-    <div class="slot"></div>
-  </div>
-  <div class="week">
-    <div class="wk">Sep 13</div>
-    <div class="slot"><p class="day">Sun · Workshop</p><h4>Agentic AI Workshop with Founders Illinois</h4></div>
-    <div class="slot"></div>
-  </div>
-  <div class="week">
-    <div class="wk">Sep 8</div>
-    <div class="slot"><p class="day">Tue · Q&amp;A</p><h4><span class="co">Vals AI</span> Live Recruiter &amp; Engineer Q&amp;A</h4></div>
-    <div class="slot"></div>
-  </div>
-  <div class="week">
-    <div class="wk">Sep 3</div>
-    <div class="slot"><p class="day">Thu · Build Night</p><h4><span class="co">SpaceXAI</span> Build Night: GrokBot</h4></div>
-    <div class="slot"></div>
-  </div>
-</section>
+  <section class="section" id="fall" aria-labelledby="fall-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fall-h">Fall 2026</h2>
+        <p class="t-lead">{events.length} events this semester, newest first. Open a row for the details.</p>
+      </div>
+      <LogList entries={rows} now={now} label="Fall 2026 events" openId="2026-11-06-replit" photoHeight="320px" />
+    </div>
+  </section>
 
-<div class="cta-band">
-  <h2>See you Monday.</h2>
-  <p>Build nights run every Monday, 7-9 PM. Bring a laptop.</p>
-  <a class="btn btn-fill" href="join.html">Join Agentic AI</a>
-</div>
+  <Fragment slot="close">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Run an event with us</h2>
+        <p class="t-lead">Optiver, Replit, Lovable and others have run talks, workshops and build nights with the club.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
+        <a class="close-link" href="/join">Students: join the club</a>
+      </div>
+    </div>
+  </Fragment>
+</Base>
 
-<footer>
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt="Agentic AI"></a>
-  <ul>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="events.html">Events</a></li>
-    <li><a href="join.html">Join</a></li>
-  </ul>
-  <span>Agentic AI @ UIUC · Urbana-Champaign, IL</span>
-</footer>
-
-</body>
-</html>
+<style>
+  .ev-hero__grid {
+    align-items: start;
+  }
+  .hero-text h1 {
+    font-size: clamp(36px, 4.6vw, 68px);
+    line-height: 1.08;
+    max-width: 16ch;
+  }
+  .hero-text .hero__lead {
+    margin-top: var(--s-5, 24px);
+    max-width: 44ch;
+  }
+  .ev-hero .btn-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--s-3, 12px);
+  }
+  .ev-hero .btn-row .btn {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .facts {
+    list-style: none;
+    margin: var(--s-5, 24px) 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2, 8px);
+  }
+  .facts li {
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent);
+    border-radius: 999px;
+    font-size: var(--t-small, 14px);
+  }
+  .sched {
+    align-self: stretch;
+    max-height: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4, 16px);
+    padding: var(--s-5, 24px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+  }
+  .sched__when {
+    margin: 0;
+    font-size: 24px;
+  }
+  .sched__steps {
+    flex: 1 1 auto;
+    min-height: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 2px var(--s-3, 12px);
+  }
+  .sched__steps li {
+    grid-row: span 3;
+    display: grid;
+    grid-template-rows: subgrid;
+    min-height: 0;
+  }
+  .sched__steps img {
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    object-fit: cover;
+    border-radius: var(--r-sm, 8px);
+    margin-bottom: var(--s-2, 8px);
+  }
+  .sched__n,
+  .sched__label {
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .sched__what {
+    font-weight: 500;
+  }
+  .sched__next {
+    margin: 0;
+    padding-top: var(--s-4, 16px);
+    border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+  }
+  .sched__label {
+    display: block;
+  }
+  .section-head .t-lead {
+    margin-top: var(--s-3, 12px);
+  }
+  .close-link {
+    align-self: center;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
+  }
+  .close-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  @media (max-width: 1023px) {
+    .sched {
+      margin-top: var(--s-6, 32px);
+    }
+    .sched__steps {
+      grid-template-rows: auto auto auto;
+    }
+    .sched__steps img {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

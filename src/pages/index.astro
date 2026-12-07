@@ -25,7 +25,7 @@ const services = [
   <section class="hero home-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap grid home-hero__grid">
       <div class="hero-text span-7">
-        <h1 id="hero-h">Students building AI agents at Illinois.</h1>
+        <h1 id="hero-h">Students building AI agents at Illinois</h1>
         <p class="hero__lead">
           We're a student organization at the University of Illinois that meets every Monday for a lecture and a
           build night. Our project teams build AI systems for real clients.
@@ -36,7 +36,7 @@ const services = [
           <li>Free to join</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="/join.html">Join the club</a>
+          <a class="btn btn--primary btn--xl" href="/join">Join the club</a>
           <a class="btn btn--secondary btn--xl" href="#companies">Work with us</a>
         </div>
       </div>
@@ -55,37 +55,27 @@ const services = [
     <div class="wrap">
       <div class="section-head">
         <h2 id="ways-h">How to get involved</h2>
-        <p class="t-lead">All three start with the Monday lecture.</p>
+        <p class="t-lead">Both start with the Monday lecture.</p>
       </div>
       <ol class="ways">
         <li>
-          <a class="way" href="/join.html">
+          <a class="way" href="/join">
             <img class="way__visual" src="/assets/lecture.png" alt="A lecture at the club" loading="lazy" decoding="async" />
             <span class="way__num">01</span>
             <h3 class="way__title">Member</h3>
-            <p class="way__text">Come to the Monday lectures and workshops.</p>
+            <p class="way__text">
+              Come to the Monday lectures and workshops, and work on the club's {openSource.length} open-source projects on
+              GitHub.
+            </p>
             <span class="way__go">Sign up</span>
           </a>
         </li>
         <li>
-          <a class="way" href="/join.html">
+          <a class="way" href="/join">
             <img class="way__visual" src="/assets/projects/voiceos.png" alt="VoiceOS, one of the club's clients" loading="lazy" decoding="async" />
             <span class="way__num">02 · MTS</span>
-            <h3 class="way__title">Project Developer</h3>
-            <p class="way__text">Go to the lectures and join a team building for a client, like VoiceOS or ChatOverflow.</p>
-            <span class="way__go">Sign up</span>
-          </a>
-        </li>
-        <li>
-          <a class="way" href="/join.html">
-            <div class="way__visual way__ui" data-ui aria-hidden="true">
-              <span class="way__ui-path">~/agentic-ai-uiuc/open-source</span>
-              {openSource.slice(0, 5).map((p) => <span>{p.title}</span>)}
-              <span class="way__ui-more">+ {openSource.length - 5} more</span>
-            </div>
-            <span class="way__num">03 · MTS</span>
-            <h3 class="way__title">Open-Source Developer</h3>
-            <p class="way__text">Go to the lectures and work on the club's {openSource.length} open-source projects on GitHub.</p>
+            <h3 class="way__title">Member of Technical Staff</h3>
+            <p class="way__text">Go to the lectures and join a team building a project for a client, like VoiceOS or ChatOverflow.</p>
             <span class="way__go">Sign up</span>
           </a>
         </li>
@@ -122,8 +112,8 @@ const services = [
       </div>
       <h3 class="companies__now">Current clients</h3>
       <ol class="log" aria-label="Current clients">
-        <Entry entry={client("voiceos")} now={now} href="/projects.html" />
-        <Entry entry={client("chatoverflow")} now={now} href="/projects.html" />
+        <Entry entry={client("voiceos")} now={now} href="/projects" />
+        <Entry entry={client("chatoverflow")} now={now} href="/projects" />
       </ol>
     </div>
   </section>
@@ -133,10 +123,10 @@ const services = [
       <div class="recent grid">
         <div class="recent__list span-7">
           <h2 id="recent-h">Recent events</h2>
-          <LogList entries={recent} now={now} label="Recent events" href="/events.html" phoneLimit={2} />
+          <LogList entries={recent} now={now} label="Recent events" href="/events" phoneLimit={2} />
           <p class="more-links">
-            <a href="/events.html">All events</a>
-            <a href="/projects.html">All projects</a>
+            <a href="/events">All events</a>
+            <a href="/projects">All projects</a>
           </p>
         </div>
         <img
@@ -166,7 +156,7 @@ const services = [
     <div class="wrap">
       <div class="team-head">
         <h2 id="team-h">The team</h2>
-        <a href="/team.html">See the full team</a>
+        <a href="/team">See the full team</a>
       </div>
       <ul class="team-grid">
         {currentTeam.map((seat) => {
@@ -191,7 +181,7 @@ const services = [
 
   <section class="section" id="worked-at" aria-labelledby="worked-h">
     <div class="wrap">
-      <h2 id="worked-h">Our members of technical staff have received offers from</h2>
+      <h2 id="worked-h">Our members of technical staff have experience at</h2>
       <MarkStrip columns={5} />
     </div>
   </section>
@@ -206,7 +196,7 @@ const services = [
         <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email us</a>
         <button class="copy-link" type="button" data-copy={contact.email}>Copy address</button>
       </div>
-      <p class="close-students">Students: start at the next build night. <a href="/join.html">Join a team</a></p>
+      <p class="close-students">Students: start at the next build night. <a href="/join">Join a team</a></p>
     </div>
   </Fragment>
 </Base>
@@ -264,7 +254,7 @@ const services = [
     margin: var(--s-6, 32px) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gutter, 24px);
   }
   .way {
@@ -293,20 +283,6 @@ const services = [
     object-fit: cover;
     border-radius: var(--r-sm, 8px);
     margin-bottom: var(--s-2, 8px);
-  }
-  .way__ui {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    padding: var(--s-4, 16px);
-    background: var(--p-bg);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    font-size: 13px;
-  }
-  .way__ui-path,
-  .way__ui-more {
-    color: var(--p-muted);
   }
   .way__num {
     font-size: var(--t-small, 14px);
