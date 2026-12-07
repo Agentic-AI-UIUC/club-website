@@ -32,9 +32,17 @@ const words = title.split(" ");
   <span class="page-hero__shade" aria-hidden="true"></span>
   <div class="wrap">
     <div class="hero-text">
-      <h1 id="hero-h">
-        {words.map((word, i) => <span class="tok" style={`--i: ${i}`}>{word}{i < words.length - 1 ? " " : ""}</span>)}<span class="caret" style={`--i: ${words.length}`} aria-hidden="true"></span>
-      </h1>
+      {home ? (
+        <>
+          {/* the stream plays on the first home view of a visit; later views show the title at once */}
+          <script is:inline>try{sessionStorage.getItem("streamed")?document.documentElement.classList.add("streamed"):sessionStorage.setItem("streamed","1")}catch(e){}</script>
+          <h1 id="hero-h">
+            {words.map((word, i) => <span class="tok" style={`--i: ${i}`}>{word}{i < words.length - 1 ? " " : ""}</span>)}<span class="caret" style={`--i: ${words.length}`} aria-hidden="true"></span>
+          </h1>
+        </>
+      ) : (
+        <h1 id="hero-h">{title}</h1>
+      )}
       <p class="hero__lead t-lead">{lead}</p>
       <slot name="meta" />
       <slot />
@@ -122,6 +130,12 @@ const words = title.split(" ");
     100% {
       opacity: 0;
     }
+  }
+  :global(html.streamed) .tok {
+    animation: none;
+  }
+  :global(html.streamed) .caret {
+    display: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .tok {
