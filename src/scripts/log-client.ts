@@ -1,4 +1,18 @@
 let started = false;
+let instagram: Promise<void> | undefined;
+
+// Instagram's script loads only once a record with a post is shown
+function embedPosts(root: Element | null): void {
+  if (!root?.querySelector(".instagram-media")) return;
+  instagram ??= new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://www.instagram.com/embed.js";
+    script.async = true;
+    script.onload = () => resolve();
+    document.head.append(script);
+  });
+  instagram.then(() => (window as { instgrm?: { Embeds: { process(): void } } }).instgrm?.Embeds.process());
+}
 
 export function initLog(): void {
   if (started) return;
@@ -6,6 +20,7 @@ export function initLog(): void {
   for (const entry of document.querySelectorAll<HTMLElement>(".entry:not([data-open])")) {
     entry.querySelector(".entry__record")?.setAttribute("hidden", "");
   }
+  for (const entry of document.querySelectorAll<HTMLElement>(".entry[data-open]")) embedPosts(entry.querySelector(".entry__record"));
 
   document.addEventListener("click", (event) => {
     const row = (event.target as Element).closest<HTMLButtonElement>("button.entry__row");
@@ -23,6 +38,7 @@ export function initLog(): void {
       entry.setAttribute("data-open", "");
       row.setAttribute("aria-expanded", "true");
       entry.querySelector(".entry__record")?.removeAttribute("hidden");
+      embedPosts(entry.querySelector(".entry__record"));
     }
   });
 

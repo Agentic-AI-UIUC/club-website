@@ -77,7 +77,7 @@ export const events: Entry[] = [
     kind: "Build night",
     title: "Build Night with the OpenAI Student Collective",
     client: "OpenAI Student Collective",
-    clientLogo: "/assets/clients/openai-white.svg",
+    clientLogo: "/assets/clients/openai-wordmark-white.svg",
     summary: "Kash and Billy from the OpenAI Student Collective demoed Codex Dots live, then everyone tried plugins on their own ideas. Seventy-two people came.",
     highlight: true,
     instagram: "https://www.instagram.com/p/DfI_bcniApH/",

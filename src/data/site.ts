@@ -17,7 +17,7 @@ export const meta: Record<PageKey, PageMeta> = {
   },
   projects: {
     title: "Projects | Agentic AI @ UIUC",
-    description: "30+ member-built agent projects shipped last semester at UIUC's largest AI club.",
+    description: "Client projects, the NanoClaw competition and 21 agent projects built by members of Agentic AI @ UIUC.",
   },
   team: {
     title: "Team | Agentic AI @ UIUC",
