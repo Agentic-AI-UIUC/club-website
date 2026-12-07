@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import LogList from "../components/LogList.astro";
 import { events, nextBuildNight } from "../data/events";
-import { contact, links, meta, partnerMarks } from "../data/site";
+import { contact, links, meta } from "../data/site";
 import { nextBuildNightText, type Entry as LogEntry } from "../lib/log";
 
 const now = new Date();
@@ -11,15 +11,10 @@ const dated = nextText !== nextBuildNightText(null, now);
 
 const venuePhoto = { src: "/assets/scd-night.png", alt: "Siebel Center for Design at night" };
 
-// partner sites give every record a link out
-const rows: LogEntry[] = events.map((e) => {
-  const partners = partnerMarks.filter((m) => m.href && e.client?.toLowerCase().includes(m.name.toLowerCase()));
-  return {
-    ...e,
-    links: [...e.links, ...partners.map((m) => ({ label: m.name, href: m.href as string }))],
-    photo: e.photo ?? (e.id === "2026-10-12-microsoft-copilot" ? venuePhoto : undefined),
-  };
-});
+const rows: LogEntry[] = events.map((e) => ({
+  ...e,
+  photo: e.photo ?? (e.id === "2026-10-12-microsoft-copilot" ? venuePhoto : undefined),
+}));
 ---
 
 <Base title={meta.events.title} description={meta.events.description} current="events">
