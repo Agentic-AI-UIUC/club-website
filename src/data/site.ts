@@ -76,7 +76,7 @@ export const interestForm = {
       required: true,
       // values must match the Google Form's choices exactly or the answer is dropped
       options: [
-        { value: "Member-Attend lectures and workshops", label: "Member: build nights and open-source projects" },
+        { value: "Member-Attend lectures and workshops", label: "Member: Monday build nights, plus open-source projects if you want" },
         {
           value: "MTS(Project Developer)-Attend lectures and actively participate in projects",
           label: "Member of Technical Staff (MTS): build nights and client projects",
