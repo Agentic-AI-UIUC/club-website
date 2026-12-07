@@ -13,7 +13,7 @@ export const meta: Record<PageKey, PageMeta> = {
   },
   events: {
     title: "Events | Agentic AI @ UIUC",
-    description: "Fall 2026 events: Monday build nights where companies bring their platforms, plus talks and recruiting events.",
+    description: "Fall 2026 events: Monday build nights around a new AI tool each week, plus talks and recruiting events.",
   },
   projects: {
     title: "Projects | Agentic AI @ UIUC",

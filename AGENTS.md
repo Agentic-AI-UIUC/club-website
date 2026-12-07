@@ -36,5 +36,5 @@ Use Bun, not npm: `bun install`, `bun run dev`, `bun run build`, `bun run test`.
 
 ## Facts that are easy to get wrong
 
-- Build nights are Mondays: a company brings its platform and students build AI agents and software with it. There are no lectures.
+- Build nights are Mondays: each one centers on a new AI tool (a company's platform or a new model) and students build AI agents and software with it. There are no lectures.
 - Push a branch to `Agentic-AI-UIUC/club-website` and open a pull request against `main`. A merge to `main` deploys the live site through Vercel, so changes reach it only through pull requests.

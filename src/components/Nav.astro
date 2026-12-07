@@ -1,6 +1,6 @@
 ---
 interface Props {
-  current?: "work" | "events" | "people" | "join";
+  current?: "work" | "events";
 }
 
 const { current } = Astro.props;
@@ -8,8 +8,6 @@ const { current } = Astro.props;
 const items = [
   { key: "events", label: "Build nights", href: "/events" },
   { key: "work", label: "Projects", href: "/projects" },
-  { key: "people", label: "Team", href: "/team" },
-  { key: "join", label: "Join", href: "/#join" },
 ];
 ---
 

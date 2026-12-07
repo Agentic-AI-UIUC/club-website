@@ -40,7 +40,7 @@ const ways = [
   {
     option: member,
     title: "Member",
-    text: `Come to the Monday build nights and get hands-on with each week's company platform. You can also work on the club's ${openSource.length} open-source projects.`,
+    text: `Come to the Monday build nights and get hands-on with each week's AI tool. You can also work on the club's ${openSource.length} open-source projects.`,
   },
   {
     option: mts,
@@ -263,13 +263,14 @@ const ways = [
     align-items: start;
     row-gap: var(--s-5, 24px);
   }
-  .step + .step::before {
+  /* runs from under this step's circle to just above the next one */
+  .step:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: 21px;
-    top: calc(-1 * var(--s-8, 64px) + 8px);
-    height: calc(var(--s-8, 64px) - 16px);
-    border-left: 1px dashed color-mix(in srgb, var(--p-ink) 30%, transparent);
+    left: 21.5px;
+    top: 52px;
+    bottom: calc(8px - var(--s-8, 64px));
+    border-left: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
   }
   .step__head {
     display: grid;
@@ -537,7 +538,7 @@ const ways = [
   }
 
   @media (max-width: 1023px) {
-    .step + .step::before {
+    .step:not(:last-child)::after {
       display: none;
     }
   }

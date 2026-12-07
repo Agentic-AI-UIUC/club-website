@@ -9,16 +9,13 @@ const now = new Date();
 const nextText = nextBuildNightText(nextBuildNight, now);
 const dated = nextText !== nextBuildNightText(null, now);
 
-const weekday = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
 const venuePhoto = { src: "/assets/scd-night.png", alt: "Siebel Center for Design at night" };
 
-// events.ts leaves most records blank; the day, guest count and partner site give every row something to open.
+// partner sites give every record a link out
 const rows: LogEntry[] = events.map((e) => {
-  const day = e.summary || `${weekday.format(new Date(`${e.date}T00:00:00Z`))}.`;
   const partners = partnerMarks.filter((m) => m.href && e.client?.toLowerCase().includes(m.name.toLowerCase()));
   return {
     ...e,
-    summary: e.guests ? `${day} ${e.guests} guests.` : day,
     links: [...e.links, ...partners.map((m) => ({ label: m.name, href: m.href as string }))],
     photo: e.photo ?? (e.id === "2026-10-12-microsoft-copilot" ? venuePhoto : undefined),
   };
@@ -31,15 +28,15 @@ const rows: LogEntry[] = events.map((e) => {
       <div class="hero-text span-6">
         <h1 id="hero-h">Every Monday, a build night</h1>
         <p class="hero__lead">
-          A company brings its platform and students build AI agents and software with it. Bring a laptop. Companies
-          also come in for talks and recruiting events.
+          Each week centers on a new AI tool, like a company's platform or a new model, and students build AI agents and
+          software with it. Bring a laptop. Companies also come in for talks and recruiting events.
         </p>
         <ul class="facts" aria-label="Who can come">
           <li>No prerequisites</li>
           <li>All majors are welcome</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="/#join">Join the club</a>
+          <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
           <a class="btn btn--secondary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
         </div>
       </div>
@@ -49,7 +46,7 @@ const rows: LogEntry[] = events.map((e) => {
           <li>
             <img src="/assets/lecture.png" alt="Students at a club event" width="1280" height="960" fetchpriority="high" />
             <span class="sched__n">01</span>
-            <span class="sched__what">A company brings its platform</span>
+            <span class="sched__what">A new AI tool each week</span>
           </li>
           <li>
             <img src="/assets/events-hero.jpg" alt="Students at a build night" width="1400" height="932" fetchpriority="high" />
@@ -83,7 +80,7 @@ const rows: LogEntry[] = events.map((e) => {
       </div>
       <div class="btn-row">
         <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
-        <a class="close-link" href="/#join">Students: join the club</a>
+        <a class="close-link" href="/#join">Students: join us</a>
       </div>
     </div>
   </Fragment>
