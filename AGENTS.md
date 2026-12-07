@@ -26,6 +26,10 @@ The rules it enforces, in short:
 - Keep every fact, name, number and date. Never invent figures, quotes, dates, employers or clients.
 - Quoted posts (Instagram, LinkedIn) and proper names stay as written.
 
+## Code
+
+Write a comment only when the code can't explain itself, usually to say why something is done, and keep it to one short line. Skip comments that repeat what the code does, and delete commented-out code.
+
 ## Tooling
 
 Use Bun, not npm: `bun install`, `bun run dev`, `bun run build`, `bun run test`. Commit `bun.lock`.
