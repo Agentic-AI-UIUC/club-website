@@ -1,5 +1,8 @@
 ---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { workedAt } from "../data/site";
+import { logoHeight, logoRatio } from "../lib/logo";
 
 interface Mark {
   name: string;
@@ -16,6 +19,7 @@ interface Props {
 }
 
 const { heading, marks = workedAt, columns = 8 } = Astro.props;
+const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), 4400, 60);
 ---
 
 <div class="marks" style={`--cols: ${columns}`}>
@@ -35,6 +39,7 @@ const { heading, marks = workedAt, columns = 8 } = Astro.props;
               <img
                 class:list={["marks__img", { "is-light": !mark.colorSrc && mark.light }]}
                 src={mark.colorSrc ?? mark.src}
+                style={`--logo-h: ${height((mark.colorSrc ?? mark.src) as string)}px`}
                 alt={mark.name}
                 loading="lazy"
               />
@@ -89,7 +94,8 @@ const { heading, marks = workedAt, columns = 8 } = Astro.props;
     outline-offset: 2px;
   }
   .marks__img {
-    max-height: 36px;
+    height: var(--logo-h);
+    width: auto;
     max-width: 100%;
     min-width: 0;
     object-fit: contain;
@@ -117,7 +123,7 @@ const { heading, marks = workedAt, columns = 8 } = Astro.props;
       padding: 0 var(--s-3, 12px);
     }
     .marks__img {
-      max-height: 26px;
+      height: calc(var(--logo-h) * 0.7);
     }
   }
   @media (prefers-reduced-motion: reduce) {

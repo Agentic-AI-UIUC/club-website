@@ -32,8 +32,9 @@ describe("people", () => {
 });
 
 describe("site", () => {
-  test("workedAt has 16 logos, biggest names first, all on disk", () => {
-    expect(workedAt).toHaveLength(16);
+  test("workedAt has 15 logos, biggest names first, all on disk", () => {
+    expect(workedAt).toHaveLength(15);
+    expect(workedAt.some((w) => w.name === "Illinois")).toBe(false);
     expect(workedAt.slice(0, 3).map((w) => w.name)).toEqual(["NVIDIA", "OpenAI", "Amazon"]);
     for (const w of workedAt) expect(inPublic(w.src)).toBe(true);
   });

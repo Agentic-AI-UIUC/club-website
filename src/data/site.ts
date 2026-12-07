@@ -84,14 +84,10 @@ export const interestForm = {
       required: true,
       // values must match the Google Form's choices exactly or the answer is dropped
       options: [
-        { value: "Member-Attend lectures and workshops", label: "Member: attend lectures & workshops" },
+        { value: "Member-Attend lectures and workshops", label: "Member: lectures, workshops and open-source projects" },
         {
           value: "MTS(Project Developer)-Attend lectures and actively participate in projects",
-          label: "MTS (Project Developer): lectures + club projects",
-        },
-        {
-          value: "MTS(Open-Source Developer) - Attend lectures and contribute to opensource projects",
-          label: "MTS (Open-Source Developer): lectures + open-source projects",
+          label: "Member of Technical Staff (MTS): lectures and client projects",
         },
       ],
     },
@@ -136,16 +132,15 @@ export const workedAt: WorkedAt[] = [
   { name: "OpenAI", src: "/assets/devs/openai.svg", href: "https://openai.com" },
   { name: "Amazon", src: "/assets/devs/amazon.png", href: "https://www.amazon.com" },
   { name: "Databricks", src: "/assets/devs/databricks.png", href: "https://databricks.com" },
+  { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
   { name: "Samsung", src: "/assets/devs/samsung.svg", href: "https://www.samsung.com" },
   { name: "IBM", src: "/assets/devs/ibm.svg", href: "https://www.ibm.com" },
   { name: "Palantir", src: "/assets/devs/palantir.svg", href: "https://www.palantir.com" },
   { name: "Snowflake", src: "/assets/devs/snowflake.svg", href: "https://www.snowflake.com" },
   { name: "Y Combinator", src: "/assets/devs/ycombinator.svg", href: "https://www.ycombinator.com" },
   { name: "Epic Games", src: "/assets/devs/epicgames.svg", href: "https://www.epicgames.com" },
-  { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
   { name: "Rivian", src: "/assets/devs/rivian.png", href: "https://rivian.com" },
   { name: "Ericsson", src: "/assets/devs/ericsson.svg", href: "https://www.ericsson.com" },
   { name: "Brunswick", src: "/assets/devs/brunswick.png", href: "https://www.brunswick.com" },
   { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", light: true, href: "https://voiceos.com" },
-  { name: "Illinois", src: "/assets/devs/illinois.png", href: "https://illinois.edu" },
 ];
