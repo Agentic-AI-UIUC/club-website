@@ -133,19 +133,19 @@ export interface WorkedAt {
 }
 
 export const workedAt: WorkedAt[] = [
+  { name: "Amazon", src: "/assets/devs/amazon.png", href: "https://www.amazon.com" },
   { name: "NVIDIA", src: "/assets/devs/nvidia.svg", href: "https://www.nvidia.com" },
   { name: "OpenAI", src: "/assets/devs/openai.svg", href: "https://openai.com" },
-  { name: "Amazon", src: "/assets/devs/amazon.png", href: "https://www.amazon.com" },
   { name: "Databricks", src: "/assets/devs/databricks.png", href: "https://databricks.com" },
-  { name: "Microsoft", src: "/assets/devs/microsoft.svg", href: "https://www.microsoft.com" },
   { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
+  { name: "Microsoft", src: "/assets/devs/microsoft.svg", href: "https://www.microsoft.com" },
   { name: "Samsung", src: "/assets/devs/samsung.svg", href: "https://www.samsung.com" },
-  { name: "IBM", src: "/assets/devs/ibm.svg", href: "https://www.ibm.com" },
   { name: "John Deere", src: "/assets/devs/johndeere.svg", href: "https://www.deere.com", scale: 1.4 },
-  { name: "Palantir", src: "/assets/devs/palantir.svg", href: "https://www.palantir.com" },
+  { name: "IBM", src: "/assets/devs/ibm.svg", href: "https://www.ibm.com" },
   { name: "Snowflake", src: "/assets/devs/snowflake.svg", href: "https://www.snowflake.com" },
   { name: "Caterpillar", src: "/assets/devs/caterpillar.svg", href: "https://www.caterpillar.com" },
   { name: "Y Combinator", src: "/assets/devs/ycombinator.svg", href: "https://www.ycombinator.com" },
+  { name: "Palantir", src: "/assets/devs/palantir.svg", href: "https://www.palantir.com" },
   { name: "Arcade", src: "/assets/devs/arcade.svg", href: "https://www.arcade.software" },
   { name: "Epic Games", src: "/assets/devs/epicgames.svg", href: "https://www.epicgames.com" },
   { name: "Rivian", src: "/assets/devs/rivian.png", href: "https://rivian.com" },
