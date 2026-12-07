@@ -11,6 +11,7 @@
   --display-weight: 600;
   --display-tracking: -0.02em;
   --display-tracking-xl: -0.03em;
+  --head-gap: 32px;
 }
 
 /* solid orange is only for primary buttons; every hover is an orange border or underline, never a lift */

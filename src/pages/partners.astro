@@ -40,7 +40,9 @@ const services = [
 
   <section class="section" id="ways" aria-labelledby="ways-h">
     <div class="wrap">
-      <h2 class="section-title" id="ways-h">Ways to work with us</h2>
+      <div class="section-head">
+        <h2 id="ways-h">Ways to work with us</h2>
+      </div>
       <ul class="services">
         {services.map((s) => (
           <li class="card">
@@ -54,7 +56,7 @@ const services = [
 
   <section class="section" id="stories" aria-labelledby="stories-h">
     <div class="wrap">
-      <div class="section-head stories-head">
+      <div class="section-head">
         <h2 id="stories-h">What partners have done with us</h2>
         <p class="t-lead">Hover or tap a card to see what each partner did.</p>
       </div>
@@ -96,9 +98,6 @@ const services = [
   #logos {
     border-top: 0;
   }
-  .section-title {
-    margin: 0 0 var(--s-6, 32px);
-  }
   .services {
     list-style: none;
     margin: 0;
@@ -113,12 +112,6 @@ const services = [
   }
   .services p {
     margin: 0;
-  }
-  .stories-head {
-    margin-bottom: var(--s-6, 32px);
-  }
-  .stories-head .t-lead {
-    margin-top: var(--s-3, 12px);
   }
   .flips {
     list-style: none;
