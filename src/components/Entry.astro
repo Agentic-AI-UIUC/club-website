@@ -322,4 +322,12 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
       transition: none;
     }
   }
+  .person-link {
+    color: inherit;
+    text-decoration: underline 1px color-mix(in srgb, var(--p-ink) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .person-link:hover {
+    text-decoration-color: var(--p-accent);
+  }
 </style>
