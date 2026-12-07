@@ -23,7 +23,7 @@ export const events: Entry[] = [
     id: "2026-11-06-replit",
     date: "2026-11-06",
     kind: "Build night",
-    title: "Build Night + Networking (with Replit and CUBE Consulting)",
+    title: "Build Night and Networking with Replit and CUBE Consulting",
     client: "Replit · CUBE Consulting",
     clientLogo: "/assets/clients/replit-light.png",
     summary: "A build night and networking event with Replit and CUBE Consulting, with Brandon Middleton, Head of Education at Replit, at the Siebel Center for Design.",
