@@ -48,11 +48,11 @@ const services = [
       <div class="section-head">
         <h2 id="ways-h">Ways to work with us</h2>
       </div>
-      <ul class="services">
+      <ul class="ledger">
         {services.map((s) => (
-          <li class="card">
-            <h3 class="services__title">{s.title}</h3>
-            <p>{s.text}</p>
+          <li class="ledger__row services__row">
+            <h3 class="ledger__title">{s.title}</h3>
+            <p class="ledger__text">{s.text}</p>
           </li>
         ))}
       </ul>
@@ -98,20 +98,13 @@ const services = [
 </Base>
 
 <style>
-  .services {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--gutter, 24px);
+  .services__row {
+    grid-template-columns: 18rem minmax(0, 1fr);
   }
-  .services__title {
-    margin: 0 0 var(--s-2, 8px);
-    font-size: 18px;
-  }
-  .services p {
-    margin: 0;
+  @media (max-width: 767px) {
+    .services__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .stories {
     list-style: none;
@@ -173,7 +166,7 @@ const services = [
     font-size: clamp(44px, 3.4vw, 60px);
     line-height: 0.9;
     text-transform: uppercase;
-    color: var(--p-accent);
+    color: var(--p-ink);
   }
   .story__text {
     margin: 0;
@@ -194,14 +187,8 @@ const services = [
     .story--text {
       grid-column: 1 / -1;
     }
-    .services {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
   @media (max-width: 639px) {
-    .services {
-      grid-template-columns: 1fr;
-    }
     .stories {
       grid-template-columns: 1fr;
     }

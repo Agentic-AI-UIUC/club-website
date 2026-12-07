@@ -141,10 +141,10 @@ const youtubeId = "ONOMo_dVYHA";
           <ul class="repos">
             {g.items.map((p) => (
               <li class="repo">
-                <span class="repo__domain">{p.domain}</span>
                 <h4 class="repo__title">
                   <a class="repo__link" href={p.repo} target="_blank" rel="noopener">{p.title}</a>
                 </h4>
+                <span class="repo__domain">{p.domain}</span>
                 <p class="repo__text">{p.summary}</p>
                 {p.extra.length > 0 && (
                   <p class="repo__extra">
@@ -202,7 +202,7 @@ const youtubeId = "ONOMo_dVYHA";
     font-weight: var(--display-weight);
     font-size: clamp(44px, 3.4vw, 60px);
     line-height: 0.9;
-    color: var(--p-accent);
+    color: var(--p-ink);
   }
   .citl__video {
     aspect-ratio: 16 / 9;
