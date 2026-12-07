@@ -1,0 +1,56 @@
+import { describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { currentTeam, foundingExec, initials, people } from "./people";
+import { interestForm, meta, partnerMarks, workedAt } from "./site";
+
+const inPublic = (src: string) => existsSync(join(import.meta.dir, "../../public", src));
+
+describe("people", () => {
+  test("seat counts and ids resolve", () => {
+    expect(currentTeam).toHaveLength(15);
+    expect(foundingExec).toHaveLength(6);
+    for (const seat of [...currentTeam, ...foundingExec]) expect(people[seat.id]).toBeDefined();
+    expect(new Set([...currentTeam, ...foundingExec].map((s) => s.id)).size).toBe(20);
+  });
+
+  test("18 people have a photo; David Song and Aaron Wang do not", () => {
+    expect(Object.values(people).filter((p) => p.photo)).toHaveLength(18);
+    expect(people["david-song"]?.photo).toBeUndefined();
+    expect(people["aaron-wang"]?.photo).toBeUndefined();
+  });
+
+  test("every photo exists under public/", () => {
+    for (const p of Object.values(people)) if (p.photo) expect(inPublic(p.photo)).toBe(true);
+  });
+
+  test("initials", () => {
+    expect(initials("David Song")).toBe("DS");
+    expect(initials("Aaron Wang")).toBe("AW");
+  });
+});
+
+describe("site", () => {
+  test("workedAt has 16 logos from Brunswick to Palantir, all on disk", () => {
+    expect(workedAt).toHaveLength(16);
+    expect(workedAt[0]?.name).toBe("Brunswick");
+    expect(workedAt.at(-1)?.name).toBe("Palantir");
+    for (const w of workedAt) expect(inPublic(w.src)).toBe(true);
+  });
+
+  test("every partner mark file exists", () => {
+    for (const m of partnerMarks) if (m.src) expect(inPublic(m.src)).toBe(true);
+  });
+
+  test("meta covers all six pages with no em or en dashes", () => {
+    expect(Object.keys(meta).sort()).toEqual(["events", "index", "join", "projects", "socials", "team"]);
+    for (const { title, description } of Object.values(meta)) {
+      expect(title).not.toMatch(/[–—]/);
+      expect(description).not.toMatch(/[–—]/);
+    }
+  });
+
+  test("interest form fields are Google Form entries", () => {
+    for (const f of interestForm.fields) expect(f.name.startsWith("entry.")).toBe(true);
+  });
+});
