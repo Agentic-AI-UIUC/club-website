@@ -9,13 +9,12 @@ interface Props {
   maxFaces?: number;
   photoHeight?: string;
   sort?: boolean;
-  expandable?: boolean;
   phoneLimit?: number;
   href?: string;
   label: string;
 }
 
-const { entries, now, openId, maxFaces, photoHeight, sort = true, expandable = true, phoneLimit, href, label } = Astro.props;
+const { entries, now, openId, maxFaces, photoHeight, sort = true, phoneLimit, href, label } = Astro.props;
 const list = sort ? sortEntries(entries) : entries;
 ---
 
@@ -28,7 +27,6 @@ const list = sort ? sortEntries(entries) : entries;
       open={entry.id === openId}
       maxFaces={maxFaces}
       photoHeight={photoHeight}
-      expandable={expandable}
       href={href}
       class={phoneLimit !== undefined && i >= phoneLimit ? "desk-only" : undefined}
     />

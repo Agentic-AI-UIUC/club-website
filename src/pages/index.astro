@@ -23,9 +23,6 @@ const buildNights: LogEntry = {
   people: [],
   links: [{ label: "All events", href: "/events.html" }],
 };
-const pastPartners = ["Replit", "Microsoft Copilot", "Optiver", "Lovable", "SpaceX xAI"]
-  .map((name) => partnerMarks.find((m) => m.name === name))
-  .filter((m) => m?.src);
 const recent = sortEntries(events).slice(0, 5);
 ---
 
@@ -47,14 +44,7 @@ const recent = sortEntries(events).slice(0, 5);
           text="Tell us the problem. Student teams build it with you."
           action={{ label: "Work with us", href: "#join" }}
         />
-        <Entry entry={buildNights} now={now} thumb href="/events.html" class="desk-only">
-          <p class="partners">
-            <span class="partners__label">Past events with</span>
-            {pastPartners.map((m) => (
-              <img class:list={["partners__logo", { "is-light": m!.light }]} src={m!.src!} alt={m!.alt} loading="lazy" />
-            ))}
-          </p>
-        </Entry>
+        <Entry entry={buildNights} now={now} thumb href="/events.html" class="desk-only" />
         <Entry entry={client("voiceos")} now={now} href="/projects.html" />
         <Entry entry={client("chatoverflow")} now={now} href="/projects.html" />
       </ol>
@@ -149,27 +139,6 @@ const recent = sortEntries(events).slice(0, 5);
     list-style: none;
     margin: var(--s-6, 32px) 0 0;
     padding: 0;
-  }
-  .partners {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-4, 16px);
-    margin: 0;
-  }
-  .partners__label {
-    color: var(--p-muted);
-    font-size: var(--t-small, 14px);
-  }
-  .partners__logo {
-    max-height: 22px;
-    max-width: 7rem;
-    object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.85;
-  }
-  .partners__logo.is-light {
-    filter: invert(1) grayscale(1);
   }
   .recent {
     flex: 1 1 auto;

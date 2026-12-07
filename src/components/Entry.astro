@@ -11,16 +11,15 @@ interface Props {
   maxFaces?: number;
   photoHeight?: string;
   thumb?: boolean;
-  expandable?: boolean;
   href?: string;
   class?: string;
 }
 
-const { entry, now, open = false, maxFaces = 5, photoHeight = "260px", thumb = false, expandable = true, href, class: extra } = Astro.props;
+const { entry, now, open = false, maxFaces = 5, photoHeight = "260px", thumb = false, href, class: extra } = Astro.props;
 const regionId = `entry-${entry.id}`;
 const team = entry.people.map((id) => people[id]?.name ?? id);
 const lightLogo = partnerMarks.some((m) => m.src === entry.clientLogo && m.light);
-const hasRecord = !href && expandable && Boolean(entry.summary || entry.quote || entry.photo || entry.links.length || team.length);
+const hasRecord = !href && Boolean(entry.summary || entry.quote || entry.photo || entry.links.length || team.length);
 const Row = href ? "a" : hasRecord ? "button" : "div";
 const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : entry.client, entry.domain]
   .filter(Boolean)
