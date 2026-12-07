@@ -4,7 +4,6 @@ import Base from "../layouts/Base.astro";
 import Entry from "../components/Entry.astro";
 import MarkStrip from "../components/MarkStrip.astro";
 import { events } from "../data/events";
-import { currentTeam, initials, people } from "../data/people";
 import { meta, partnerMarks } from "../data/site";
 import { work } from "../data/work";
 import { sortEntries, type Entry as LogEntry } from "../lib/log";
@@ -49,7 +48,7 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
 
   <section class="section" id="partners" aria-labelledby="partners-h">
     <div class="wrap">
-      <div class="partners-head">
+      <div class="section-head partners-head">
         <h2 id="partners-h">Our partners</h2>
         <p class="t-lead">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day.</p>
       </div>
@@ -109,37 +108,9 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     </div>
   </section>
 
-  <section class="section" id="team" style="--hm: 2" aria-labelledby="team-h">
-    <div class="wrap">
-      <div class="team-head">
-        <h2 id="team-h">The people behind it</h2>
-        <a href="/team">Meet the team</a>
-      </div>
-      <p class="t-lead team-lead">A team of {currentTeam.length} students runs every build night and client project.</p>
-      <ul class="faces" aria-label="Current team">
-        {currentTeam.map((seat) => {
-          const person = people[seat.id];
-          return (
-            <li>
-              <a class="face" href={person.linkedin} target="_blank" rel="noopener" title={`${person.name}, ${seat.role}`} aria-label={`${person.name}, ${seat.role}, on LinkedIn`}>
-                {person.photo ? (
-                  <img src={person.photo} alt="" loading="lazy" decoding="async" />
-                ) : (
-                  <span aria-hidden="true">{initials(person.name)}</span>
-                )}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-      <h3 class="worked-title" id="worked-h">Our members of technical staff go on to gain experience at</h3>
-      <MarkStrip columns={5} />
-    </div>
-  </section>
-
   <section class="section" id="join" aria-labelledby="join-h">
     <div class="wrap">
-      <h2 class="ways-head" id="join-h">Come build with us</h2>
+      <h2 class="ways-head" id="join-h">Get involved</h2>
       <div class="doors">
         <div class="door">
           <h3 class="door__who">Students</h3>
@@ -348,33 +319,8 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     gap: var(--s-5, 24px);
     margin-top: var(--s-5, 24px);
   }
-  .more-links a,
-  .team-head a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  #worked-at h2 {
-    margin-bottom: var(--s-6, 32px);
-  }
-  .team-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--s-4, 16px);
-  }
   .partners-head {
-    max-width: 60ch;
-    margin: 0 auto var(--s-6, 32px);
-    text-align: center;
-  }
-  .partners-head .t-lead {
-    margin: var(--s-3, 12px) 0 0;
-    text-wrap: balance;
-  }
-  .worked-title {
-    margin: var(--s-8, 64px) 0 var(--s-4, 16px);
-    font-size: clamp(20px, 2vw, 26px);
+    margin-bottom: var(--s-6, 32px);
   }
   .doors {
     display: grid;
@@ -400,43 +346,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
   }
   .door .btn {
     width: auto;
-  }
-  .faces {
-    list-style: none;
-    margin: var(--s-5, 24px) 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2, 8px);
-  }
-  .face {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--p-surface);
-    color: var(--p-ink);
-    font-weight: 500;
-    text-decoration: none;
-    transition: transform 160ms ease-out, box-shadow 160ms ease-out;
-  }
-  .face img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .face:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 0 2px var(--p-accent);
-  }
-  .face:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
-  }
-  .team-lead {
-    margin: var(--s-3, 12px) 0 0;
   }
   @media (max-width: 767px) {
     .doors {
@@ -464,15 +373,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     }
   }
   @media (max-width: 639px) {
-    .team-head {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--s-2, 8px);
-    }
-    .face {
-      width: 44px;
-      height: 44px;
-    }
     .nights-head {
       flex-direction: column;
       align-items: flex-start;
@@ -493,12 +393,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
       transition: none;
     }
     .oss__card:hover {
-      transform: none;
-    }
-    .face {
-      transition: none;
-    }
-    .face:hover {
       transform: none;
     }
   }

@@ -26,11 +26,6 @@ const rows: LogEntry[] = events.map((e) => ({
           Each week centers on a new AI tool, like a company's platform or a new model, and up to 72 people show up to
           build AI agents with it. Companies also come in for talks and recruiting events.
         </p>
-        <ul class="facts" aria-label="Who can come">
-          <li>All majors are welcome</li>
-          <li>No prerequisites</li>
-          <li>Anyone can join</li>
-        </ul>
         <div class="btn-row">
           <a class="btn btn--primary btn--xl" href="/join">Join us</a>
           <a class="btn btn--secondary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
@@ -104,20 +99,6 @@ const rows: LogEntry[] = events.map((e) => ({
   .ev-hero .btn-row .btn {
     width: auto;
     flex: 0 0 auto;
-  }
-  .facts {
-    list-style: none;
-    margin: var(--s-5, 24px) 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2, 8px);
-  }
-  .facts li {
-    padding: 6px 12px;
-    border: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent);
-    border-radius: 999px;
-    font-size: var(--t-small, 14px);
   }
   .sched {
     align-self: stretch;

@@ -1,16 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import Entry from "../components/Entry.astro";
-import LogList from "../components/LogList.astro";
 import MarkStrip from "../components/MarkStrip.astro";
-import { events } from "../data/events";
 import { contact, meta, partnerMarks } from "../data/site";
-import { work } from "../data/work";
-import type { Entry as LogEntry } from "../lib/log";
 
-const now = new Date();
-const client = (id: string) => work.find((e) => e.id === id) as LogEntry;
-const withCompanies = events.filter((e) => e.client);
 const services = [
   { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
   { title: "Build and deploy", text: "A staffed team ships it in a semester." },
@@ -54,32 +46,10 @@ const services = [
           </li>
         ))}
       </ul>
+      <p class="more-link">See every past event on the <a href="/schedule">schedule</a> and our client work on the <a href="/projects">projects page</a>.</p>
     </div>
   </section>
 
-  <section class="section" id="past" aria-labelledby="past-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="past-h">Past build nights and talks</h2>
-        <p class="t-lead">ElevenLabs, Optiver, Databricks and others have run build nights, talks and a hackathon with the club. Open a row for the details.</p>
-      </div>
-      <LogList entries={withCompanies} now={now} label="Past events with companies" photoHeight="320px" />
-    </div>
-  </section>
-
-  <section class="section" id="clients" aria-labelledby="clients-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="clients-h">Client projects</h2>
-        <p class="t-lead">Student teams build for startups backed by Y Combinator and a16z.</p>
-      </div>
-      <ol class="log" aria-label="Client projects">
-        <Entry entry={client("voiceos")} now={now} href="/projects" />
-        <Entry entry={client("chatoverflow")} now={now} href="/projects" />
-      </ol>
-      <p class="more-link"><a href="/projects">All projects</a></p>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -113,9 +83,6 @@ const services = [
   .section-title {
     margin: 0 0 var(--s-6, 32px);
   }
-  .section-head .t-lead {
-    margin-top: var(--s-3, 12px);
-  }
   .services {
     list-style: none;
     margin: 0;
@@ -136,11 +103,6 @@ const services = [
   }
   .services p {
     margin: 0;
-  }
-  .log {
-    list-style: none;
-    margin: var(--s-5, 24px) 0 0;
-    padding: 0;
   }
   .more-link {
     margin: var(--s-5, 24px) 0 0;
