@@ -32,6 +32,7 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
     type={hasRecord ? "button" : undefined}
     aria-expanded={hasRecord ? (open ? "true" : "false") : undefined}
     aria-controls={hasRecord ? regionId : undefined}
+    aria-label={hasRecord ? `${entry.title}, ${dateLabel(entry, now)}` : undefined}
   >
     <span class="entry__date">{dateLabel(entry, now)}</span>
     <span class="entry__kind">{entry.kind}</span>
@@ -48,7 +49,7 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
     <span class="entry__team">
       {entry.status?.live && <span class="live"><span class="live__dot" aria-hidden="true"></span>Live</span>}
       <Faces ids={entry.people} max={maxFaces} />
-      {team.length > 0 && <span class="sr-only">Team: {team.join(", ")}</span>}
+      {!hasRecord && team.length > 0 && <span class="sr-only">Team: {team.join(", ")}</span>}
     </span>
     {hasRecord && (
       <svg class="entry__chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -295,10 +296,11 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
       grid-template-areas:
         "date kind chev"
         "title title title"
-        "client team team";
+        "team team team";
       row-gap: var(--s-1, 4px);
     }
-    .entry__client { justify-content: flex-start; }
+    /* the client is already named under the title, so phones skip its logo */
+    .entry__client { display: none; }
     .entry__team { justify-content: flex-start; }
     .entry__chev { justify-self: end; }
     .entry__body.has-photo {
