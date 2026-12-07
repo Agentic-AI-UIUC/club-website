@@ -5,32 +5,15 @@ import { sortEntries, type Entry as LogEntry } from "../lib/log";
 interface Props {
   entries: LogEntry[];
   now: Date;
-  openId?: string;
-  maxFaces?: number;
   photoHeight?: string;
-  sort?: boolean;
-  phoneLimit?: number;
-  href?: string;
   label: string;
 }
 
-const { entries, now, openId, maxFaces, photoHeight, sort = true, phoneLimit, href, label } = Astro.props;
-const list = sort ? sortEntries(entries) : entries;
+const { entries, now, photoHeight, label } = Astro.props;
 ---
 
 <ol class="log" data-log aria-label={label}>
-  <slot name="lead" />
-  {list.map((entry, i) => (
-    <Entry
-      entry={entry}
-      now={now}
-      open={entry.id === openId}
-      maxFaces={maxFaces}
-      photoHeight={photoHeight}
-      href={href}
-      class={phoneLimit !== undefined && i >= phoneLimit ? "desk-only" : undefined}
-    />
-  ))}
+  {sortEntries(entries).map((entry) => <Entry entry={entry} now={now} photoHeight={photoHeight} />)}
 </ol>
 
 <script>

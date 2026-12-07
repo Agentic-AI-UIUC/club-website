@@ -260,22 +260,15 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     .work-cards {
       grid-template-columns: 1fr;
     }
-  }
-  @media (max-width: 1023px) {
     .highlights {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 639px) {
-    :global(.desk-only) {
-      display: none;
-    }
     .more-links {
       flex-direction: column;
       gap: 0;
     }
-  }
-  @media (max-width: 639px) {
     .highlights {
       grid-template-columns: 1fr;
     }
