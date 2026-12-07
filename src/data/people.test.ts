@@ -52,7 +52,7 @@ describe("site", () => {
   });
 
   test("meta covers all four pages with no em or en dashes", () => {
-    expect(Object.keys(meta).sort()).toEqual(["events", "index", "projects", "team"]);
+    expect(Object.keys(meta).sort()).toEqual(["index", "projects", "schedule", "team"]);
     for (const { title, description } of Object.values(meta)) {
       expect(title).not.toMatch(/[–—]/);
       expect(description).not.toMatch(/[–—]/);

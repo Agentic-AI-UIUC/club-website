@@ -1,4 +1,4 @@
-export type PageKey = "index" | "events" | "projects" | "team";
+export type PageKey = "index" | "schedule" | "projects" | "team";
 
 export interface PageMeta {
   title: string;
@@ -11,8 +11,8 @@ export const meta: Record<PageKey, PageMeta> = {
     description:
       "A student club at the University of Illinois that builds real-world AI agents with the AI platforms used across industries.",
   },
-  events: {
-    title: "Events | Agentic AI @ UIUC",
+  schedule: {
+    title: "Schedule | Agentic AI @ UIUC",
     description: "Fall 2026 events: Monday build nights around a new AI tool each week, plus talks and recruiting events.",
   },
   projects: {

@@ -3,8 +3,8 @@ import { defineConfig, fontProviders } from "astro/config";
 // Emits team.html etc.; vercel.json cleanUrls serves them at /team and redirects old .html links.
 export default defineConfig({
   output: "static",
-  // sign-up and social links live on the home page; old /join and /socials links land there
-  redirects: { "/join": "/#join", "/socials": "/#socials" },
+  // old links: sign-up and socials moved to the home page, events became the schedule
+  redirects: { "/join": "/#join", "/socials": "/#socials", "/events": "/schedule" },
   build: { format: "file" },
   fonts: [
     {
