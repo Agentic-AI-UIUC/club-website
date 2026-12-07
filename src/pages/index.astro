@@ -16,7 +16,7 @@ const openSource = work.filter((e) => e.kind === "Open source");
 const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://github.com/"))?.href;
 ---
 
-<Base title={meta.index.title} description={meta.index.description}>
+<Base title={meta.index.title} description={meta.index.description} current="home">
   <section class="hero home-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap grid home-hero__grid">
       <div class="hero-text span-7">
@@ -74,7 +74,7 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     <div class="wrap">
       <h2 class="partners-head" id="partners-h">We've collaborated with</h2>
       <MarkStrip marks={partnerMarks} columns={4} area={6400} />
-      <p class="t-lead partners-thanks">Thank you for helping us push the frontier, one Monday at a time.</p>
+      <p class="partners-thanks">Thank you for helping us <mark>push the frontier</mark>, one day at a time</p>
     </div>
   </section>
 
@@ -321,7 +321,20 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     margin-bottom: var(--s-6, 32px);
   }
   .partners-thanks {
-    margin: var(--s-5, 24px) 0 0;
+    margin: var(--s-7, 48px) 0 0;
+    font-size: clamp(22px, 2.4vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* the same orange highlight the nav uses for the current page */
+  .partners-thanks mark {
+    white-space: nowrap;
+    padding: 0 0.18em;
+    border-radius: 0.18em;
+    color: var(--p-accent-ink);
+    background: var(--p-accent);
   }
   .doors {
     display: grid;

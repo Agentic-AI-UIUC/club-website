@@ -8,16 +8,16 @@ export default defineConfig({
   build: { format: "file" },
   fonts: [
     {
-      name: "Google Sans",
-      cssVariable: "--font-google-sans",
+      name: "Geist",
+      cssVariable: "--font-geist",
       provider: fontProviders.google(),
-      weights: [400, 500, 700],
+      weights: [400, 500, 600, 700],
       styles: ["normal"],
       subsets: ["latin"],
     },
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
       provider: fontProviders.google(),
       weights: [400, 500],
       styles: ["normal"],

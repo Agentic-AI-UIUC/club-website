@@ -5,10 +5,10 @@
   --p-inv-bg: #161614; --p-inv-surface: #201f1c; --p-inv-ink: #ecebe7; --p-inv-muted: #a6a49b;
   --p-inv-accent: #ecebe7; --p-inv-accent-ink: #0e0e0c; --p-inv-action: #ecebe7; --p-inv-action-ink: #0e0e0c;
   --p-chip: #f2f1ed;
-  --font-display: var(--font-google-sans);
-  --font-text: var(--font-google-sans);
-  --font-mono: var(--font-google-sans-code);
-  --display-weight: 500;
+  --font-display: var(--font-geist);
+  --font-text: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+  --display-weight: 600;
   --display-tracking: -0.02em;
   --display-tracking-xl: -0.03em;
 }
@@ -60,4 +60,26 @@ body footer.closing > .wrap {
 body footer.closing .closing__links {
   padding-top: var(--s-6, 32px);
   border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
+}
+
+/* nav: the current page and hovered links take an orange highlight with dark text instead of the kit's underline */
+.nav__link::before,
+.nav__link[aria-current="page"]::after {
+  display: none;
+}
+.nav__links .nav__link {
+  border-radius: 999px;
+}
+.nav__links .nav__link:hover,
+.nav__links .nav__link:focus-visible,
+.nav__links .nav__link[aria-current="page"] {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+@media (max-width: 1023px) {
+  .nav.is-open .nav__links .nav__link:hover,
+  .nav.is-open .nav__links .nav__link[aria-current="page"] {
+    background: none;
+    color: var(--p-accent);
+  }
 }

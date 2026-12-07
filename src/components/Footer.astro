@@ -25,7 +25,7 @@ const hasClose = Astro.slots.has("close");
     <div class:list={{ closing__links: hasClose }}>
       <div class="foot">
         <div class="foot__brand">
-          <a class="foot__mark" href="/"><img src="/assets/agentic-mark-white.png" alt="" width="126" height="96" />Agentic AI @&nbsp;UIUC</a>
+          <a class="foot__mark" href="/"><img src="/assets/agentic-white.png" alt="Agentic AI @ UIUC home" width="175" height="139" /></a>
           <p class="foot__about">UIUC's largest AI club. Every Monday, students build AI agents on something new: a company's platform or the latest model.</p>
           <a class="foot__email" href={`mailto:${contact.email}`}><Mail size={18} aria-hidden="true" />{contact.email}</a>
         </div>
@@ -78,7 +78,7 @@ const hasClose = Astro.slots.has("close");
     text-decoration: none;
   }
   .foot__mark img {
-    height: 0.8em;
+    height: 80px;
     width: auto;
   }
   .foot__about {

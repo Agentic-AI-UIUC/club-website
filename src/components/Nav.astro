@@ -1,11 +1,12 @@
 ---
 interface Props {
-  current?: "work" | "schedule" | "team" | "partners" | "join";
+  current?: "home" | "work" | "schedule" | "team" | "partners" | "join";
 }
 
 const { current } = Astro.props;
 
 const items = [
+  { key: "home", label: "Home", href: "/" },
   { key: "schedule", label: "Schedule", href: "/schedule" },
   { key: "work", label: "Projects", href: "/projects" },
   { key: "team", label: "Team", href: "/team" },
@@ -16,7 +17,7 @@ const items = [
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="/"><img src="/assets/agentic-mark-white.png" alt="" width="126" height="96" /><span class="nav__name">Agentic AI @ UIUC</span></a>
+    <a class="nav__logo" href="/"><img class="nav__lockup" src="/assets/agentic-white.png" alt="Agentic AI @ UIUC home" width="175" height="139" /></a>
     <nav class="nav__links" aria-label="Main">
       {
         items.map((item) => (
@@ -38,8 +39,8 @@ const items = [
 </header>
 
 <style>
-  /* under 430px the name, the button and the menu stop fitting one line, so the mark stands alone */
-  @media (max-width: 429px) {
-    .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav__logo .nav__lockup {
+    width: auto;
+    height: 52px;
   }
 </style>
