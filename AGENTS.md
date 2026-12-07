@@ -2,7 +2,9 @@
 
 ## Writing
 
-Run every piece of text that ships on the site through the `humanizer` skill before it lands: headlines, section copy, buttons, project and event blurbs, alt text, page titles and meta descriptions. The README, commit messages and PR descriptions get the same pass.
+Run every piece of text that ships on the site through the `humanizer` skill before it lands: headlines, section copy, buttons, project and event blurbs, alt text, page titles and meta descriptions. The README and PR descriptions get the same pass.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): description` in the imperative mood, under 72 characters, with types like `feat`, `fix`, `docs` and `chore`.
 
 If the skill isn't installed, install it first (commands from the [humanizer README](https://github.com/blader/humanizer#installation)):
 
