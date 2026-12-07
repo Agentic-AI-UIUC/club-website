@@ -36,6 +36,8 @@ export interface Entry {
   clientLogo?: string;
   /** An Instagram post URL; the record shows the post instead of a photo. */
   instagram?: string;
+  /** Featured as a card on the home page. */
+  highlight?: boolean;
   backedBy?: string;
   summary: string;
   quote?: { text: string; source: string };

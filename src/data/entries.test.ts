@@ -37,6 +37,13 @@ describe("work and events data", () => {
     for (const e of withPost) expect(e.instagram).toMatch(/^https:\/\/www\.instagram\.com\/p\/[\w-]+\/$/);
   });
 
+  test("the home page highlights three or four events, each with a photo", () => {
+    const highlights = events.filter((e) => e.highlight);
+    expect(highlights.length).toBeGreaterThanOrEqual(3);
+    expect(highlights.length).toBeLessThanOrEqual(4);
+    for (const e of highlights) expect(e.photo).toBeDefined();
+  });
+
   test("no dates were invented for work", () => {
     for (const entry of work) expect(entry.date).toBeUndefined();
   });

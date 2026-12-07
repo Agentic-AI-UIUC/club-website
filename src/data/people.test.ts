@@ -43,8 +43,8 @@ describe("site", () => {
     for (const m of [...workedAt, ...partnerMarks]) expect(m.href).toMatch(/^https:\/\//);
   });
 
-  test("every partner mark file exists, biggest names first", () => {
-    expect(partnerMarks[0]?.name).toBe("OpenAI");
+  test("every partner mark file exists, in the club's chosen order", () => {
+    expect(partnerMarks.slice(0, 5).map((m) => m.name)).toEqual(["Optiver", "AWS", "Databricks", "VoiceOS", "ChatOverflow"]);
     for (const m of partnerMarks) {
       if (m.src) expect(inPublic(m.src)).toBe(true);
       if (m.colorSrc) expect(inPublic(m.colorSrc)).toBe(true);

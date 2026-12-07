@@ -99,17 +99,18 @@ export interface Mark {
 }
 
 export const partnerMarks: Mark[] = [
-  { name: "OpenAI", src: "/assets/devs/openai.svg", alt: "OpenAI", href: "https://openai.com" },
-  { name: "xAI", src: "/assets/clients/xai.svg", alt: "xAI", href: "https://x.ai" },
-  { name: "SpaceX", src: "/assets/clients/spacex.svg", alt: "SpaceX", href: "https://www.spacex.com" },
-  { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true, colorSrc: "/assets/clients/copilot-lockup.png", href: "https://www.microsoft.com/copilot" },
-  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
-  { name: "ElevenLabs", src: "/assets/clients/elevenlabs.svg", alt: "ElevenLabs", light: true, href: "https://elevenlabs.io" },
-  { name: "Replit", src: "/assets/clients/replit-light.png", alt: "Replit", light: true, href: "https://replit.com" },
   { name: "Optiver", src: "/assets/clients/optiver.png", alt: "Optiver", light: true, href: "https://optiver.com" },
-  { name: "Lovable", src: "/assets/clients/lovable-light.png", alt: "Lovable", light: true, href: "https://lovable.dev" },
+  { name: "AWS", src: "/assets/clients/aws.svg", alt: "AWS", href: "https://aws.amazon.com" },
+  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
   { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", alt: "VoiceOS", light: true, href: "https://voiceos.com" },
   { name: "ChatOverflow", src: "/assets/clients/chatoverflow-mark-white.png", alt: "ChatOverflow", light: true, href: "https://chatoverflow.dev" },
+  { name: "OpenAI", src: "/assets/devs/openai.svg", alt: "OpenAI", href: "https://openai.com" },
+  { name: "xAI", src: "/assets/clients/xai.svg", alt: "xAI", href: "https://x.ai" },
+  { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true, colorSrc: "/assets/clients/copilot-lockup.png", href: "https://www.microsoft.com/copilot" },
+  { name: "SpaceX", src: "/assets/clients/spacex.svg", alt: "SpaceX", href: "https://www.spacex.com" },
+  { name: "ElevenLabs", src: "/assets/clients/elevenlabs.svg", alt: "ElevenLabs", light: true, href: "https://elevenlabs.io" },
+  { name: "Replit", src: "/assets/clients/replit-light.png", alt: "Replit", light: true, href: "https://replit.com" },
+  { name: "Lovable", src: "/assets/clients/lovable-light.png", alt: "Lovable", light: true, href: "https://lovable.dev" },
 ];
 
 export interface WorkedAt {
