@@ -138,6 +138,7 @@ export const workedAt: WorkedAt[] = [
   { name: "OpenAI", src: "/assets/devs/openai.svg", href: "https://openai.com" },
   { name: "Databricks", src: "/assets/devs/databricks.png", href: "https://databricks.com" },
   { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
+  { name: "LinkedIn", src: "/assets/devs/linkedin.svg", href: "https://www.linkedin.com" },
   { name: "Microsoft", src: "/assets/devs/microsoft.svg", href: "https://www.microsoft.com" },
   { name: "Samsung", src: "/assets/devs/samsung.svg", href: "https://www.samsung.com" },
   { name: "John Deere", src: "/assets/devs/johndeere.svg", href: "https://www.deere.com", scale: 1.4 },
