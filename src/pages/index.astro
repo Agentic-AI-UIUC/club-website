@@ -1,19 +1,18 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import Base from "../layouts/Base.astro";
-import Entry from "../components/Entry.astro";
 import MarkStrip from "../components/MarkStrip.astro";
 import { events } from "../data/events";
-import { meta, partnerMarks } from "../data/site";
+import { links, meta, partnerMarks } from "../data/site";
 import { work } from "../data/work";
 import { sortEntries, type Entry as LogEntry } from "../lib/log";
 
-const now = new Date();
 const client = (id: string) => work.find((e) => e.id === id) as LogEntry;
 const highlights = sortEntries(events.filter((e) => e.highlight));
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const openSource = work.filter((e) => e.kind === "Open source");
-const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://github.com/"))?.href;
+const clients = ["voiceos", "chatoverflow"].map(client);
+const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
 ---
 
 <Base title={meta.index.title} description={meta.index.description} current="home">
@@ -59,7 +58,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
               <img class="highlight__photo" src={e.photo!.src} alt={e.photo!.alt} loading="lazy" decoding="async" />
               <span class="highlight__meta">{shortDate.format(new Date(`${e.date}T00:00:00Z`))} · {e.client ?? e.kind}</span>
               <span class="highlight__title">{e.title}</span>
-              <span class="highlight__text">{e.summary}</span>
             </a>
           </li>
         ))}
@@ -78,27 +76,34 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
 
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head work-head">
         <h2 id="work-h">Shipped by students</h2>
-        <p class="t-lead">Student teams build MCP integrations for VoiceOS and agent benchmarks for ChatOverflow. Any member can jump into the club's {openSource.length} open-source projects on GitHub.</p>
+        <p class="t-lead">Student teams build for client startups, and any member can work on the club's open-source projects.</p>
       </div>
-      <h3 class="list-label">Client projects</h3>
-      <ol class="log" aria-label="Client projects">
-        <Entry entry={client("voiceos")} now={now} href="/projects" />
-        <Entry entry={client("chatoverflow")} now={now} href="/projects" />
-      </ol>
-      <h3 class="list-label">Open source</h3>
-      <ul class="oss" aria-label="Open-source projects">
-        {openSource.slice(0, 3).map((p) => (
-          <li>
-            <a class="oss__card" href={github(p) ?? "/projects"} target="_blank" rel="noopener">
-              <span class="oss__domain">{p.domain}</span>
-              <span class="oss__title">{p.title}</span>
-              <span class="oss__text">{p.summary}</span>
-              <span class="oss__go">GitHub <ArrowUpRight size={14} aria-hidden="true" /></span>
-            </a>
-          </li>
-        ))}
+      <ul class="work-cards">
+        {clients.map((e) => {
+          const mark = logoOf(e.client);
+          return (
+            <li>
+              <a class="work-card" href="/projects">
+                <span class="work-card__logo">
+                  <img class:list={{ "is-light": !mark?.colorSrc && mark?.light }} src={mark?.colorSrc ?? mark?.src} alt="" loading="lazy" />
+                </span>
+                <span class="work-card__title">{e.title}</span>
+                <span class="work-card__meta">Backed by {e.backedBy}</span>
+              </a>
+            </li>
+          );
+        })}
+        <li>
+          <a class="work-card" href={links.githubOpenSource} target="_blank" rel="noopener">
+            <span class="work-card__logo">
+              <img class="is-light" src="/assets/social/github.svg" alt="" loading="lazy" />
+            </span>
+            <span class="work-card__title">{openSource.length} open-source projects</span>
+            <span class="work-card__meta">Browse them on GitHub <ArrowUpRight size={14} aria-hidden="true" /></span>
+          </a>
+        </li>
       </ul>
       <p class="more-links"><a href="/projects">All projects</a></p>
     </div>
@@ -109,24 +114,24 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
       <h2 class="ways-head" id="join-h">Get involved</h2>
       <div class="doors">
         <div class="door">
-          <h3 class="door__who">Students</h3>
-          <p>Come to a Monday build night and sign up as a member or a member of technical staff. All majors are welcome.</p>
-          <a class="btn btn--primary" href="/join">Join us</a>
+          <h3 class="door__who">Member</h3>
+          <p>Build with a new AI tool at each build night, and work on open-source projects if you want.</p>
+          <a class="btn btn--primary" href="/join">Join as a member</a>
         </div>
         <div class="door">
-          <h3 class="door__who">Companies</h3>
-          <p>Host a build night, bring a project for a student team, or meet students at a talk or recruiting event.</p>
+          <h3 class="door__who">Member of Technical Staff</h3>
+          <p>Join a student team that builds a product for a client company.</p>
+          <a class="btn btn--secondary" href="/join">Join as MTS</a>
+        </div>
+        <div class="door">
+          <h3 class="door__who">Partner</h3>
+          <p>Host a build night, bring a project for a student team, or recruit at a talk.</p>
           <a class="btn btn--secondary" href="/partners">Work with us</a>
         </div>
       </div>
     </div>
   </section>
 </Base>
-
-<script>
-  import { initLog } from "../scripts/log-client";
-  initLog();
-</script>
 
 <style>
   /* size the hero to its content so no empty screen sits above the partner logos */
@@ -184,12 +189,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
   .section-head .t-lead {
     margin-top: var(--s-3, 12px);
   }
-  .list-label {
-    margin: var(--s-7, 48px) 0 0;
-    font-size: var(--t-small, 14px);
-    font-weight: 500;
-    color: var(--p-muted);
-  }
   .nights-head {
     margin-bottom: var(--s-6, 32px);
   }
@@ -238,69 +237,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     font-weight: 500;
     line-height: 1.3;
   }
-  .highlight__text {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    color: var(--p-muted);
-  }
-  .oss {
-    list-style: none;
-    margin: var(--s-3, 12px) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gutter, 24px);
-  }
-  .oss__card {
-    display: grid;
-    align-content: start;
-    gap: var(--s-2, 8px);
-    height: 100%;
-    padding: var(--s-5, 24px);
-    background: var(--p-surface);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    color: var(--p-ink);
-    text-decoration: none;
-    transition: transform 160ms ease-out, border-color 160ms ease-out;
-  }
-  .oss__card:hover {
-    transform: translateY(-2px);
-    border-color: var(--p-accent);
-  }
-  .oss__card:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
-  }
-  .oss__domain {
-    font-size: var(--t-small, 14px);
-    color: var(--p-muted);
-  }
-  .oss__title {
-    font-size: 18px;
-    font-weight: 500;
-  }
-  .oss__text {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    color: var(--p-muted);
-  }
-  .oss__go {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: var(--s-2, 8px);
-    font-size: var(--t-small, 14px);
-  }
-  .log {
-    list-style: none;
-    margin: var(--s-3, 12px) 0 0;
-    padding: 0;
-  }
   .more-links {
     display: flex;
     gap: var(--s-5, 24px);
@@ -317,9 +253,62 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
+  .work-head {
+    margin-bottom: var(--s-6, 32px);
+  }
+  .work-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter, 24px);
+  }
+  .work-card {
+    display: grid;
+    gap: var(--s-2, 8px);
+    height: 100%;
+    padding: var(--s-4, 16px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    text-decoration: none;
+    transition: transform 160ms ease-out, border-color 160ms ease-out;
+  }
+  .work-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-accent);
+  }
+  .work-card__logo {
+    display: grid;
+    place-items: center;
+    height: 88px;
+    margin-bottom: var(--s-2, 8px);
+    background: var(--p-chip);
+    border-radius: var(--r-sm, 8px);
+  }
+  .work-card__logo img {
+    max-width: 70%;
+    max-height: 30px;
+    object-fit: contain;
+  }
+  .work-card__logo img.is-light {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  .work-card__title {
+    font-weight: 500;
+  }
+  .work-card__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
   .doors {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gutter, 24px);
   }
   .door {
@@ -342,17 +331,15 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
   .door .btn {
     width: auto;
   }
-  @media (max-width: 767px) {
-    .doors {
+  @media (max-width: 1023px) {
+    .doors,
+    .work-cards {
       grid-template-columns: 1fr;
     }
   }
   @media (max-width: 1023px) {
     .highlights {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .oss {
-      grid-template-columns: 1fr;
     }
     .home-hero__photo {
       display: none;
@@ -376,13 +363,8 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     .highlight__photo {
       transition: none;
     }
-    .highlight:hover .highlight__photo {
-      transform: none;
-    }
-    .oss__card {
-      transition: none;
-    }
-    .oss__card:hover {
+    .highlight:hover .highlight__photo,
+    .work-card:hover {
       transform: none;
     }
   }
