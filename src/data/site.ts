@@ -31,7 +31,7 @@ export const meta: Record<PageKey, PageMeta> = {
   partners: {
     title: "Partners | Agentic AI @ UIUC",
     description:
-      "Host a build night, bring a project for a student team, or recruit at UIUC's largest AI club. ElevenLabs, OpenAI's Student Collective and VoiceOS have worked with us.",
+      "Host a build night, bring a project for a student team, or recruit at UIUC's largest AI club. ElevenLabs, OpenAI's Student Collective and VoiceOS have collaborated with us.",
   },
 };
 
