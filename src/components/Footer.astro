@@ -1,0 +1,42 @@
+---
+import { links } from "../data/site";
+
+const items = [
+  { label: "Discord", href: links.discord },
+  { label: "GitHub", href: links.github },
+  { label: "Instagram", href: links.instagram },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "Socials", href: "/socials.html" },
+];
+const hasClose = Astro.slots.has("close");
+---
+
+<footer class:list={["footer footer--dark ground-inverse", { closing: hasClose }]} aria-labelledby={hasClose ? "close-h" : undefined}>
+  <div class="wrap">
+    {hasClose && <slot name="close" />}
+    <div class:list={{ "closing__links": hasClose }}>
+    <div class="grid">
+      <div class="span-8">
+        <a class="footer__mark" href="/"><img src="/assets/agentic-mark-white.png" alt="" width="126" height="96" />Agentic AI @&nbsp;UIUC</a>
+      </div>
+      <ul class="footer__col span-3 start-10">
+        {items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+    <div class="footer__legal">
+      <span>Urbana-Champaign, IL</span>
+    </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @media (max-width: 639px) {
+    .footer__col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .footer__mark { gap: 0.3em; }
+  .footer__mark img { height: 0.8em; width: auto; }
+</style>

@@ -1,0 +1,27 @@
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: var(--font-figtree);
+  --font-text: var(--font-figtree);
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+
+/* the design doc's link replaces the kit's drawn hairline: accent carries the line, never the text */
+:root[data-motion] :is(.link, p a:not([class]), .footer .link) {
+  color: var(--ink);
+  background-image: none;
+  padding-bottom: 0;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness 160ms ease-out;
+}
+:root[data-motion] :is(.link, p a:not([class]), .footer .link):hover { text-decoration-thickness: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion] :is(.link, p a:not([class]), .footer .link) { transition: none; }
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
