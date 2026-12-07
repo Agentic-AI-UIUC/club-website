@@ -262,8 +262,8 @@
   </div>
 </footer>
 
-<script src="hero-waves.js"></script>
-<script>
+<script is:inline src="hero-waves.js"></script>
+<script is:inline>
   const tabs = document.querySelectorAll('.tabs button');
   tabs.forEach(b => b.addEventListener('click', () => {
     tabs.forEach(x => x.setAttribute('aria-pressed', x === b));
