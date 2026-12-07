@@ -121,6 +121,15 @@ const hasClose = Astro.slots.has("close");
     margin: 0;
     padding: 0;
   }
+  .foot__col li {
+    margin: 0;
+    padding: 0;
+  }
+  .foot__col ul:not(.foot__social) {
+    display: grid;
+    gap: 0;
+    font-size: inherit;
+  }
   .foot__social {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -19,6 +19,7 @@ const regionId = `entry-${entry.id}`;
 const team = entry.people.map((id) => people[id]?.name ?? id);
 const hasRecord = !href && Boolean(entry.summary || entry.quote || entry.photo || entry.links.length || team.length);
 const Row = href ? "a" : hasRecord ? "button" : "div";
+const hasTeam = Boolean(entry.status?.live || entry.people.length);
 const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : entry.client, entry.domain]
   .filter(Boolean)
   .join(" · ");
@@ -26,7 +27,7 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
 
 <li class:list={["entry", extra]} data-entry={entry.id} data-open={open ? "" : undefined}>
   <Row
-    class="entry__row"
+    class:list={["entry__row", { "has-team": hasTeam }]}
     href={href}
     type={hasRecord ? "button" : undefined}
     aria-expanded={hasRecord ? (open ? "true" : "false") : undefined}
@@ -105,7 +106,8 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
     width: 100%;
     min-height: 72px;
     display: grid;
-    grid-template-columns: 6rem 7rem minmax(0, 1fr) 8rem auto 1.25rem;
+    grid-template-columns: 6rem 7rem minmax(0, 1fr) 8rem 1.25rem;
+    grid-template-areas: "date kind title client chev";
     align-items: center;
     gap: var(--s-4, 16px);
     padding: var(--s-3, 12px) 0;
@@ -115,6 +117,24 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
   div.entry__row {
     cursor: default;
   }
+  .entry__date { grid-area: date; }
+  .entry__kind { grid-area: kind; }
+  .entry__title { grid-area: title; }
+  .entry__team { grid-area: team; }
+  /* fixed columns for logo, then Live and faces, so both line up across rows */
+  .entry__row.has-team {
+    grid-template-columns: 6rem 7rem minmax(0, 1fr) 8rem 16rem 1.25rem;
+    grid-template-areas: "date kind title client team chev";
+  }
+  .entry__row:not(.has-team) .entry__team {
+    display: none;
+  }
+  .entry__client {
+    grid-area: client;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .entry__chev { grid-area: chev; }
   .entry__title {
     text-decoration: underline 2px transparent;
     text-underline-offset: 5px;
@@ -163,7 +183,7 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
     flex-wrap: wrap;
     align-items: center;
     gap: var(--s-3, 12px);
-    justify-content: flex-end;
+    justify-content: flex-start;
     min-width: 0;
   }
   .live {
@@ -241,7 +261,10 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
   }
   @media (max-width: 1024px) {
     .entry__row {
-      grid-template-columns: 6.5rem 6.5rem minmax(0, 1fr) 6rem auto 1.25rem;
+      grid-template-columns: 6.5rem 6.5rem minmax(0, 1fr) 6rem 1.25rem;
+    }
+    .entry__row.has-team {
+      grid-template-columns: 6.5rem 6.5rem minmax(0, 1fr) 6rem 14rem 1.25rem;
     }
     .entry__logo {
       max-width: 6rem;
@@ -251,7 +274,8 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
     }
   }
   @media (max-width: 820px) {
-    .entry__row {
+    .entry__row,
+    .entry__row.has-team {
       grid-template-columns: 5.5rem minmax(0, 1fr) 1.25rem;
       grid-template-areas:
         "date kind chev"
@@ -259,12 +283,9 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
         "client team team";
       row-gap: var(--s-1, 4px);
     }
-    .entry__client { grid-area: client; }
-    .entry__date { grid-area: date; }
-    .entry__kind { grid-area: kind; }
-    .entry__title { grid-area: title; }
-    .entry__team { grid-area: team; justify-content: flex-start; }
-    .entry__chev { grid-area: chev; justify-self: end; }
+    .entry__client { justify-content: flex-start; }
+    .entry__team { justify-content: flex-start; }
+    .entry__chev { justify-self: end; }
     .entry__body.has-photo {
       grid-template-columns: 1fr;
     }
