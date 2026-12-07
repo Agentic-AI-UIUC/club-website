@@ -74,7 +74,7 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
               <p class="entry__people">
                 {entry.people.map((id, i) => (
                   <>
-                    <a class="person-link" data-person={id} href={`/team.html#${id}`}>{people[id]?.name ?? id}</a>
+                    <a class="person-link" data-person={id} href={`/team#${id}`}>{people[id]?.name ?? id}</a>
                     {i < entry.people.length - 1 && ", "}
                   </>
                 ))}

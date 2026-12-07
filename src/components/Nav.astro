@@ -6,11 +6,11 @@ interface Props {
 const { current } = Astro.props;
 
 const items = [
-  { key: "work", label: "Work", href: "/projects.html" },
-  { key: "events", label: "Events", href: "/events.html" },
-  { key: "people", label: "People", href: "/team.html" },
-  { key: "join", label: "Join", href: "/join.html" },
-  { key: "socials", label: "Socials", href: "/socials.html" },
+  { key: "work", label: "Work", href: "/projects" },
+  { key: "events", label: "Events", href: "/events" },
+  { key: "people", label: "People", href: "/team" },
+  { key: "join", label: "Join", href: "/join" },
+  { key: "socials", label: "Socials", href: "/socials" },
 ];
 ---
 
@@ -30,7 +30,7 @@ const items = [
       }
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="/index.html#join">Work with us</a>
+      <a class="btn btn--primary" href="/#join">Work with us</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>

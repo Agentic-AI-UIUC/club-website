@@ -1,6 +1,6 @@
 import { defineConfig, fontProviders } from "astro/config";
 
-// Keeps the old .html URLs that Instagram, Linktree and LinkedIn link to.
+// Emits team.html etc.; vercel.json cleanUrls serves them at /team and redirects old .html links.
 export default defineConfig({
   output: "static",
   build: { format: "file" },
