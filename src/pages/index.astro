@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Entry from "../components/Entry.astro";
+import JoinFlow from "../components/JoinFlow.astro";
 import LogList from "../components/LogList.astro";
 import MarkStrip from "../components/MarkStrip.astro";
 import { events } from "../data/events";
@@ -12,7 +13,6 @@ import { sortEntries, type Entry as LogEntry } from "../lib/log";
 const now = new Date();
 const client = (id: string) => work.find((e) => e.id === id) as LogEntry;
 const recent = sortEntries(events).slice(0, 5);
-const openSource = work.filter((e) => e.kind === "Open source");
 const services = [
   { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
   { title: "Build and deploy", text: "A staffed team ships it in a semester." },
@@ -37,7 +37,7 @@ const services = [
           <li>Free to join</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="/join">Join the club</a>
+          <a class="btn btn--primary btn--xl" href="#ways">Join the club</a>
           <a class="btn btn--secondary btn--xl" href="#companies">Work with us</a>
         </div>
       </div>
@@ -54,32 +54,8 @@ const services = [
 
   <section class="section" id="ways" aria-labelledby="ways-h" style="--hm: 3">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="ways-h">How to get involved</h2>
-        <p class="t-lead">Both start at the Monday build night.</p>
-      </div>
-      <ol class="ways">
-        <li>
-          <a class="way" href="/join">
-            <img class="way__visual" src="/assets/lecture.png" alt="Students at a club event" loading="lazy" decoding="async" />
-            <span class="way__num">01</span>
-            <h3 class="way__title">Member</h3>
-            <p class="way__text">
-              Come to the Monday build nights and work on the club's {openSource.length} open-source projects on GitHub.
-            </p>
-            <span class="way__go">Sign up</span>
-          </a>
-        </li>
-        <li>
-          <a class="way" href="/join">
-            <img class="way__visual" src="/assets/projects/voiceos.png" alt="VoiceOS, one of the club's clients" loading="lazy" decoding="async" />
-            <span class="way__num">02 · MTS</span>
-            <h3 class="way__title">Member of Technical Staff</h3>
-            <p class="way__text">Come to the build nights and join a team building a project for a client, like VoiceOS or ChatOverflow.</p>
-            <span class="way__go">Sign up</span>
-          </a>
-        </li>
-      </ol>
+      <h2 class="ways-head" id="ways-h">How to get involved</h2>
+      <JoinFlow level={3} />
     </div>
   </section>
 
@@ -142,10 +118,10 @@ const services = [
 
   <section class="section statement" id="build-night" data-moment="word-highlight" aria-label="A recent build night">
     <div class="wrap">
-      <p class="mo-wh__text"><strong>Fifty people</strong> came to Agent Build Night on Oct 12, supported by Microsoft Copilot.</p>
+      <p class="mo-wh__text"><strong>Fifty people</strong> came to Agent Build Night on Oct 12, supported by Microsoft Copilot</p>
       <p class="statement__meta">Monday, Oct 12, 7:30 PM at the Siebel Center for Design</p>
       <MarkStrip
-        heading="Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day."
+        heading="Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day"
         marks={partnerMarks}
         columns={6}
       />
@@ -249,57 +225,8 @@ const services = [
     border-radius: 999px;
     font-size: var(--t-small, 14px);
   }
-  .ways {
-    list-style: none;
-    margin: var(--s-6, 32px) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gutter, 24px);
-  }
-  .way {
-    display: grid;
-    gap: var(--s-2, 8px);
-    height: 100%;
-    padding: var(--s-4, 16px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
-    color: var(--p-ink);
-    text-decoration: none;
-    transition: transform 160ms ease-out, border-color 160ms ease-out;
-  }
-  .way:hover {
-    transform: translateY(-2px);
-    border-color: var(--p-accent);
-  }
-  .way:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
-  }
-  .way__visual {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--r-sm, 8px);
-    margin-bottom: var(--s-2, 8px);
-  }
-  .way__num {
-    font-size: var(--t-small, 14px);
-    color: var(--p-muted);
-  }
-  .way__title {
-    margin: 0;
-    font-size: 22px;
-  }
-  .way__text {
-    margin: 0;
-  }
-  .way__go {
-    align-self: end;
-    margin-top: var(--s-2, 8px);
-    text-decoration: underline 2px var(--p-accent);
-    text-underline-offset: 4px;
+  .ways-head {
+    margin-bottom: var(--s-7, 48px);
   }
   .companies {
     align-items: start;
@@ -449,9 +376,6 @@ const services = [
     }
   }
   @media (max-width: 1023px) {
-    .ways {
-      grid-template-columns: 1fr;
-    }
     .home-hero__photo {
       display: none;
     }
@@ -485,11 +409,9 @@ const services = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .way,
     .team-tile__photo {
       transition: none;
     }
-    .way:hover,
     .team-tile:hover .team-tile__photo {
       transform: none;
     }
