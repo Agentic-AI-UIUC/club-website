@@ -132,16 +132,6 @@ export const events: Entry[] = [
     links: [],
   },
   {
-    id: "2026-09-13-founders-illinois",
-    date: "2026-09-13",
-    kind: "Workshop",
-    title: "Agentic AI Workshop with Founders Illinois",
-    client: "Founders Illinois",
-    summary: "An agentic AI workshop run with Founders Illinois.",
-    people: [],
-    links: [],
-  },
-  {
     id: "2026-09-08-vals-ai",
     date: "2026-09-08",
     kind: "Q&A",

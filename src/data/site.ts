@@ -7,7 +7,7 @@ export interface PageMeta {
 
 export const meta: Record<PageKey, PageMeta> = {
   index: {
-    title: "Agentic AI @ UIUC | Students building real-world AI agents",
+    title: "Agentic AI @ UIUC | UIUC's largest AI club",
     description:
       "A student club at the University of Illinois that builds real-world AI agents with the AI platforms used across industries.",
   },
