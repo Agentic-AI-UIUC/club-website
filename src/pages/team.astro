@@ -68,7 +68,10 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
 
   <section class="section" id="worked-at" aria-labelledby="worked-h">
     <div class="wrap">
-      <h2 id="worked-h">Our members of technical staff go on to gain experience at</h2>
+      <div class="section-head">
+        <h2 id="worked-h">Where our MTS go</h2>
+        <p class="t-lead">Our members of technical staff go on to gain experience at</p>
+      </div>
       <MarkStrip columns={5} />
     </div>
   </section>
@@ -181,9 +184,6 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
   }
   .people--small .member__name {
     font-size: 16px;
-  }
-  #worked-at h2 {
-    margin-bottom: var(--s-6, 32px);
   }
   @media (max-width: 1279px) {
     .people {
