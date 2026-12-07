@@ -20,7 +20,7 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
   <section class="hero home-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap grid home-hero__grid">
       <div class="hero-text span-7">
-        <h1 id="hero-h">UIUC's largest AI club</h1>
+        <h1 id="hero-h">UIUC's largest <mark>AI club</mark></h1>
         <p class="hero__lead">
           A new AI tool every Monday, and a room full of students building AI agents with it. Our teams also build AI
           software for real companies.
@@ -327,14 +327,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     line-height: 1.2;
     letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-  /* the same orange highlight the nav uses for the current page */
-  .partners-thanks mark {
-    white-space: nowrap;
-    padding: 0 0.18em;
-    border-radius: 0.18em;
-    color: var(--p-accent-ink);
-    background: var(--p-accent);
   }
   .doors {
     display: grid;
