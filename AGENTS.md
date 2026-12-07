@@ -1,0 +1,34 @@
+# Agent rules for the club website
+
+## Writing
+
+Run every piece of text that ships on the site through the `humanizer` skill before it lands: headlines, section copy, buttons, project and event blurbs, alt text, page titles and meta descriptions. The README, commit messages and PR descriptions get the same pass.
+
+If the skill isn't installed, install it first (commands from the [humanizer README](https://github.com/blader/humanizer#installation)):
+
+```bash
+# Claude Code (2.1.142 or newer), inside a session
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+
+# Claude Code (older), Codex, or any other agent the Skills CLI supports
+bunx skills add blader/humanizer --global --agent claude-code   # or --agent codex, or --agent '*'
+```
+
+`npx` works in place of `bunx`. Keep `--global` so the skill files don't land in this repo.
+
+The rules it enforces, in short:
+
+- No em or en dashes.
+- No "not X but Y" contrasts, one-line closers, forced lists of three, or stock phrases.
+- Keep every fact, name, number and date. Product facts live in `PRODUCT.md`; never invent figures, quotes, dates, employers or clients.
+- Quoted posts (Instagram, LinkedIn) and proper names stay as written.
+
+## Tooling
+
+Use Bun, not npm: `bun install`, `bun run dev`, `bun run build`, `bun test`. Commit `bun.lock`.
+
+## Facts that are easy to get wrong
+
+- Build nights are Mondays: a lecture, then a build night.
+- Work in your fork and open pull requests to `Agentic-AI-UIUC/club-website`. A merge to its `main` deploys the live site through Vercel.

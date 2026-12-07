@@ -1,55 +1,67 @@
 # Agentic AI @ UIUC club website
 
 The official website for **Agentic AI @ UIUC**, the largest AI club at the
-University of Illinois Urbana-Champaign. The site presents the club's 12-week
-lecture and workshop curriculum, a project archive pulling together the club's
-in-house (Agentic-AI-UIUC) and open-source (OpenAgents-Illinois) GitHub work,
-the current and alumni exec board, and how to join (Discord + signup form).
+University of Illinois Urbana-Champaign. The site shows the club's client work
+and events, a project archive pulling together the club's in-house
+(Agentic-AI-UIUC) and open-source (OpenAgents-Illinois) GitHub work, the current
+and alumni exec board, and how to join (Discord and an interest form).
 
-Built as a plain static site: five HTML pages sharing one stylesheet, no
-framework and no build step.
+Built with [Astro](https://astro.build) as a static site, with Bun as the
+package manager. Six pages, one shared stylesheet, no client-side framework.
 
 ## Pages
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Home page: consulting pitch, clients, services, selected work, community, people |
-| `hero-waves.js` | Canvas light-wave animation for the home hero |
-| `events.html` | Full 12-week Fall 2026 lecture + workshop schedule |
-| `projects.html` | Past work (video feature, LinkedIn spotlights) + filterable project archive |
-| `team.html` | Current exec and alumni exec |
-| `join.html` | Discord link + membership signup form |
-| `socials.html` | Instagram, Discord, LinkedIn and Linktree links |
-| `styles.css` | Shared design tokens and styles |
-| `assets/team/` | Board and staff headshots |
-| `assets/clients/` | Client and partner logos |
+| `src/pages/index.astro` | Home page: clients, services, selected work, community, people |
+| `src/pages/events.astro` | This semester's build nights, talks and workshops |
+| `src/pages/projects.astro` | Past work (video feature, LinkedIn spotlights) and the filterable project archive |
+| `src/pages/team.astro` | Current board and members of technical staff, and the founding exec |
+| `src/pages/join.astro` | Discord link and membership interest form |
+| `src/pages/socials.astro` | Instagram, Discord, LinkedIn and Linktree links |
+| `public/styles.css` | Shared design tokens and styles |
+| `public/hero-waves.js` | Canvas light-wave animation for the home hero |
+| `public/assets/team/` | Board and staff headshots |
+| `public/assets/clients/` | Client and partner logos |
+
+Files in `public/` are served from the site root, so `public/assets/logo.png`
+is `/assets/logo.png`. Pages build to `events.html`, `join.html` and so on,
+which keeps links that already point at those addresses working.
 
 ## Setup
 
-No dependencies beyond a browser. Fonts (IBM Plex Sans/Mono on the home page;
-Anton, Archivo, JetBrains Mono elsewhere) load from Google Fonts, and the YouTube embed on the projects page needs network
-access. Everything else is local.
+Install [Bun](https://bun.sh), then:
+
+```bash
+bun install
+```
+
+Fonts load from Google Fonts, and the YouTube embed on the projects page needs
+network access. Everything else is local.
 
 ## Usage
 
-Open `index.html` directly in a browser, or serve the folder locally:
-
 ```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
+bun run dev       # local dev server with live reload
+bun run build     # build the site into dist/
+bun run preview   # serve dist/ locally
 ```
 
-Deployment: any static host works (Vercel, GitHub Pages, Netlify). On Vercel,
-import the repo with framework preset **Other** and no build command. The
-repo root is the output.
+Deployment: Vercel builds and deploys `main` of
+`Agentic-AI-UIUC/club-website`. `vercel.json` sets the framework to Astro, and
+Vercel installs with Bun because `bun.lock` is committed.
 
 ### Editing content
 
-- Schedule: edit the `.week` blocks in `events.html`.
-- Projects: add a card in `projects.html` under `#proj-grid` with a
+- Events: edit the `.week` blocks in `src/pages/events.astro`.
+- Projects: add a card in `src/pages/projects.astro` under `#proj-grid` with a
   `data-cat` matching a filter button.
-- Team: add a `.person` block in `team.html`; drop the headshot in
-  `assets/team/`.
-- Join links: the Discord invite URL and form endpoint in `join.html` are
-  placeholders (`#`) to be pointed at the real invite and a Formspree/Google
-  Form endpoint.
+- Team: add a `.staff` block in `src/pages/team.astro` and drop the headshot
+  in `public/assets/team/`.
+- Join links: the Discord invite and the Google Form endpoint live in
+  `src/pages/join.astro`.
+
+## Contributing
+
+Read `AGENTS.md` before opening a pull request. It covers the writing rules for
+site copy, the tooling, and how changes reach the live site.
