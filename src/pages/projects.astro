@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+import building from "../assets/photos/events-hero.jpg";
 import Entry from "../components/Entry.astro";
 import { people } from "../data/people";
-import { contact, links, meta } from "../data/site";
+import { links, meta } from "../data/site";
 import { work } from "../data/work";
 import type { Entry as LogEntry } from "../lib/log";
 
@@ -52,10 +53,13 @@ const youtubeId = "ONOMo_dVYHA";
 ---
 
 <Base title={meta.projects.title} description={meta.projects.description} current="work">
-  <PageHeader title="Shipped by students at Illinois" lead={lead}>
-    <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
-    <a class="page-hero__link" href="/partners">Work with us</a>
-  </PageHeader>
+  <PageHeader
+    title="Shipped by students at Illinois"
+    lead={lead}
+    photo={building}
+    alt="Students coding on laptops at a build night"
+    focus="center 40%"
+  />
 
   <section class="section clients" id="clients" aria-labelledby="clients-h">
     <div class="wrap">
@@ -65,7 +69,7 @@ const youtubeId = "ONOMo_dVYHA";
       </div>
       <ol class="log" data-log aria-label="Client work">
         {clients.map((entry) => (
-          <Entry entry={entry} now={now} open={entry.id === "voiceos"} maxFaces={6} photoHeight="auto">
+          <Entry entry={entry} now={now} maxFaces={6} photoHeight="auto">
             {entry.id === "voiceos" &&
               roles.map((r) => (
                 <p class="roles">
@@ -154,21 +158,6 @@ const youtubeId = "ONOMo_dVYHA";
     </div>
   </section>
 
-  <Fragment slot="close">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Have something for us to build?</h2>
-        <p class="t-lead close-address">{contact.email}</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Work with us</a>
-        <button class="copy-link" type="button" data-copy={contact.email}>Copy address</button>
-      </div>
-      <p class="close-students">
-        Students who want to build projects like these can <a href="/#join">join us</a>.
-      </p>
-    </div>
-  </Fragment>
 </Base>
 
 <script>
@@ -239,11 +228,6 @@ const youtubeId = "ONOMo_dVYHA";
   .feature__links a,
   .group__head a,
   .repo__extra a,
-  .close-students a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
   .group {
     margin-top: var(--s-7, 48px);
   }
@@ -331,23 +315,6 @@ const youtubeId = "ONOMo_dVYHA";
   .repo__extra {
     position: relative;
     z-index: 1;
-  }
-  .copy-link {
-    all: unset;
-    cursor: pointer;
-    align-self: center;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: underline 2px var(--p-accent);
-    text-underline-offset: 3px;
-  }
-  .copy-link:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
-  }
-  .close-students {
-    margin-top: var(--s-6, 32px);
   }
   @media (max-width: 1023px) {
     .repos {

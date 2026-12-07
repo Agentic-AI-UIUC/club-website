@@ -13,9 +13,9 @@
   --display-tracking-xl: -0.03em;
 }
 
-/* One interaction pattern across the site. Cards: orange border and a 2px lift on hover. Rows and photo
-   cards: an orange underline on the title. Text links: an orange underline. Nav: an orange pill. Focus:
-   a 2px orange outline. "See all" links sit under their section. Card hairlines: ink at 14%. */
+/* One interaction pattern across the site. Solid orange is only for primary buttons. Linked cards: an
+   orange border on hover. Rows and photo cards: an orange underline on the title. Text links: an orange
+   underline. Nav: a quiet pill. Focus: a 2px orange outline. Card hairlines: ink at 14%. */
 
 /* the code font marks small details: dates, kinds, tags and labels */
 :is(.facts li, .highlight__meta, .list-label, .oss__domain, .repo__domain, .entry__date, .entry__kind,
@@ -80,7 +80,7 @@ body footer.closing .closing__links {
   border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
 }
 
-/* nav: the current page and hovered links take an orange highlight with dark text instead of the kit's underline */
+/* nav: the current page and hovered links take a quiet pill; orange stays on the Join us button */
 .nav__link::before,
 .nav__link[aria-current="page"]::after {
   display: none;
@@ -89,16 +89,20 @@ body footer.closing .closing__links {
   border-radius: 999px;
 }
 .nav__links .nav__link:hover,
-.nav__links .nav__link:focus-visible,
+.nav__links .nav__link:focus-visible {
+  background: var(--p-surface);
+  color: var(--p-ink);
+}
 .nav__links .nav__link[aria-current="page"] {
-  background: var(--p-accent);
-  color: var(--p-accent-ink);
+  background: color-mix(in srgb, var(--p-ink) 12%, transparent);
+  color: var(--p-ink);
 }
 @media (max-width: 1023px) {
   .nav.is-open .nav__links .nav__link:hover,
   .nav.is-open .nav__links .nav__link[aria-current="page"] {
     background: none;
-    color: var(--p-accent);
+    text-decoration: underline 2px var(--p-accent);
+    text-underline-offset: 6px;
   }
 }
 
@@ -114,4 +118,14 @@ html:not([data-motion="off"]) .footer .foot__col ul a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* browser surfaces in the site's colours: selection, caret and scrollbars */
+::selection {
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+:root {
+  caret-color: var(--p-accent);
+  scrollbar-color: #3a3935 var(--p-bg);
 }

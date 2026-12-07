@@ -45,7 +45,7 @@ const { title, description, current } = Astro.props;
   <body>
     <Nav current={current} />
     <main id="top"><slot /></main>
-    <Footer>{Astro.slots.has("close") && <Fragment slot="close"><slot name="close" /></Fragment>}</Footer>
+    <Footer current={current} />
     <script is:inline type="module" src="/assets/kit/system.js"></script>
     <script is:inline type="module" src="/assets/kit/motion/motion.js"></script>
   </body>

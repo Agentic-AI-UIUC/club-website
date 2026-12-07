@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import { contact, meta, partnerMarks, partnerStories } from "../data/site";
+import crowd from "../assets/photos/openai.jpg";
+import { meta, partnerMarks, partnerStories } from "../data/site";
 import { logoHeight, logoRatio } from "../lib/logo";
 
 const mark = (name: string) => partnerMarks.find((m) => m.name === name);
@@ -32,10 +33,10 @@ const services = [
   <PageHeader
     title="Bring us your platform"
     lead="Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build it with you over a semester."
-  >
-    <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
-    <button class="copy-link" type="button" data-copy={contact.email}>Copy {contact.email}</button>
-  </PageHeader>
+    photo={crowd}
+    alt="Students building on laptops at the OpenAI Student Collective build night"
+    focus="center 35%"
+  />
 
   <section class="section" id="ways" aria-labelledby="ways-h">
     <div class="wrap">
@@ -250,19 +251,6 @@ const services = [
     text-decoration: underline 2px var(--p-accent);
     text-underline-offset: 4px;
   }
-  .copy-link {
-    all: unset;
-    cursor: pointer;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: underline 2px var(--p-accent);
-    text-underline-offset: 3px;
-  }
-  .copy-link:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
-  }
   @media (max-width: 1023px) {
     .flips {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -285,6 +273,10 @@ const services = [
 </style>
 
 <script>
+  import { initLog } from "../scripts/log-client";
+  // the closing band's copy-address button gets its click handler here
+  initLog();
+
   for (const card of document.querySelectorAll<HTMLButtonElement>(".flip")) {
     card.addEventListener("click", () => {
       card.setAttribute("aria-pressed", String(card.getAttribute("aria-pressed") !== "true"));

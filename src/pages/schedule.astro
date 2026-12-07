@@ -1,16 +1,19 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getImage } from "astro:assets";
 import PageHeader from "../components/PageHeader.astro";
+import venue from "../assets/photos/scd-night.png";
 import LogList from "../components/LogList.astro";
 import { events, nextBuildNight } from "../data/events";
-import { contact, links, meta } from "../data/site";
+import { meta } from "../data/site";
 import { nextBuildNightText, type Entry as LogEntry } from "../lib/log";
 
 const now = new Date();
 const nextText = nextBuildNightText(nextBuildNight, now);
 const dated = nextText !== nextBuildNightText(null, now);
 
-const venuePhoto = { src: "/assets/scd-night.png", alt: "Siebel Center for Design at night" };
+const venueAlt = "Siebel Center for Design at night";
+const venuePhoto = { src: (await getImage({ src: venue, width: 1600, format: "webp" })).src, alt: venueAlt };
 
 const rows: LogEntry[] = events.map((e) => ({
   ...e,
@@ -22,10 +25,11 @@ const rows: LogEntry[] = events.map((e) => ({
   <PageHeader
     title="Every Monday, something new to build with"
     lead="Each week centers on a new AI tool, like a company's platform or a new model, and up to 72 people show up to build AI agents with it. Companies also come in for talks and recruiting events."
+    photo={venue}
+    alt={venueAlt}
+    focus="center 60%"
   >
     <p slot="meta" class="page-hero__meta">{dated ? `Next build night: ${nextText}` : nextText}</p>
-    <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
-    <a class="page-hero__link" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
   </PageHeader>
 
   <section class="section" id="fall" aria-labelledby="fall-h">
@@ -34,41 +38,9 @@ const rows: LogEntry[] = events.map((e) => ({
         <h2 id="fall-h">Fall 2026</h2>
         <p class="t-lead">{events.length} events this semester, newest first. Open a row for the details.</p>
       </div>
-      <LogList entries={rows} now={now} label="Fall 2026 events" openId="2026-11-06-replit" photoHeight="320px" />
+      <LogList entries={rows} now={now} label="Fall 2026 events" photoHeight="320px" />
     </div>
   </section>
 
-  <Fragment slot="close">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Run an event with us</h2>
-        <p class="t-lead">ElevenLabs, Replit, Lovable and Microsoft Copilot have run build nights here, and Optiver came in for a talk. Email us to put yours on the schedule.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
-        <a class="close-link" href="/#join">Students: join us</a>
-      </div>
-    </div>
-  </Fragment>
 </Base>
 
-<style>
-  .section-head .t-lead {
-    margin-top: var(--s-3, 12px);
-  }
-  .close-link {
-    align-self: center;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    color: inherit;
-    text-decoration: underline 2px var(--p-accent);
-    text-underline-offset: 3px;
-  }
-  .close-link:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
-  }
-  @media (max-width: 1023px) {
-  }
-</style>

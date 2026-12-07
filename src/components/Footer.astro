@@ -1,6 +1,12 @@
 ---
 import { ArrowUpRight, CalendarDays, FolderGit2, Handshake, Mail, UserPlus, Users } from "@lucide/astro";
+import type { ComponentProps } from "astro/types";
+import type Nav from "./Nav.astro";
 import { contact, links } from "../data/site";
+
+interface Props {
+  current?: ComponentProps<typeof Nav>["current"];
+}
 
 const pages = [
   { label: "Schedule", href: "/schedule", icon: CalendarDays },
@@ -16,12 +22,39 @@ const socials = [
   { label: "GitHub", href: links.github, icon: "/assets/social/github.svg" },
   { label: "Linktree", href: links.linktree, icon: "/assets/social/linktree.svg" },
 ];
-const hasClose = Astro.slots.has("close");
+// every page but home (which ends on the sign-up) closes on the same band
+const { current } = Astro.props;
+const forCompanies = current === "partners";
+const hasClose = current !== undefined && current !== "home";
 ---
 
 <footer class:list={["footer footer--dark ground-inverse", { closing: hasClose }]} aria-labelledby={hasClose ? "close-h" : undefined}>
   <div class="wrap">
-    {hasClose && <slot name="close" />}
+    {hasClose && (
+      <div class="closing__cta close-band">
+        <div class="section-head">
+          <h2 id="close-h">{forCompanies ? "Have something for us to build?" : "Come build with us"}</h2>
+          <p class="t-lead">
+            {forCompanies
+              ? `Email ${contact.email} and tell us what you have in mind.`
+              : "Students can sign up on the home page. Companies can host a build night or bring a project for a student team."}
+          </p>
+        </div>
+        <div class="btn-row">
+          {forCompanies ? (
+            <>
+              <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
+              <button class="btn btn--secondary btn--xl" type="button" data-copy={contact.email}>Copy address</button>
+            </>
+          ) : (
+            <>
+              <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
+              <a class="btn btn--secondary btn--xl" href="/partners">Work with us</a>
+            </>
+          )}
+        </div>
+      </div>
+    )}
     <div class:list={{ closing__links: hasClose }}>
       <div class="foot">
         <div class="foot__brand">
@@ -63,6 +96,28 @@ const hasClose = Astro.slots.has("close");
 </footer>
 
 <style>
+  .close-band {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-6, 32px);
+  }
+  .close-band .section-head {
+    max-width: 640px;
+  }
+  .close-band .t-lead {
+    color: var(--p-muted);
+  }
+  @media (min-width: 640px) {
+    .close-band .btn-row {
+      flex-direction: row;
+      width: auto;
+    }
+    .close-band .btn {
+      width: auto;
+    }
+  }
   .foot {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 4fr);
