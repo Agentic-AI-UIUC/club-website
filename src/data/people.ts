@@ -79,11 +79,6 @@ export const people: Record<string, Person> = {
     photo: "/assets/team/aslan-wang.png",
     linkedin: "https://www.linkedin.com/in/aslanwang/",
   },
-  "aarav-mittal": {
-    name: "Aarav Mittal",
-    photo: "/assets/team/aarav-mittal.jpg",
-    linkedin: "https://www.linkedin.com/in/aaravmittal/",
-  },
   "ashleyn-castelino": {
     name: "Ashleyn Castelino",
     photo: "/assets/team/ashleyn-castelino.png",
@@ -125,7 +120,6 @@ export const currentTeam: Seat[] = [
   { id: "rishabh-bansal", role: "MTS" },
   { id: "prerak-modi", role: "MTS" },
   { id: "aslan-wang", role: "MTS" },
-  { id: "aarav-mittal", role: "MTS" },
 ];
 
 export const foundingExec: Seat[] = [

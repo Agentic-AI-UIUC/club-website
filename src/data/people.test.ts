@@ -8,14 +8,15 @@ const inPublic = (src: string) => existsSync(join(import.meta.dir, "../../public
 
 describe("people", () => {
   test("seat counts and ids resolve", () => {
-    expect(currentTeam).toHaveLength(15);
+    expect(currentTeam).toHaveLength(14);
     expect(foundingExec).toHaveLength(6);
     for (const seat of [...currentTeam, ...foundingExec]) expect(people[seat.id]).toBeDefined();
-    expect(new Set([...currentTeam, ...foundingExec].map((s) => s.id)).size).toBe(20);
+    expect(new Set([...currentTeam, ...foundingExec].map((s) => s.id)).size).toBe(19);
+    expect(people["aarav-mittal"]).toBeUndefined();
   });
 
-  test("18 people have a photo; David Song and Aaron Wang do not", () => {
-    expect(Object.values(people).filter((p) => p.photo)).toHaveLength(18);
+  test("17 people have a photo; David Song and Aaron Wang do not", () => {
+    expect(Object.values(people).filter((p) => p.photo)).toHaveLength(17);
     expect(people["david-song"]?.photo).toBeUndefined();
     expect(people["aaron-wang"]?.photo).toBeUndefined();
   });
@@ -31,15 +32,22 @@ describe("people", () => {
 });
 
 describe("site", () => {
-  test("workedAt has 16 logos from Brunswick to Palantir, all on disk", () => {
+  test("workedAt has 16 logos, biggest names first, all on disk", () => {
     expect(workedAt).toHaveLength(16);
-    expect(workedAt[0]?.name).toBe("Brunswick");
-    expect(workedAt.at(-1)?.name).toBe("Palantir");
+    expect(workedAt.slice(0, 3).map((w) => w.name)).toEqual(["NVIDIA", "OpenAI", "Amazon"]);
     for (const w of workedAt) expect(inPublic(w.src)).toBe(true);
   });
 
-  test("every partner mark file exists", () => {
-    for (const m of partnerMarks) if (m.src) expect(inPublic(m.src)).toBe(true);
+  test("every logo links out over https", () => {
+    for (const m of [...workedAt, ...partnerMarks]) expect(m.href).toMatch(/^https:\/\//);
+  });
+
+  test("every partner mark file exists, biggest names first", () => {
+    expect(partnerMarks[0]?.name).toBe("OpenAI");
+    for (const m of partnerMarks) {
+      if (m.src) expect(inPublic(m.src)).toBe(true);
+      if (m.colorSrc) expect(inPublic(m.colorSrc)).toBe(true);
+    }
   });
 
   test("meta covers all six pages with no em or en dashes", () => {

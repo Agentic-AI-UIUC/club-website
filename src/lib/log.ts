@@ -31,6 +31,7 @@ export interface Entry {
   domain?: Domain;
   title: string;
   client?: string;
+  /** A white logo file; log rows sit on the dark background and show it as is. */
   clientLogo?: string;
   backedBy?: string;
   summary: string;

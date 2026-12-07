@@ -103,44 +103,49 @@ export interface Mark {
   name: string;
   src: string | null;
   alt: string;
+  /** Full-color file for the logo strip, where src is a white variant. */
+  colorSrc?: string;
   /** Drawn in light colors for a dark background. */
   light?: boolean;
+  href?: string;
 }
 
 export const partnerMarks: Mark[] = [
-  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-mark-white.png", alt: "ChatOverflow", light: true },
-  { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", alt: "VoiceOS", light: true },
-  { name: "Replit", src: "/assets/clients/replit-light.png", alt: "Replit", light: true },
-  { name: "Optiver", src: "/assets/clients/optiver.png", alt: "Optiver", light: true },
-  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true },
-  { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true },
-  { name: "Lovable", src: "/assets/clients/lovable-light.png", alt: "Lovable", light: true },
-  { name: "SpaceX xAI", src: "/assets/clients/spacex-xai.png", alt: "SpaceX xAI", light: true },
-  { name: "OpenAI", src: "/assets/clients/openai.svg", alt: "OpenAI" },
-  { name: "ElevenLabs", src: null, alt: "ElevenLabs" },
+  { name: "OpenAI", src: "/assets/devs/openai.svg", alt: "OpenAI", href: "https://openai.com" },
+  { name: "xAI", src: "/assets/clients/xai.svg", alt: "xAI", href: "https://x.ai" },
+  { name: "SpaceX", src: "/assets/clients/spacex.svg", alt: "SpaceX", href: "https://www.spacex.com" },
+  { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true, colorSrc: "/assets/clients/copilot-lockup.png", href: "https://www.microsoft.com/copilot" },
+  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
+  { name: "ElevenLabs", src: "/assets/clients/elevenlabs.svg", alt: "ElevenLabs", light: true, href: "https://elevenlabs.io" },
+  { name: "Replit", src: "/assets/clients/replit-light.png", alt: "Replit", light: true, href: "https://replit.com" },
+  { name: "Optiver", src: "/assets/clients/optiver.png", alt: "Optiver", light: true, href: "https://optiver.com" },
+  { name: "Lovable", src: "/assets/clients/lovable-light.png", alt: "Lovable", light: true, href: "https://lovable.dev" },
+  { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", alt: "VoiceOS", light: true, href: "https://voiceos.com" },
+  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-mark-white.png", alt: "ChatOverflow", light: true, href: "https://chatoverflow.dev" },
 ];
 
 export interface WorkedAt {
   name: string;
   src: string;
   light?: boolean;
+  href?: string;
 }
 
 export const workedAt: WorkedAt[] = [
-  { name: "Brunswick", src: "/assets/devs/brunswick.png" },
-  { name: "T-Mobile", src: "/assets/devs/tmobile.png" },
-  { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", light: true },
-  { name: "Illinois", src: "/assets/devs/illinois.png" },
-  { name: "Samsung", src: "/assets/devs/samsung.svg" },
-  { name: "NVIDIA", src: "/assets/devs/nvidia.svg" },
-  { name: "Snowflake", src: "/assets/devs/snowflake.svg" },
-  { name: "IBM", src: "/assets/devs/ibm.svg" },
-  { name: "Y Combinator", src: "/assets/devs/ycombinator.svg" },
-  { name: "Databricks", src: "/assets/devs/databricks.png" },
-  { name: "OpenAI", src: "/assets/devs/openai.svg" },
-  { name: "Ericsson", src: "/assets/devs/ericsson.svg" },
-  { name: "Epic Games", src: "/assets/devs/epicgames.svg" },
-  { name: "Rivian", src: "/assets/devs/rivian.png" },
-  { name: "Amazon", src: "/assets/devs/amazon.png" },
-  { name: "Palantir", src: "/assets/devs/palantir.svg" },
+  { name: "NVIDIA", src: "/assets/devs/nvidia.svg", href: "https://www.nvidia.com" },
+  { name: "OpenAI", src: "/assets/devs/openai.svg", href: "https://openai.com" },
+  { name: "Amazon", src: "/assets/devs/amazon.png", href: "https://www.amazon.com" },
+  { name: "Databricks", src: "/assets/devs/databricks.png", href: "https://databricks.com" },
+  { name: "Samsung", src: "/assets/devs/samsung.svg", href: "https://www.samsung.com" },
+  { name: "IBM", src: "/assets/devs/ibm.svg", href: "https://www.ibm.com" },
+  { name: "Palantir", src: "/assets/devs/palantir.svg", href: "https://www.palantir.com" },
+  { name: "Snowflake", src: "/assets/devs/snowflake.svg", href: "https://www.snowflake.com" },
+  { name: "Y Combinator", src: "/assets/devs/ycombinator.svg", href: "https://www.ycombinator.com" },
+  { name: "Epic Games", src: "/assets/devs/epicgames.svg", href: "https://www.epicgames.com" },
+  { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
+  { name: "Rivian", src: "/assets/devs/rivian.png", href: "https://rivian.com" },
+  { name: "Ericsson", src: "/assets/devs/ericsson.svg", href: "https://www.ericsson.com" },
+  { name: "Brunswick", src: "/assets/devs/brunswick.png", href: "https://www.brunswick.com" },
+  { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", light: true, href: "https://voiceos.com" },
+  { name: "Illinois", src: "/assets/devs/illinois.png", href: "https://illinois.edu" },
 ];
