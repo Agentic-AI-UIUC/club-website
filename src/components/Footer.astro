@@ -1,13 +1,13 @@
 ---
-import { ArrowUpRight, AtSign, CalendarDays, FolderGit2, Mail, UserPlus, Users } from "@lucide/astro";
+import { ArrowUpRight, CalendarDays, FolderGit2, Mail, UserPlus, Users } from "@lucide/astro";
 import { contact, links } from "../data/site";
 
 const pages = [
+  { label: "Build nights", href: "/events", icon: CalendarDays },
   { label: "Projects", href: "/projects", icon: FolderGit2 },
-  { label: "Events", href: "/events", icon: CalendarDays },
   { label: "Team", href: "/team", icon: Users },
   { label: "Join", href: "/#join", icon: UserPlus },
-  { label: "Socials", href: "/socials", icon: AtSign },
+  { label: "Work with us", href: "/#contact", icon: Mail },
 ];
 const socials = [
   { label: "Discord", href: links.discord, icon: "/assets/social/discord.svg" },
@@ -39,7 +39,7 @@ const hasClose = Astro.slots.has("close");
             ))}
           </ul>
         </nav>
-        <div class="foot__col">
+        <div class="foot__col" id="socials">
           <p class="foot__label" id="foot-follow">Follow</p>
           <ul class="foot__social" aria-labelledby="foot-follow">
             {socials.map((s) => (

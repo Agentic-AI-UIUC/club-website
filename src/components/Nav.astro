@@ -1,16 +1,15 @@
 ---
 interface Props {
-  current?: "work" | "events" | "people" | "join" | "socials";
+  current?: "work" | "events" | "people" | "join";
 }
 
 const { current } = Astro.props;
 
 const items = [
+  { key: "events", label: "Build nights", href: "/events" },
   { key: "work", label: "Projects", href: "/projects" },
-  { key: "events", label: "Events", href: "/events" },
   { key: "people", label: "Team", href: "/team" },
   { key: "join", label: "Join", href: "/#join" },
-  { key: "socials", label: "Socials", href: "/socials" },
 ];
 ---
 

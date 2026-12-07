@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from "@lucide/astro";
 import Base from "../layouts/Base.astro";
 import Entry from "../components/Entry.astro";
 import JoinFlow from "../components/JoinFlow.astro";
@@ -13,6 +14,8 @@ import { sortEntries, type Entry as LogEntry } from "../lib/log";
 const now = new Date();
 const client = (id: string) => work.find((e) => e.id === id) as LogEntry;
 const recent = sortEntries(events).slice(0, 5);
+const openSource = work.filter((e) => e.kind === "Open source");
+const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://github.com/"))?.href;
 const services = [
   { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
   { title: "Build and deploy", text: "A staffed team ships it in a semester." },
@@ -38,7 +41,7 @@ const services = [
         </ul>
         <div class="btn-row">
           <a class="btn btn--primary btn--xl" href="#join">Join the club</a>
-          <a class="btn btn--secondary btn--xl" href="#companies">Work with us</a>
+          <a class="btn btn--secondary btn--xl" href="#contact">Work with us</a>
         </div>
       </div>
       <img
@@ -52,63 +55,21 @@ const services = [
     </div>
   </section>
 
-  <section class="section" id="join" aria-labelledby="ways-h" style="--hm: 3">
-    <div class="wrap">
-      <h2 class="ways-head" id="ways-h">How to get involved</h2>
-      <JoinFlow level={3} />
-    </div>
-  </section>
-
-  <section class="section" id="companies" aria-labelledby="companies-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="grid companies">
-        <div class="span-7">
-          <div class="section-head">
-            <h2 id="companies-h">For companies</h2>
-            <p class="t-lead">Bring your platform to a build night, or bring a problem and a student team will build it with you over a semester.</p>
-          </div>
-          <ol class="services">
-            {services.map((s, i) => (
-              <li>
-                <span class="services__num">0{i + 1}</span>
-                <h3 class="services__title">{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-          <a class="btn btn--primary" href="#contact">Work with us</a>
-        </div>
-        <img
-          class="companies__photo span-5 start-8"
-          src="/assets/team-hero.jpg"
-          alt="Students at the Replit build night"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <h3 class="companies__now">Current clients</h3>
-      <ol class="log" aria-label="Current clients">
-        <Entry entry={client("voiceos")} now={now} href="/projects" />
-        <Entry entry={client("chatoverflow")} now={now} href="/projects" />
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="recent" aria-labelledby="recent-h">
+  <section class="section" id="build-nights" aria-labelledby="nights-h">
     <div class="wrap">
       <div class="recent grid">
         <div class="recent__list span-7">
-          <h2 id="recent-h">Recent events</h2>
-          <LogList entries={recent} now={now} label="Recent events" href="/events" phoneLimit={2} />
-          <p class="more-links">
-            <a href="/events">All events</a>
-            <a href="/projects">All projects</a>
-          </p>
+          <div class="section-head">
+            <h2 id="nights-h">Build nights</h2>
+            <p class="t-lead">Mondays from 7 to 9 PM. Bring a laptop.</p>
+          </div>
+          <LogList entries={recent} now={now} label="Recent build nights and events" href="/events" phoneLimit={2} />
+          <p class="more-links"><a href="/events">All events</a></p>
         </div>
         <img
           class="recent__photo span-5 start-8"
-          src="/assets/scd-night.png"
-          alt="Siebel Center for Design at night"
+          src="/assets/team-hero.jpg"
+          alt="Students at the Replit build night"
           loading="lazy"
           decoding="async"
         />
@@ -125,6 +86,34 @@ const services = [
         marks={partnerMarks}
         columns={6}
       />
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">What we build</h2>
+        <p class="t-lead">Member teams build projects for clients and work on the club's {openSource.length} open-source projects.</p>
+      </div>
+      <h3 class="list-label">Client projects</h3>
+      <ol class="log" aria-label="Client projects">
+        <Entry entry={client("voiceos")} now={now} href="/projects" />
+        <Entry entry={client("chatoverflow")} now={now} href="/projects" />
+      </ol>
+      <h3 class="list-label">Open source</h3>
+      <ul class="oss" aria-label="Open-source projects">
+        {openSource.slice(0, 3).map((p) => (
+          <li>
+            <a class="oss__card" href={github(p) ?? "/projects"} target="_blank" rel="noopener">
+              <span class="oss__domain">{p.domain}</span>
+              <span class="oss__title">{p.title}</span>
+              <span class="oss__text">{p.summary}</span>
+              <span class="oss__go">GitHub <ArrowUpRight size={14} aria-hidden="true" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more-links"><a href="/projects">All projects</a></p>
     </div>
   </section>
 
@@ -162,17 +151,31 @@ const services = [
     </div>
   </section>
 
+  <section class="section" id="join" aria-labelledby="join-h">
+    <div class="wrap">
+      <h2 class="ways-head" id="join-h">Join the club</h2>
+      <JoinFlow level={3} />
+    </div>
+  </section>
+
   <Fragment slot="close">
     <div class="closing__cta close--type" id="contact">
       <div class="section-head">
-        <h2 id="close-h">Email the club</h2>
-        <p class="t-lead close-address">{contact.email}</p>
+        <h2 id="close-h">Work with us</h2>
+        <p class="t-lead">Companies work with the club in four ways. Email us to get started.</p>
       </div>
+      <ol class="services">
+        {services.map((s) => (
+          <li>
+            <h3 class="services__title">{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
       <div class="btn-row">
-        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email us</a>
-        <button class="copy-link" type="button" data-copy={contact.email}>Copy address</button>
+        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
+        <button class="copy-link" type="button" data-copy={contact.email}>Copy {contact.email}</button>
       </div>
-      <p class="close-students">Students: start at the next build night. <a href="#join">Sign up</a></p>
     </div>
   </Fragment>
 </Base>
@@ -228,9 +231,6 @@ const services = [
   .ways-head {
     margin-bottom: var(--s-7, 48px);
   }
-  .companies {
-    align-items: start;
-  }
   .section-head .t-lead {
     margin-top: var(--s-3, 12px);
   }
@@ -242,10 +242,6 @@ const services = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-5, 24px) var(--gutter, 24px);
   }
-  .services__num {
-    font-size: var(--t-small, 14px);
-    color: var(--p-muted);
-  }
   .services__title {
     margin: 2px 0 4px;
     font-size: 18px;
@@ -253,7 +249,6 @@ const services = [
   .services p {
     margin: 0;
   }
-  .companies__photo,
   .recent__photo {
     width: 100%;
     height: 100%;
@@ -261,11 +256,62 @@ const services = [
     object-fit: cover;
     border-radius: var(--r-md, 12px);
   }
-  .companies__now {
+  .list-label {
     margin: var(--s-7, 48px) 0 0;
     font-size: var(--t-small, 14px);
     font-weight: 500;
     color: var(--p-muted);
+  }
+  .oss {
+    list-style: none;
+    margin: var(--s-3, 12px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter, 24px);
+  }
+  .oss__card {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2, 8px);
+    height: 100%;
+    padding: var(--s-5, 24px);
+    background: var(--p-surface);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    color: var(--p-ink);
+    text-decoration: none;
+    transition: transform 160ms ease-out, border-color 160ms ease-out;
+  }
+  .oss__card:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-accent);
+  }
+  .oss__card:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .oss__domain {
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .oss__title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .oss__text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    color: var(--p-muted);
+  }
+  .oss__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--s-2, 8px);
+    font-size: var(--t-small, 14px);
   }
   .log {
     list-style: none;
@@ -281,8 +327,7 @@ const services = [
     margin-top: var(--s-5, 24px);
   }
   .more-links a,
-  .team-head a,
-  .close-students a {
+  .team-head a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -367,19 +412,18 @@ const services = [
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }
-  .close-students {
-    margin-top: var(--s-6, 32px);
-  }
   @media (max-width: 1279px) {
     .team-grid {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
   @media (max-width: 1023px) {
+    .oss {
+      grid-template-columns: 1fr;
+    }
     .home-hero__photo {
       display: none;
     }
-    .companies__photo,
     .recent__photo {
       height: auto;
       aspect-ratio: 16 / 9;
@@ -409,6 +453,12 @@ const services = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .oss__card {
+      transition: none;
+    }
+    .oss__card:hover {
+      transform: none;
+    }
     .team-tile__photo {
       transition: none;
     }

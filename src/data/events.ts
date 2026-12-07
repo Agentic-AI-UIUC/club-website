@@ -105,7 +105,7 @@ export const events: Entry[] = [
     kind: "Build night",
     title: "SpaceXAI Build Night: GrokBot",
     client: "SpaceXAI",
-    clientLogo: "/assets/clients/spacex-xai.png",
+    clientLogo: "/assets/clients/xai-white.svg",
     summary: "",
     people: [],
     links: [],

@@ -39,13 +39,11 @@ const clients = work
 const ways = [
   {
     option: member,
-    num: "01",
     title: "Member",
     text: `Come to the Monday build nights and work on the club's ${openSource.length} open-source projects on GitHub.`,
   },
   {
     option: mts,
-    num: "02",
     title: "Member of Technical Staff",
     text: "Come to the build nights and join a team building a project for a client, like VoiceOS or ChatOverflow.",
   },
@@ -60,7 +58,7 @@ const ways = [
     </div>
     <div class="step__body card-box discord span-8 start-5">
       <img class="discord__icon" src="/assets/social/discord.svg" alt="" width="40" height="40" />
-      <p class="discord__text">Announcements, project teams and memes all happen there. Join it first.</p>
+      <p class="discord__text">We post announcements on the Discord, and project teams work there. Join it before you sign up.</p>
       <a class="btn btn--primary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
       <span class="discord__url">{links.discord.replace("https://", "")}</span>
     </div>
@@ -132,7 +130,7 @@ const ways = [
                   </span>
                 )}
                 <span class="way__row">
-                  <span class="way__num" id={`way-${i}-n`}>{w.num}</span>
+                  <span class="way__title" id={`way-${i}-t`}>{w.title}</span>
                   <input
                     class="way__radio"
                     type="radio"
@@ -140,11 +138,10 @@ const ways = [
                     value={w.option.value}
                     checked={i === 0}
                     required
-                    aria-labelledby={`way-${i}-n way-${i}-t`}
+                    aria-labelledby={`way-${i}-t`}
                     aria-describedby={`way-${i}-d`}
                   />
                 </span>
-                <span class="way__title" id={`way-${i}-t`}>{w.title}</span>
                 <span class="way__text" id={`way-${i}-d`}>{w.text}</span>
               </label>
             ))}
@@ -412,10 +409,6 @@ const ways = [
     aspect-ratio: 16 / 9;
     border-radius: var(--r-sm, 8px);
     margin-bottom: var(--s-2, 8px);
-  }
-  .way__num {
-    font-size: var(--t-small, 14px);
-    color: var(--p-muted);
   }
   .way__title {
     font-size: 18px;
