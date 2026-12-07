@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { title, description, current } = Astro.props;
+// absolute once astro.config sets `site`; a relative path until then
+const ogImage = Astro.site ? new URL("/og.jpg", Astro.site).href : "/og.jpg";
 ---
 
 <!doctype html>
@@ -24,10 +26,14 @@ const { title, description, current } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Agentic AI logo over students building at a club build night" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <meta name="theme-color" content="#dfdedb" />
+    <meta name="theme-color" content="#0e0e0c" />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />
     <Font cssVariable="--font-geist" preload />
