@@ -46,7 +46,7 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
       <ul class="highlights">
         {highlights.map((e) => (
           <li>
-            <a class="highlight" href="/schedule">
+            <a class="highlight" href={`/schedule#${e.id}`}>
               <img class="highlight__photo" src={e.photo!.src} alt={e.photo!.alt} loading="lazy" decoding="async" />
               <span class="highlight__meta">{shortDate.format(new Date(`${e.date}T00:00:00Z`))} · {e.client ?? e.kind}</span>
               <span class="highlight__title">{e.title}</span>

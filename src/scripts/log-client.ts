@@ -65,4 +65,7 @@ export function initLog(): void {
     }
     setTimeout(() => (button.textContent = label), 2000);
   });
+  // a link to /schedule#<entry id> opens that row
+  const linked = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (linked?.matches(".entry:not([data-open])")) linked.querySelector<HTMLButtonElement>("button.entry__row")?.click();
 }
