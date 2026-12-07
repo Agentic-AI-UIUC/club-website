@@ -26,18 +26,14 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     photo={lecture}
     alt="Students building on their laptops at a club build night"
   >
-    <ul class="facts" aria-label="Who can join">
-      <li>All majors are welcome</li>
-      <li>No prerequisites</li>
-      <li>Anyone can join</li>
-    </ul>
+    <p class="who">Open to every major. No experience needed.</p>
     <div class="btn-row hero-actions">
       <a class="btn btn--primary btn--xl" href="#join">Join us</a>
       <a class="btn btn--secondary btn--xl" href="/partners">Work with us</a>
     </div>
   </PageHeader>
 
-  <section class="section" id="build-nights" aria-labelledby="nights-h">
+  <section class="section band-orange" id="build-nights" aria-labelledby="nights-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="nights-h">Build nights</h2>
@@ -61,7 +57,7 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
   <section class="section" id="partners" aria-labelledby="partners-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="partners-h">We've collaborated with</h2>
+        <h2 id="partners-h">We have partnered with</h2>
       </div>
       <MarkStrip marks={partnerMarks} columns={5} area={6000} />
       <p class="partners-thanks">Thank you for helping us <mark>push the frontier</mark> one day at a time</p>
@@ -130,19 +126,9 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     width: auto;
     flex: 0 0 auto;
   }
-  .facts {
-    list-style: none;
-    margin: var(--s-5, 24px) 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2, 8px);
-  }
-  .facts li {
-    padding: 6px 12px;
-    border: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent);
-    border-radius: 999px;
-    font-size: var(--t-small, 14px);
+  .who {
+    margin: var(--s-3, 12px) 0 var(--s-6, 32px);
+    color: var(--p-muted);
   }
   .highlights {
     list-style: none;
@@ -162,9 +148,8 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
   }
   .highlight__photo {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     object-fit: cover;
-    object-position: center 35%;
     border-radius: var(--r-md, 12px);
     margin-bottom: var(--s-2, 8px);
   }

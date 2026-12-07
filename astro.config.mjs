@@ -8,6 +8,14 @@ export default defineConfig({
   build: { format: "file" },
   fonts: [
     {
+      name: "Big Shoulders",
+      cssVariable: "--font-shoulders",
+      provider: fontProviders.google(),
+      weights: [800],
+      styles: ["normal"],
+      subsets: ["latin"],
+    },
+    {
       name: "Geist",
       cssVariable: "--font-geist",
       provider: fontProviders.google(),

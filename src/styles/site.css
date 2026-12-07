@@ -1,23 +1,24 @@
 :root {
   color-scheme: dark;
-  --p-bg: #0e0e0c; --p-surface: #1a1a17; --p-ink: #ecebe7; --p-muted: #b3b1a8;
+  --p-bg: #0b0b0a; --p-surface: #171715; --p-ink: #ecebe7; --p-muted: #b3b1a8;
   --p-accent: #ff5f05; --p-accent-ink: #0e0e0c; --p-action: #ff5f05; --p-action-ink: #0e0e0c;
   --p-inv-bg: #161614; --p-inv-surface: #201f1c; --p-inv-ink: #ecebe7; --p-inv-muted: #b3b1a8;
   --p-inv-accent: #ecebe7; --p-inv-accent-ink: #0e0e0c; --p-inv-action: #ecebe7; --p-inv-action-ink: #0e0e0c;
   --p-chip: #f2f1ed;
-  --font-display: var(--font-geist);
+  --font-display: var(--font-shoulders);
   --font-text: var(--font-geist);
   --font-mono: var(--font-geist-mono);
-  --display-weight: 600;
-  --display-tracking: -0.02em;
-  --display-tracking-xl: -0.03em;
+  --display-weight: 800;
+  --display-tracking: 0.005em;
+  --display-tracking-xl: 0.005em;
+  --t-h2: clamp(48px, 3.6vw + 30px, 96px);
   --head-gap: 32px;
 }
 
 /* solid orange is only for primary buttons; every hover is an orange border or underline, never a lift */
 
 /* the code font marks small details: dates, kinds, tags and labels */
-:is(.facts li, .highlight__meta, .list-label, .oss__domain, .repo__domain, .entry__date, .entry__kind,
+:is(.highlight__meta, .list-label, .oss__domain, .repo__domain, .entry__date, .entry__kind,
   .story__when, .sched__label, .sched__n, .kind__label, .kind__n, .group__count, .roles__label,
   .member__role, .cover__label, .foot__label, .mono) {
   font-family: var(--font-mono);
@@ -38,6 +39,18 @@
 }
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* poster headlines: Big Shoulders for h1 and h2 only; smaller heads stay in the reading face */
+:is(h1, h2) { text-transform: uppercase; line-height: 0.92; }
+h3 { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.01em; }
+.btn--xl { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.01em; font-size: 18px; height: 56px; }
+
+/* one full orange band per page at most */
+.band-orange {
+  --p-ink: #0b0b0a; --p-muted: #2b1608; --p-accent: #0b0b0a; --ink: #0b0b0a; --muted: #2b1608; --accent: #0b0b0a;
+  background: var(--p-action);
+  color: #0b0b0a;
+}
 
 /* one card for the whole site; a linked card takes the orange border on hover and nothing else */
 .card {

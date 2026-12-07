@@ -14,6 +14,7 @@ interface Props {
 }
 
 const { title, lead, photo, alt, focus = "center 45%", home = false } = Astro.props;
+const words = title.split(" ");
 ---
 
 <section class:list={["hero page-hero", { "page-hero--home": home }]} data-enter aria-labelledby="hero-h">
@@ -31,7 +32,9 @@ const { title, lead, photo, alt, focus = "center 45%", home = false } = Astro.pr
   <span class="page-hero__shade" aria-hidden="true"></span>
   <div class="wrap">
     <div class="hero-text">
-      <h1 id="hero-h">{title}</h1>
+      <h1 id="hero-h">
+        {words.map((word, i) => <span class="tok" style={`--i: ${i}`}>{word}{i < words.length - 1 ? " " : ""}</span>)}<span class="caret" style={`--i: ${words.length}`} aria-hidden="true"></span>
+      </h1>
       <p class="hero__lead t-lead">{lead}</p>
       <slot name="meta" />
       <slot />
@@ -48,12 +51,11 @@ const { title, lead, photo, alt, focus = "center 45%", home = false } = Astro.pr
     display: flex;
     align-items: flex-end;
     height: auto;
-    min-height: clamp(340px, 34vw, 460px);
+    min-height: clamp(360px, 36vw, 500px);
     padding-block: clamp(96px, 10vw, 144px) clamp(40px, 4.5vw, 64px);
   }
   :global(main) > .hero.page-hero--home {
-    align-items: center;
-    min-height: min(78svh, 720px);
+    min-height: min(84svh, 780px);
     padding-block: clamp(64px, 8vw, 112px);
   }
   .page-hero :global(.page-hero__bg) {
@@ -69,28 +71,70 @@ const { title, lead, photo, alt, focus = "center 45%", home = false } = Astro.pr
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(90deg, rgb(14 14 12 / 0.88) 0%, rgb(14 14 12 / 0.6) 45%, rgb(14 14 12 / 0.15) 100%),
-      linear-gradient(to bottom, rgb(14 14 12 / 0.35) 0%, transparent 30%, transparent 60%, var(--p-bg) 100%);
+      linear-gradient(90deg, rgb(11 11 10 / 0.9) 0%, rgb(11 11 10 / 0.66) 45%, rgb(11 11 10 / 0.25) 100%),
+      linear-gradient(to bottom, rgb(11 11 10 / 0.3) 0%, transparent 30%, transparent 55%, var(--p-bg) 100%);
   }
   .page-hero h1 {
-    max-width: 18ch;
-    font-size: clamp(36px, 4.6vw, 64px);
-    line-height: 1.06;
-    text-wrap: balance;
+    max-width: 14ch;
+    font-size: clamp(56px, 7.4vw, 120px);
+    line-height: 0.9;
+  }
+  .page-hero--home h1 {
+    max-width: 15ch;
+    font-size: clamp(68px, 9.6vw, 150px);
   }
   .page-hero .hero__lead {
     max-width: 52ch;
-    margin-top: var(--s-4, 16px);
+    margin-top: var(--s-5, 24px);
   }
   .page-hero :global(.page-hero__meta) {
     margin: var(--s-4, 16px) 0 0;
+    font-family: var(--font-mono);
     font-size: var(--t-small, 14px);
     color: var(--p-muted);
+  }
+  /* the title streams in a word at a time, like a model's reply; the cursor leaves when it finishes */
+  .tok,
+  .caret {
+    animation: tok-in 260ms cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--i) * 70ms) backwards;
+  }
+  .caret {
+    display: inline-block;
+    width: 0.32em;
+    height: 0.72em;
+    margin-left: 0.08em;
+    vertical-align: baseline;
+    background: var(--p-accent);
+    animation: cursor calc(400ms + var(--i) * 70ms) linear forwards;
+  }
+  @keyframes tok-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(0.12em);
+    }
+  }
+  @keyframes cursor {
+    0%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tok {
+      animation: none;
+    }
+    .caret {
+      display: none;
+    }
   }
   @media (max-width: 1023px) {
     .page-hero__shade {
       background:
-        linear-gradient(rgb(14 14 12 / 0.78), rgb(14 14 12 / 0.78)),
+        linear-gradient(rgb(11 11 10 / 0.74), rgb(11 11 10 / 0.74)),
         linear-gradient(to bottom, transparent 55%, var(--p-bg) 100%);
     }
   }
