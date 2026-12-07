@@ -8,10 +8,18 @@ export default defineConfig({
   build: { format: "file" },
   fonts: [
     {
-      name: "JetBrains Mono",
-      cssVariable: "--font-jetbrains-mono",
+      name: "Google Sans",
+      cssVariable: "--font-google-sans",
       provider: fontProviders.google(),
       weights: [400, 500, 700],
+      styles: ["normal"],
+      subsets: ["latin"],
+    },
+    {
+      name: "Google Sans Code",
+      cssVariable: "--font-google-sans-code",
+      provider: fontProviders.google(),
+      weights: [400, 500],
       styles: ["normal"],
       subsets: ["latin"],
     },

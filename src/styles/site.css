@@ -5,12 +5,19 @@
   --p-inv-bg: #161614; --p-inv-surface: #201f1c; --p-inv-ink: #ecebe7; --p-inv-muted: #a6a49b;
   --p-inv-accent: #ecebe7; --p-inv-accent-ink: #0e0e0c; --p-inv-action: #ecebe7; --p-inv-action-ink: #0e0e0c;
   --p-chip: #f2f1ed;
-  --font-display: var(--font-jetbrains-mono);
-  --font-text: var(--font-jetbrains-mono);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-google-sans);
+  --font-text: var(--font-google-sans);
+  --font-mono: var(--font-google-sans-code);
   --display-weight: 500;
   --display-tracking: -0.02em;
   --display-tracking-xl: -0.03em;
+}
+
+/* the code font marks small details: dates, kinds, tags and labels */
+:is(.facts li, .highlight__meta, .list-label, .oss__domain, .repo__domain, .entry__date, .entry__kind,
+  .story__when, .sched__label, .sched__n, .kind__label, .kind__n, .group__count, .roles__label,
+  .member__role, .cover__label, .foot__label, .mono) {
+  font-family: var(--font-mono);
 }
 
 /* the design doc's link replaces the kit's drawn hairline: accent carries the line, never the text */
