@@ -37,7 +37,7 @@ const services = [
           <li>Free to join</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="#ways">Join the club</a>
+          <a class="btn btn--primary btn--xl" href="#join">Join the club</a>
           <a class="btn btn--secondary btn--xl" href="#companies">Work with us</a>
         </div>
       </div>
@@ -52,7 +52,7 @@ const services = [
     </div>
   </section>
 
-  <section class="section" id="ways" aria-labelledby="ways-h" style="--hm: 3">
+  <section class="section" id="join" aria-labelledby="ways-h" style="--hm: 3">
     <div class="wrap">
       <h2 class="ways-head" id="ways-h">How to get involved</h2>
       <JoinFlow level={3} />
@@ -76,7 +76,7 @@ const services = [
               </li>
             ))}
           </ol>
-          <a class="btn btn--primary" href="#join">Work with us</a>
+          <a class="btn btn--primary" href="#contact">Work with us</a>
         </div>
         <img
           class="companies__photo span-5 start-8"
@@ -163,7 +163,7 @@ const services = [
   </section>
 
   <Fragment slot="close">
-    <div class="closing__cta close--type" id="join">
+    <div class="closing__cta close--type" id="contact">
       <div class="section-head">
         <h2 id="close-h">Email the club</h2>
         <p class="t-lead close-address">{contact.email}</p>
@@ -172,7 +172,7 @@ const services = [
         <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email us</a>
         <button class="copy-link" type="button" data-copy={contact.email}>Copy address</button>
       </div>
-      <p class="close-students">Students: start at the next build night. <a href="/join">Join a team</a></p>
+      <p class="close-students">Students: start at the next build night. <a href="#join">Sign up</a></p>
     </div>
   </Fragment>
 </Base>
