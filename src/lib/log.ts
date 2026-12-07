@@ -33,6 +33,8 @@ export interface Entry {
   client?: string;
   /** A white logo file; log rows sit on the dark background and show it as is. */
   clientLogo?: string;
+  /** An Instagram post URL; the record shows the post instead of a photo. */
+  instagram?: string;
   backedBy?: string;
   summary: string;
   quote?: { text: string; source: string };

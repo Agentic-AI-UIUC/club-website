@@ -17,7 +17,7 @@ interface Props {
 const { entry, now, open = false, maxFaces = 5, photoHeight = "260px", thumb = false, href, class: extra } = Astro.props;
 const regionId = `entry-${entry.id}`;
 const team = entry.people.map((id) => people[id]?.name ?? id);
-const hasRecord = !href && Boolean(entry.summary || entry.quote || entry.photo || entry.links.length || team.length);
+const hasRecord = !href && Boolean(entry.summary || entry.quote || entry.photo || entry.instagram || entry.links.length || team.length);
 const Row = href ? "a" : hasRecord ? "button" : "div";
 const hasTeam = Boolean(entry.status?.live || entry.people.length);
 const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : entry.client, entry.domain]
@@ -59,9 +59,17 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
   {hasRecord && (
     <div class="entry__record" id={regionId} role="region" aria-label={entry.title}>
       <div class="entry__inner">
-        <div class:list={["entry__body", { "has-photo": entry.photo }]} style={`--photo-h: ${photoHeight}`}>
-          {entry.photo && (
+        <div class:list={["entry__body", { "has-photo": entry.photo || entry.instagram }]} style={`--photo-h: ${photoHeight}`}>
+          {entry.instagram ? (
+            <div class="entry__embed">
+              <blockquote class="instagram-media" data-instgrm-permalink={entry.instagram} data-instgrm-version="14">
+                <a href={entry.instagram} target="_blank" rel="noopener">See this post on Instagram</a>
+              </blockquote>
+            </div>
+          ) : (
+            entry.photo && (
             <img class="entry__photo" src={entry.photo.src} alt={entry.photo.alt} loading="lazy" decoding="async" />
+            )
           )}
           <div class="entry__text">
             {entry.summary && <p>{entry.summary}</p>}
@@ -217,6 +225,14 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
   }
   .entry__body.has-photo {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .entry__embed {
+    min-width: 0;
+  }
+  .entry__embed :global(.instagram-media) {
+    margin: 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
   .entry__photo {
     width: 100%;

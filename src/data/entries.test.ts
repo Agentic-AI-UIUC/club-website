@@ -31,6 +31,12 @@ describe("work and events data", () => {
     }
   });
 
+  test("Instagram embeds point at a post on the club's account feed", () => {
+    const withPost = events.filter((e) => e.instagram);
+    expect(withPost.length).toBeGreaterThanOrEqual(5);
+    for (const e of withPost) expect(e.instagram).toMatch(/^https:\/\/www\.instagram\.com\/p\/[\w-]+\/$/);
+  });
+
   test("no dates were invented for work", () => {
     for (const entry of work) expect(entry.date).toBeUndefined();
   });
