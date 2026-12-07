@@ -49,7 +49,10 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
 
   <section class="section" id="partners" aria-labelledby="partners-h">
     <div class="wrap">
-      <h2 class="partners-title" id="partners-h">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day</h2>
+      <div class="partners-head">
+        <h2 id="partners-h">Our partners</h2>
+        <p class="t-lead">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day.</p>
+      </div>
       <MarkStrip marks={partnerMarks} columns={6} compact />
     </div>
   </section>
@@ -110,22 +113,20 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     <div class="wrap">
       <div class="team-head">
         <h2 id="team-h">The people behind it</h2>
-        <a href="/team">See the full team</a>
+        <a href="/team">Meet the team</a>
       </div>
-      <p class="t-lead team-lead">A team of {currentTeam.length} students runs the club, with experience at NVIDIA, OpenAI, Amazon and more.</p>
-      <ul class="team-grid">
+      <p class="t-lead team-lead">A team of {currentTeam.length} students runs every build night and client project.</p>
+      <ul class="faces" aria-label="Current team">
         {currentTeam.map((seat) => {
           const person = people[seat.id];
           return (
             <li>
-              <a class="team-tile" href={person.linkedin} target="_blank" rel="noopener">
+              <a class="face" href={person.linkedin} target="_blank" rel="noopener" title={`${person.name}, ${seat.role}`} aria-label={`${person.name}, ${seat.role}, on LinkedIn`}>
                 {person.photo ? (
-                  <img class="team-tile__photo" src={person.photo} alt="" loading="lazy" decoding="async" />
+                  <img src={person.photo} alt="" loading="lazy" decoding="async" />
                 ) : (
-                  <span class="team-tile__photo team-tile__initials" aria-hidden="true">{initials(person.name)}</span>
+                  <span aria-hidden="true">{initials(person.name)}</span>
                 )}
-                <span class="team-tile__name">{person.name}</span>
-                <span class="team-tile__role">{seat.role}</span>
               </a>
             </li>
           );
@@ -362,12 +363,13 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     justify-content: space-between;
     gap: var(--s-4, 16px);
   }
-  .partners-title {
+  .partners-head {
     max-width: 60ch;
-    margin: 0 auto var(--s-5, 24px);
-    font-size: clamp(18px, 1.8vw, 24px);
-    line-height: 1.35;
+    margin: 0 auto var(--s-6, 32px);
     text-align: center;
+  }
+  .partners-head .t-lead {
+    margin: var(--s-3, 12px) 0 0;
     text-wrap: balance;
   }
   .worked-title {
@@ -399,62 +401,42 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
   .door .btn {
     width: auto;
   }
-  .team-lead {
-    margin: var(--s-3, 12px) 0 0;
-  }
-  .team-grid {
+  .faces {
     list-style: none;
     margin: var(--s-5, 24px) 0 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: var(--s-5, 24px) var(--s-4, 16px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2, 8px);
   }
-  .team-tile {
-    display: grid;
-    justify-items: start;
-    gap: 2px;
-    color: var(--p-ink);
-    text-decoration: none;
-  }
-  .team-tile__photo {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
-    transition: transform 160ms ease-out;
-  }
-  .team-tile:hover .team-tile__photo {
-    transform: translateY(-2px);
-  }
-  .team-tile:hover .team-tile__name {
-    text-decoration: underline 2px var(--p-accent);
-    text-underline-offset: 4px;
-  }
-  .team-tile:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 4px;
-  }
-  .team-tile__initials {
+  .face {
     display: grid;
     place-items: center;
-    font-size: 28px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--p-surface);
+    color: var(--p-ink);
     font-weight: 500;
+    text-decoration: none;
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out;
   }
-  .team-tile__name {
-    font-weight: 500;
-    margin-top: var(--s-1, 4px);
+  .face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .team-tile__role {
-    font-size: var(--t-small, 14px);
-    line-height: 1.2;
-    color: var(--p-muted);
+  .face:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--p-accent);
   }
-  @media (max-width: 1279px) {
-    .team-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
+  .face:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .team-lead {
+    margin: var(--s-3, 12px) 0 0;
   }
   @media (max-width: 767px) {
     .doors {
@@ -472,16 +454,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
       display: none;
     }
   }
-  @media (max-width: 820px) {
-    .team-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .team-tile__photo {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1;
-    }
-  }
   @media (max-width: 639px) {
     :global(.desk-only) {
       display: none;
@@ -492,6 +464,15 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     }
   }
   @media (max-width: 639px) {
+    .team-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-2, 8px);
+    }
+    .face {
+      width: 44px;
+      height: 44px;
+    }
     .nights-head {
       flex-direction: column;
       align-items: flex-start;
@@ -514,10 +495,10 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     .oss__card:hover {
       transform: none;
     }
-    .team-tile__photo {
+    .face {
       transition: none;
     }
-    .team-tile:hover .team-tile__photo {
+    .face:hover {
       transform: none;
     }
   }
