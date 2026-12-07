@@ -6,9 +6,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "bun test"
+    "test": "bun test --pass-with-no-tests"
   },
   "dependencies": {
     "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

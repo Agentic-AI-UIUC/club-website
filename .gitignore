@@ -1,5 +1,6 @@
 .DS_Store
 # specs and plans stay local, never committed
+.planning/
 docs/design/
 docs/plans/
 docs/superpowers/

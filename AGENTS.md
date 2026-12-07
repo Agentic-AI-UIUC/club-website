@@ -21,12 +21,12 @@ The rules it enforces, in short:
 
 - No em or en dashes.
 - No "not X but Y" contrasts, one-line closers, forced lists of three, or stock phrases.
-- Keep every fact, name, number and date. Product facts live in `PRODUCT.md`; never invent figures, quotes, dates, employers or clients.
+- Keep every fact, name, number and date. Never invent figures, quotes, dates, employers or clients.
 - Quoted posts (Instagram, LinkedIn) and proper names stay as written.
 
 ## Tooling
 
-Use Bun, not npm: `bun install`, `bun run dev`, `bun run build`, `bun test`. Commit `bun.lock`.
+Use Bun, not npm: `bun install`, `bun run dev`, `bun run build`, `bun run test`. Commit `bun.lock`.
 
 ## Facts that are easy to get wrong
 

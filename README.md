@@ -30,7 +30,7 @@ which keeps links that already point at those addresses working.
 
 ## Setup
 
-Install [Bun](https://bun.sh), then:
+Install [Bun](https://bun.sh) and Node 22.23.4 or newer (Astro runs on Node), then:
 
 ```bash
 bun install
