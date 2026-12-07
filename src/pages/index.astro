@@ -27,7 +27,6 @@ const pastPartners = ["Replit", "Microsoft Copilot", "Optiver", "Lovable", "Spac
   .map((name) => partnerMarks.find((m) => m.name === name))
   .filter((m) => m?.src);
 const recent = sortEntries(events).slice(0, 5);
-const copilot = partnerMarks.find((m) => m.name === "Microsoft Copilot");
 ---
 
 <Base title={meta.index.title} description={meta.index.description}>
@@ -82,10 +81,12 @@ const copilot = partnerMarks.find((m) => m.name === "Microsoft Copilot");
   <section class="section statement" id="build-night" data-moment="word-highlight" aria-label="A recent build night">
     <div class="wrap">
       <p class="mo-wh__text"><strong>Fifty people</strong> came to Agent Build Night on Oct 12, supported by Microsoft Copilot.</p>
-      <p class="statement__meta">
-        {copilot && <img class:list={["partners__logo", { "is-light": copilot.light }]} src={copilot.src!} alt={copilot.alt} loading="lazy" />}
-        <span>Monday, Oct 12, 7:30 PM at the Siebel Center for Design</span>
-      </p>
+      <p class="statement__meta">Monday, Oct 12, 7:30 PM at the Siebel Center for Design</p>
+      <MarkStrip
+        heading="Thank you to our partners, clients, and sponsors who help us push the frontier, day by day."
+        marks={partnerMarks}
+        wide={10}
+      />
     </div>
   </section>
 
@@ -198,11 +199,7 @@ const copilot = partnerMarks.find((m) => m.name === "Microsoft Copilot");
     max-width: 18ch;
   }
   .statement__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-4, 16px);
-    margin-top: var(--s-6, 32px);
+    margin: var(--s-4, 16px) 0 var(--s-7, 48px);
     color: var(--p-muted);
   }
   .team-head {
@@ -284,7 +281,7 @@ const copilot = partnerMarks.find((m) => m.name === "Microsoft Copilot");
       gap: 0;
     }
     .statement :global(.mo-wh__text) {
-      font-size: 54px;
+      font-size: 46px;
     }
   }
 </style>
