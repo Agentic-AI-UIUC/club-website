@@ -40,12 +40,14 @@ const ways = [
   {
     option: member,
     title: "Member",
-    text: `Come to the Monday build nights and get hands-on with each week's AI tool. You can also work on the club's ${openSource.length} open-source projects.`,
+    text: `Get hands-on with a new AI tool at each Monday build night, and work on the club's ${openSource.length} open-source projects if you want.`,
+    facts: ["Open to all majors, no prerequisites", "Mondays, 7 to 9 PM, at the Siebel Center for Design"],
   },
   {
     option: mts,
     title: "Member of Technical Staff",
-    text: "Come to the build nights and join a team building a project for a client, like VoiceOS or ChatOverflow.",
+    text: "Join a student team that builds a product for a client company, and keep coming to the build nights.",
+    facts: ["Clients backed by Y Combinator and a16z", "Projects run a semester or longer"],
   },
 ];
 ---
@@ -142,6 +144,11 @@ const ways = [
                   />
                 </span>
                 <span class="way__text" id={`way-${i}-d`}>{w.text}</span>
+                <span class="way__facts">
+                  {w.facts.map((f) => (
+                    <span class="way__fact">{f}</span>
+                  ))}
+                </span>
               </label>
             ))}
           </div>
@@ -427,6 +434,29 @@ const ways = [
   .way__text {
     font-size: var(--t-small, 14px);
     line-height: 1.5;
+  }
+  .way__facts {
+    display: grid;
+    gap: 6px;
+    margin-top: var(--s-3, 12px);
+    padding-top: var(--s-3, 12px);
+    border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
+  }
+  .way__fact {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--p-muted);
+  }
+  .way__fact::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--p-accent);
+    transform: translateY(-1px);
   }
 
   .cover {
