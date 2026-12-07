@@ -30,8 +30,11 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
   <PageHeader
     home
     title="UIUC's largest AI club"
-    lead="We bring San Francisco-style AI build nights to campus. Every Monday, students build agents with the newest tools, and our teams ship software for startups backed by Y Combinator and a16z."
   >
+    <Fragment slot="lead">
+      <mark>Bay Area AI build nights</mark>, now at UIUC! Every Monday, students build agents with the newest tools, and
+      our teams ship software for startups backed by <mark>Y Combinator and a16z</mark>.
+    </Fragment>
     <p class="who">Open to every major. No experience needed.</p>
     <p class="next">
       {nextDate ? (

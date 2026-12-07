@@ -1,7 +1,8 @@
 ---
 interface Props {
   title: string;
-  lead: string;
+  /** plain lead text; a page can pass a `lead` slot instead to highlight words in it */
+  lead?: string;
   /** the home page opens taller and carries its actions in the slot */
   home?: boolean;
   /** a phrase of the title kept on one line on wide screens, so the break falls between phrases */
@@ -23,7 +24,7 @@ const words = title.split(" ");
       ) : (
         <h1 id="hero-h">{parts ? <>{parts[0]}<span class="keep">{keep}</span>{parts[1]}</> : title}</h1>
       )}
-      <p class="hero__lead t-lead">{lead}</p>
+      <p class="hero__lead t-lead">{Astro.slots.has("lead") ? <slot name="lead" /> : lead}</p>
       <slot name="meta" />
       <slot />
     </div>

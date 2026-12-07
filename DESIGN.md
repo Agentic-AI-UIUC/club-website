@@ -353,7 +353,7 @@ One full-width Illinois Orange section (Home's Build nights). Inside it, text is
 Every page but Home ends on the same Closing Black band: a Section h2, an Ash lead, and the large orange primary beside a secondary ("Join us" and "Work with us"; "Email the club" and "Copy address" on Partners). Below a 12% rule sit the logo and about line, a page list with 16px icons, and social chips (14% hairline, 12px corners, orange border on hover), then the legal line in Ash.
 
 ### Highlight Mark
-A phrase set on Illinois Orange with Ink on Orange text, 0.16em corners, never wrapping. Used once, in the partners thank-you line.
+A phrase set on Illinois Orange with Ink on Orange text, 0.16em corners, never wrapping. Used on two key phrases in the home lead and once in the partners thank-you line; never more than two in one paragraph.
 
 ## Do's and Don'ts
 
