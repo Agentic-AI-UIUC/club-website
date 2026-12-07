@@ -374,3 +374,7 @@ A phrase set on Illinois Orange with Ink on Orange text, 0.16em corners, never w
 - **Don't** add drop shadows or hover lifts to cards, rows or tiles.
 - **Don't** set h3 or smaller text in Big Shoulders, or set sentences in Geist Mono.
 - **Don't** add a second card style, button style or radius scale.
+
+### Poster wall (home hero)
+
+Four of the semester's events as small gig posters beside the home headline: date in Big Shoulders, host, kind and turnout in Mono. Fronts rotate through Illinois Orange, Bone and Coal. Hover, focus or tap brings a poster forward and flips it to the room photo. It is the one place on the site where a card moves; reduced motion drops the transition.

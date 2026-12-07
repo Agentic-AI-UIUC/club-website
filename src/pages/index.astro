@@ -3,6 +3,7 @@ import { ArrowUpRight } from "@lucide/astro";
 import Base from "../layouts/Base.astro";
 import JoinFlow from "../components/JoinFlow.astro";
 import PageHeader from "../components/PageHeader.astro";
+import PosterWall from "../components/PosterWall.astro";
 import Faces from "../components/Faces.astro";
 import MarkStrip from "../components/MarkStrip.astro";
 import { events, nextBuildNight } from "../data/events";
@@ -44,6 +45,7 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
       <a class="btn btn--primary btn--xl" href="#join">Join us</a>
       <a class="btn btn--secondary btn--xl" href="/partners">Work with us</a>
     </div>
+    <PosterWall />
   </PageHeader>
 
   <section class="section band-orange" id="build-nights" aria-labelledby="nights-h">

@@ -54,6 +54,14 @@ const words = title.split(" ");
       white-space: nowrap;
     }
   }
+  .page-hero--home .hero-text {
+    position: relative;
+  }
+  @media (min-width: 1100px) {
+    .page-hero.page-hero--home .hero__lead {
+      max-width: 36ch;
+    }
+  }
   .page-hero--home h1 {
     max-width: 15ch;
     font-size: clamp(72px, 13vw, 200px);
