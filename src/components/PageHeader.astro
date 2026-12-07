@@ -11,9 +11,12 @@ interface Props {
   focus?: string;
   /** the home page opens taller and carries its actions in the slot */
   home?: boolean;
+  /** a phrase of the title kept on one line on wide screens, so the break falls between phrases */
+  keep?: string;
 }
 
-const { title, lead, photo, alt, focus = "center 45%", home = false } = Astro.props;
+const { title, lead, photo, alt, focus = "center 45%", home = false, keep } = Astro.props;
+const parts = keep && title.includes(keep) ? title.split(keep) : null;
 const words = title.split(" ");
 ---
 
@@ -37,7 +40,7 @@ const words = title.split(" ");
           {words.map((word, i) => <span class="tok" style={`--i: ${i}`}>{word}{i < words.length - 1 ? " " : ""}</span>)}<span class="caret" style={`--i: ${words.length}`} aria-hidden="true"></span>
         </h1>
       ) : (
-        <h1 id="hero-h">{title}</h1>
+        <h1 id="hero-h">{parts ? <>{parts[0]}<span class="keep">{keep}</span>{parts[1]}</> : title}</h1>
       )}
       <p class="hero__lead t-lead">{lead}</p>
       <slot name="meta" />
@@ -86,6 +89,9 @@ const words = title.split(" ");
   @media (min-width: 1024px) {
     .page-hero:not(.page-hero--home) h1 {
       max-width: none;
+    }
+    .keep {
+      white-space: nowrap;
     }
   }
   .page-hero--home h1 {
