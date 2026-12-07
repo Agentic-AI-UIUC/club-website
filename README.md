@@ -1,13 +1,13 @@
 # Agentic AI @ UIUC club website
 
-The official website for **Agentic AI @ UIUC**, the largest AI club at the
-University of Illinois Urbana-Champaign. The site shows the club's client work
+This is the official website for Agentic AI @ UIUC, the largest AI club at the
+University of Illinois Urbana-Champaign. It shows the club's client work
 and events, a project archive pulling together the club's in-house
 (Agentic-AI-UIUC) and open-source (OpenAgents-Illinois) GitHub work, the current
 and alumni exec board, and how to join (Discord and an interest form).
 
-Built with [Astro](https://astro.build) as a static site, with Bun as the
-package manager. Six pages, one shared stylesheet, no client-side framework.
+It's a static [Astro](https://astro.build) site with Bun as the package
+manager: six pages sharing one stylesheet, with no client-side framework.
 
 ## Pages
 
