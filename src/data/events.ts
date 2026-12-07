@@ -40,7 +40,6 @@ export const events: Entry[] = [
     client: "Lovable",
     clientLogo: "/assets/clients/lovable-light.png",
     summary: "A build night with Lovable in the Siebel Center for Design's Sunrise Studio. Everyone who came got 100 free Lovable credits.",
-    instagram: "https://www.instagram.com/p/DfBW_4iCcbF/",
     people: [],
     links: [],
   },
