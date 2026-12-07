@@ -146,6 +146,7 @@ export const workedAt: WorkedAt[] = [
   { name: "Snowflake", src: "/assets/devs/snowflake.svg", href: "https://www.snowflake.com" },
   { name: "Caterpillar", src: "/assets/devs/caterpillar.svg", href: "https://www.caterpillar.com" },
   { name: "Y Combinator", src: "/assets/devs/ycombinator.svg", href: "https://www.ycombinator.com" },
+  { name: "Arcade", src: "/assets/devs/arcade.svg", href: "https://www.arcade.software" },
   { name: "Epic Games", src: "/assets/devs/epicgames.svg", href: "https://www.epicgames.com" },
   { name: "Rivian", src: "/assets/devs/rivian.png", href: "https://rivian.com" },
   { name: "AbbVie", src: "/assets/devs/abbvie.svg", href: "https://www.abbvie.com" },
