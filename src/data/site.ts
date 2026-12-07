@@ -132,6 +132,8 @@ export interface PartnerStory {
   names: string[];
   when: string;
   text: string;
+  /** Shown as a card on the Partners page. */
+  featured?: boolean;
 }
 
 // What each partner did with the club, from the schedule and client work. AWS waits on a confirmed line.
@@ -140,16 +142,19 @@ export const partnerStories: PartnerStory[] = [
     names: ["Optiver"],
     when: "Sep 21",
     text: "Recruiters and engineers showed how AI gets used at a research-driven trading firm, then took questions.",
+    featured: true,
   },
   {
     names: ["Databricks"],
     when: "Nov 6",
     text: "Ran the Supply Chain Disruptor Hackathon with DSDG, where teams built software that catches supply chain shocks before they spread.",
+    featured: true,
   },
   {
     names: ["VoiceOS"],
     when: "Fall 2026",
     text: "A client: student teams build MCP integrations for VoiceOS. COO Maksim Liashch also ran a build night with a live Q&A on Nov 16.",
+    featured: true,
   },
   {
     names: ["ChatOverflow"],
@@ -160,6 +165,7 @@ export const partnerStories: PartnerStory[] = [
     names: ["OpenAI"],
     when: "Oct 26",
     text: "Kash and Billy from the OpenAI Student Collective demoed Codex Dots at a build night that drew 72 people.",
+    featured: true,
   },
   {
     names: ["SpaceX"],
@@ -170,11 +176,13 @@ export const partnerStories: PartnerStory[] = [
     names: ["Microsoft Copilot"],
     when: "Oct 12",
     text: "Supported an open build night with sessions on context engineering and Copilot Studio. Fifty people came.",
+    featured: true,
   },
   {
     names: ["ElevenLabs"],
     when: "Nov 30",
     text: "Ran a voice agents mini hackathon, and winners could get up to $897 worth of ElevenLabs each.",
+    featured: true,
   },
   {
     names: ["Replit"],
