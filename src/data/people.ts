@@ -12,27 +12,27 @@ export interface Seat {
 export const people: Record<string, Person> = {
   "anirudh-konidala": {
     name: "Anirudh Konidala",
-    photo: "/assets/team/anirudh-konidala.png",
+    photo: "/assets/team/anirudh-konidala.jpg",
     linkedin: "https://www.linkedin.com/in/anirudh-konidala/",
   },
   "syafino-yunalfian": {
     name: "Syafino Yunalfian",
-    photo: "/assets/team/syafino-yunalfian.png",
+    photo: "/assets/team/syafino-yunalfian.jpg",
     linkedin: "https://www.linkedin.com/in/syafino-yunalfian/",
   },
   "aadivya-raushan": {
     name: "Aadivya Raushan",
-    photo: "/assets/team/aadivya-raushan.png",
+    photo: "/assets/team/aadivya-raushan.jpg",
     linkedin: "https://www.linkedin.com/in/aadivya-raushan-245264240/",
   },
   "jonah-chiss": {
     name: "Jonah Chiss",
-    photo: "/assets/team/jonah-chiss.png",
+    photo: "/assets/team/jonah-chiss.jpg",
     linkedin: "https://www.linkedin.com/in/jonah-chiss/",
   },
   "omer-sajid": {
     name: "Omer Sajid",
-    photo: "/assets/team/omer-sajid.png",
+    photo: "/assets/team/omer-sajid.jpg",
     linkedin: "https://www.linkedin.com/in/omersajid9/",
   },
   "pranav-palagummi": {
@@ -56,7 +56,7 @@ export const people: Record<string, Person> = {
   },
   "thomas-isaac": {
     name: "Thomas Isaac",
-    photo: "/assets/team/thomas-isaac.png",
+    photo: "/assets/team/thomas-isaac.jpg",
     linkedin: "https://www.linkedin.com/in/thomas-isaac1/",
   },
   "duc-vo": {
@@ -66,7 +66,7 @@ export const people: Record<string, Person> = {
   },
   "rishabh-bansal": {
     name: "Rishabh Bansal",
-    photo: "/assets/team/rishabh-bansal.png",
+    photo: "/assets/team/rishabh-bansal.jpg",
     linkedin: "https://www.linkedin.com/in/rb-rishabh/",
   },
   "prerak-modi": {
@@ -76,27 +76,27 @@ export const people: Record<string, Person> = {
   },
   "aslan-wang": {
     name: "Aslan Wang",
-    photo: "/assets/team/aslan-wang.png",
+    photo: "/assets/team/aslan-wang.jpg",
     linkedin: "https://www.linkedin.com/in/aslanwang/",
   },
   "ashleyn-castelino": {
     name: "Ashleyn Castelino",
-    photo: "/assets/team/ashleyn-castelino.png",
+    photo: "/assets/team/ashleyn-castelino.jpg",
     linkedin: "https://www.linkedin.com/in/ashleyn-castelino/",
   },
   "yaseen-halabi": {
     name: "Yaseen Halabi",
-    photo: "/assets/team/yaseen-halabi.png",
+    photo: "/assets/team/yaseen-halabi.jpg",
     linkedin: "https://www.linkedin.com/in/yaseenhalabi/",
   },
   "danny-silverstein": {
     name: "Danny Silverstein",
-    photo: "/assets/team/danny-silverstein.png",
+    photo: "/assets/team/danny-silverstein.jpg",
     linkedin: "https://www.linkedin.com/in/dannysilverstein/",
   },
   "anton-charov": {
     name: "Anton Charov",
-    photo: "/assets/team/anton-charov.png",
+    photo: "/assets/team/anton-charov.jpg",
     linkedin: "https://www.linkedin.com/in/anton-charov/",
   },
   "aaron-wang": {
