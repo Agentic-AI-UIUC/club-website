@@ -153,13 +153,13 @@ export const partnerStories: PartnerStory[] = [
   {
     names: ["VoiceOS"],
     when: "Fall 2026",
-    text: "A client: student teams build MCP integrations for VoiceOS. COO Maksim Liashch also ran a build night with a live Q&A on Nov 16.",
+    text: "Student teams build MCP integrations for VoiceOS, a club client. COO Maksim Liashch also ran a build night with a live Q&A on Nov 16.",
     featured: true,
   },
   {
     names: ["ChatOverflow"],
     when: "Fall 2026",
-    text: "A client: student teams build agent benchmarks for ChatOverflow.",
+    text: "Student teams build agent benchmarks for ChatOverflow, a club client.",
   },
   {
     names: ["OpenAI"],

@@ -72,11 +72,9 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
 
   <section class="section" id="partners" aria-labelledby="partners-h">
     <div class="wrap">
-      <div class="section-head partners-head">
-        <h2 id="partners-h">We've collaborated with</h2>
-        <p class="t-lead">Thank you for helping us push the frontier, one Monday at a time.</p>
-      </div>
+      <h2 class="partners-head" id="partners-h">We've collaborated with</h2>
       <MarkStrip marks={partnerMarks} columns={4} area={6400} />
+      <p class="t-lead partners-thanks">Thank you for helping us push the frontier, one Monday at a time.</p>
     </div>
   </section>
 
@@ -321,6 +319,9 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
   }
   .partners-head {
     margin-bottom: var(--s-6, 32px);
+  }
+  .partners-thanks {
+    margin: var(--s-5, 24px) 0 0;
   }
   .doors {
     display: grid;
