@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { currentTeam, foundingExec, initials, people } from "./people";
-import { interestForm, meta, partnerMarks, workedAt } from "./site";
+import { interestForm, meta, partnerMarks, partnerStories, workedAt } from "./site";
 
 const inPublic = (src: string) => existsSync(join(import.meta.dir, "../../public", src));
 
@@ -44,7 +44,7 @@ describe("site", () => {
   });
 
   test("every partner mark file exists, in the club's chosen order", () => {
-    expect(partnerMarks.slice(0, 5).map((m) => m.name)).toEqual(["Optiver", "AWS", "Databricks", "VoiceOS", "ChatOverflow"]);
+    expect(partnerMarks.slice(0, 5).map((m) => m.name)).toEqual(["Optiver", "VoiceOS", "ChatOverflow", "OpenAI", "Databricks"]);
     for (const m of partnerMarks) {
       if (m.src) expect(inPublic(m.src)).toBe(true);
       if (m.colorSrc) expect(inPublic(m.colorSrc)).toBe(true);
@@ -61,5 +61,11 @@ describe("site", () => {
 
   test("interest form fields are Google Form entries", () => {
     for (const f of interestForm.fields) expect(f.name.startsWith("entry.")).toBe(true);
+  });
+
+  test("every partner story names a partner on the logo wall", () => {
+    const names = new Set(partnerMarks.map((m) => m.name));
+    expect(partnerStories.length).toBeGreaterThan(0);
+    for (const story of partnerStories) for (const n of story.names) expect(names.has(n)).toBe(true);
   });
 });

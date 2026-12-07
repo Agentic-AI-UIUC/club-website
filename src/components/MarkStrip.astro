@@ -21,10 +21,12 @@ interface Props {
   columns?: number;
   /** Slimmer tiles for a strip that supports a section instead of leading it. */
   compact?: boolean;
+  /** Area each logo gets; raise it when the tiles are wider. */
+  area?: number;
 }
 
-const { heading, marks = workedAt, columns = 8, compact = false } = Astro.props;
-const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), 4400, 60);
+const { heading, marks = workedAt, columns = 8, compact = false, area = 4400 } = Astro.props;
+const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), area, 64);
 ---
 
 <div class:list={["marks", { "marks--compact": compact }]} style={`--cols: ${columns}`}>
@@ -85,7 +87,7 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     justify-content: center;
     gap: var(--s-2, 8px);
     height: 104px;
-    padding: 0 var(--s-5, 24px);
+    padding: 0 var(--s-3, 12px);
     background: var(--p-chip);
     border-radius: var(--r-md, 12px);
     text-decoration: none;

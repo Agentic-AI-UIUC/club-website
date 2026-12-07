@@ -114,18 +114,83 @@ export interface Mark {
 
 export const partnerMarks: Mark[] = [
   { name: "Optiver", src: "/assets/clients/optiver.png", alt: "Optiver", light: true, href: "https://optiver.com" },
-  { name: "AWS", src: "/assets/clients/aws.svg", alt: "AWS", href: "https://aws.amazon.com" },
-  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
   { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", alt: "VoiceOS", light: true, href: "https://voiceos.com" },
-  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-mark-white.png", alt: "ChatOverflow", light: true, showName: true, scale: 0.5, href: "https://chatoverflow.dev" },
+  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-wordmark.svg", alt: "ChatOverflow", href: "https://chatoverflow.dev" },
   { name: "OpenAI", src: "/assets/devs/openai.svg", alt: "OpenAI", href: "https://openai.com" },
-  { name: "xAI", src: "/assets/clients/xai.svg", alt: "xAI", href: "https://x.ai" },
+  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
+  { name: "AWS", src: "/assets/clients/aws.svg", alt: "AWS", href: "https://aws.amazon.com" },
+  { name: "SpaceX", src: "/assets/clients/spacex.svg", alt: "SpaceX", scale: 1.15, href: "https://www.spacex.com" },
   { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true, colorSrc: "/assets/clients/copilot-lockup.png", href: "https://www.microsoft.com/copilot" },
-  { name: "SpaceX", src: "/assets/clients/spacex.svg", alt: "SpaceX", href: "https://www.spacex.com" },
   { name: "ElevenLabs", src: "/assets/clients/elevenlabs.svg", alt: "ElevenLabs", light: true, href: "https://elevenlabs.io" },
   { name: "Replit", src: "/assets/clients/replit-light.png", alt: "Replit", light: true, href: "https://replit.com" },
   { name: "Lovable", src: "/assets/clients/lovable-light.png", alt: "Lovable", light: true, href: "https://lovable.dev" },
   { name: "Vals AI", src: "/assets/clients/vals-white.png", alt: "Vals AI", light: true, href: "https://www.vals.ai" },
+];
+
+export interface PartnerStory {
+  /** Names from partnerMarks; more than one when companies came together. */
+  names: string[];
+  when: string;
+  text: string;
+}
+
+// What each partner did with the club, from the schedule and client work. AWS waits on a confirmed line.
+export const partnerStories: PartnerStory[] = [
+  {
+    names: ["Optiver"],
+    when: "Sep 21",
+    text: "Recruiters and engineers showed how AI gets used at a research-driven trading firm, then took questions.",
+  },
+  {
+    names: ["Databricks"],
+    when: "Nov 6",
+    text: "Ran the Supply Chain Disruptor Hackathon with DSDG, where teams built software that catches supply chain shocks before they spread.",
+  },
+  {
+    names: ["VoiceOS"],
+    when: "Fall 2026",
+    text: "A client: student teams build MCP integrations for VoiceOS. COO Maksim Liashch also ran a build night with a live Q&A on Nov 16.",
+  },
+  {
+    names: ["ChatOverflow"],
+    when: "Fall 2026",
+    text: "A client: student teams build agent benchmarks for ChatOverflow.",
+  },
+  {
+    names: ["OpenAI"],
+    when: "Oct 26",
+    text: "Kash and Billy from the OpenAI Student Collective demoed Codex Dots at a build night that drew 72 people.",
+  },
+  {
+    names: ["SpaceX"],
+    when: "Sep 3",
+    text: "Thirty builders made agents on GrokBot, SpaceXAI's agent platform, and demoed them live.",
+  },
+  {
+    names: ["Microsoft Copilot"],
+    when: "Oct 12",
+    text: "Supported an open build night with sessions on context engineering and Copilot Studio. Fifty people came.",
+  },
+  {
+    names: ["ElevenLabs"],
+    when: "Nov 30",
+    text: "Ran a voice agents mini hackathon, and winners could get up to $897 worth of ElevenLabs each.",
+  },
+  {
+    names: ["Replit"],
+    when: "Nov 6",
+    text: "Hosted a build night and networking with CUBE Consulting. Brandon Middleton, Head of Education at Replit, joined.",
+  },
+  {
+    names: ["Lovable"],
+    when: "Nov 5",
+    text: "Held a build night at the Sunrise Studio, and everyone who came got 100 free Lovable credits.",
+  },
+  {
+    names: ["Vals AI"],
+    when: "Sep 8",
+    text: "Recruiters and engineers answered questions live.",
+  },
 ];
 
 export interface WorkedAt {

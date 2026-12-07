@@ -1,7 +1,23 @@
 ---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import Base from "../layouts/Base.astro";
-import MarkStrip from "../components/MarkStrip.astro";
-import { contact, meta, partnerMarks } from "../data/site";
+import { contact, meta, partnerMarks, partnerStories } from "../data/site";
+import { logoHeight, logoRatio } from "../lib/logo";
+
+const mark = (name: string) => partnerMarks.find((m) => m.name === name);
+const stories = [...partnerStories].sort(
+  (a, b) => partnerMarks.findIndex((m) => m.name === a.names[0]) - partnerMarks.findIndex((m) => m.name === b.names[0]),
+);
+const logoSrc = (name: string) => {
+  const m = mark(name);
+  return (m?.colorSrc ?? m?.src) as string;
+};
+const logoH = (name: string, shared: number) => {
+  const src = logoSrc(name);
+  const h = logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), 1800 / shared, 34);
+  return Math.round(h * (mark(name)?.scale ?? 1));
+};
 
 const services = [
   { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
@@ -28,13 +44,6 @@ const services = [
     </div>
   </section>
 
-  <section class="section" id="logos" aria-labelledby="logos-h">
-    <div class="wrap">
-      <h2 class="section-title" id="logos-h">We have collaborated with</h2>
-      <MarkStrip marks={partnerMarks} columns={7} />
-    </div>
-  </section>
-
   <section class="section" id="ways" aria-labelledby="ways-h">
     <div class="wrap">
       <h2 class="section-title" id="ways-h">Ways to work with us</h2>
@@ -46,10 +55,37 @@ const services = [
           </li>
         ))}
       </ul>
-      <p class="more-link">See every past event on the <a href="/schedule">schedule</a> and our client work on the <a href="/projects">projects page</a>.</p>
     </div>
   </section>
 
+  <section class="section" id="stories" aria-labelledby="stories-h">
+    <div class="wrap">
+      <h2 class="section-title" id="stories-h">What partners have done with us</h2>
+      <ol class="stories">
+        {stories.map((story) => (
+          <li class="story">
+            <span class="story__logos">
+              {story.names.map((name) => (
+                <img
+                  class:list={{ "is-light": !mark(name)?.colorSrc && mark(name)?.light }}
+                  src={logoSrc(name)}
+                  alt=""
+                  style={`height: ${logoH(name, story.names.length)}px`}
+                  loading="lazy"
+                />
+              ))}
+            </span>
+            <span class="story__body">
+              <span class="story__name">{story.names.join(" · ")}</span>
+              <span class="story__text">{story.text}</span>
+            </span>
+            <span class="story__when">{story.when}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="more-link">See every past event on the <a href="/schedule">schedule</a> and our client work on the <a href="/projects">projects page</a>.</p>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -104,6 +140,54 @@ const services = [
   .services p {
     margin: 0;
   }
+  .stories {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+  }
+  .story {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr) 7rem;
+    align-items: center;
+    gap: var(--s-5, 24px);
+    padding: var(--s-4, 16px) 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+  }
+  .story__logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-3, 12px);
+    height: 64px;
+    padding: 0 var(--s-3, 12px);
+    background: var(--p-chip);
+    border-radius: var(--r-md, 12px);
+  }
+  .story__logos img {
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .story__logos img.is-light {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  .story__body {
+    display: grid;
+    gap: 2px;
+  }
+  .story__name {
+    font-weight: 500;
+  }
+  .story__text {
+    color: var(--p-muted);
+  }
+  .story__when {
+    justify-self: end;
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+    white-space: nowrap;
+  }
   .more-link {
     margin: var(--s-5, 24px) 0 0;
   }
@@ -132,6 +216,15 @@ const services = [
   @media (max-width: 639px) {
     .services {
       grid-template-columns: 1fr;
+    }
+    .story {
+      grid-template-columns: 1fr auto;
+      gap: var(--s-3, 12px);
+    }
+    .story__logos {
+      grid-column: 1 / -1;
+      justify-self: start;
+      width: 168px;
     }
   }
 </style>
