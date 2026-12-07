@@ -44,6 +44,9 @@
 /* poster headlines: Big Shoulders for h1 and h2 only; smaller heads stay in the reading face */
 :is(h1, h2) { text-transform: uppercase; line-height: 0.92; }
 h3 { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.01em; }
+/* headings run the full width so short ones stay on one line; the lead under them keeps its measure */
+.section-head { max-width: none; }
+.section-head p { max-width: 60ch; }
 .btn--xl { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.01em; font-size: 18px; height: 56px; }
 
 /* one full orange band per page at most */
