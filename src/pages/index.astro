@@ -16,6 +16,12 @@ const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numer
 const openSource = work.filter((e) => e.kind === "Open source");
 const clients = ["voiceos", "chatoverflow"].map(client);
 const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
+const plainTitle: Record<string, string> = {
+  voiceos: "Connecting VoiceOS to the apps people already use",
+  chatoverflow: "Tests that score how well AI agents answer, for ChatOverflow",
+};
+// the backer's name without its batch code, which only investors read
+const backer = (e: LogEntry) => e.backedBy?.replace(/\s*\(.*\)$/, "");
 const now = new Date();
 const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== nextBuildNightText(null, now) ? nextBuildNightText(nextBuildNight, now) : null;
 ---
@@ -72,8 +78,8 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
               <a class="ledger__row" href={`/projects#${e.id}`}>
                 <img class="work__logo" src={mark?.src ?? mark?.colorSrc} alt={e.client ?? ""} loading="lazy" />
                 <span>
-                  <span class="ledger__title">{e.title}</span>
-                  <span class="ledger__text work__meta">Backed by {e.backedBy}</span>
+                  <span class="ledger__title">{plainTitle[e.id] ?? e.title}</span>
+                  <span class="ledger__text work__meta">Backed by {backer(e)}</span>
                 </span>
                 <Faces ids={e.people} max={6} />
               </a>

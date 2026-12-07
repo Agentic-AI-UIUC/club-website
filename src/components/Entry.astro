@@ -1,4 +1,7 @@
 ---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { logoHeight, logoRatio } from "../lib/logo";
 import Faces from "./Faces.astro";
 import { dateLabel, type Entry } from "../lib/log";
 import { people } from "../data/people";
@@ -23,6 +26,10 @@ const hasTeam = Boolean(entry.status?.live || entry.people.length);
 const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : entry.client, entry.domain]
   .filter(Boolean)
   .join(" · ");
+// every client logo gets about the same area, so wide wordmarks don't outweigh compact marks
+const logoH = entry.clientLogo
+  ? logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", entry.clientLogo)), entry.clientLogo), 2000, 28)
+  : 0;
 ---
 
 <li class:list={["entry", extra]} id={entry.id} data-entry={entry.id} data-open={open ? "" : undefined}>
@@ -43,7 +50,7 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
     <span class="entry__client">
       {thumb && entry.photo && <img class="entry__thumb" src={entry.photo.src} alt={entry.photo.alt} loading="eager" />}
       {!thumb && entry.clientLogo && (
-        <img class="entry__logo" src={entry.clientLogo} alt={entry.client ?? ""} loading="lazy" />
+        <img class="entry__logo" src={entry.clientLogo} alt={entry.client ?? ""} style={`height: ${logoH}px`} loading="lazy" />
       )}
     </span>
     <span class="entry__team">
@@ -175,7 +182,7 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
     color: var(--p-muted);
   }
   .entry__logo {
-    max-height: 26px;
+    width: auto;
     max-width: 8rem;
     object-fit: contain;
   }

@@ -1,10 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { events } from "../data/events";
 import { contact, interestForm, links, type FormField } from "../data/site";
 import { work } from "../data/work";
 import { logoHeight, logoRatio } from "../lib/logo";
+import building from "../assets/photos/events-hero.jpg";
 
 interface Props {
   /** Heading level of the two step titles; the sign-up confirmation sits one below. */
@@ -21,13 +22,6 @@ const [member, mts] = position.options ?? [];
 const openSource = work.filter((e) => e.kind === "Open source");
 
 const ratio = (src: string) => logoRatio(readFileSync(join(process.cwd(), "public", src)), src);
-const hosts = [
-  ...new Map(
-    events
-      .filter((e) => e.kind === "Build night" && e.clientLogo)
-      .map((e) => [e.clientLogo as string, { name: e.client ?? "", src: e.clientLogo as string }]),
-  ).values(),
-].map((h) => ({ ...h, height: logoHeight(ratio(h.src), 1900, 30) }));
 const clients = work
   .filter((e) => e.kind === "Client" && e.clientLogo)
   .map((e) => {
@@ -90,18 +84,13 @@ const ways = [
                 {i === 0 ? (
                   <span class="way__visual cover">
                     <span class="cover__label">Build nights</span>
-                    <span class="cover__logos">
-                      {hosts.map((h) => (
-                        <img
-                          class="cover__logo"
-                          src={h.src}
-                          alt={h.name}
-                          style={`--h: ${h.height}`}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ))}
-                    </span>
+                    <Image
+                      class="cover__photo"
+                      src={building}
+                      alt="Students coding on laptops at a build night"
+                      widths={[400, 800]}
+                      sizes="(max-width: 767px) 90vw, 400px"
+                    />
                     <span class="cover__foot">{openSource.length} open-source projects</span>
                   </span>
                 ) : (
@@ -464,13 +453,14 @@ const ways = [
     font-size: 13px;
     color: var(--p-muted);
   }
-  .cover__logos {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    align-content: center;
-    justify-content: center;
-    gap: min(16px, 4.9cqi) min(24px, 7.4cqi);
+  .cover__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--r-sm, 8px);
+    margin-block: var(--s-2, 8px);
   }
   /* full size on a 324px-wide cover, shrinking with it so a narrow card keeps the same picture */
   .cover__logo {

@@ -183,7 +183,7 @@ export const partnerStories: PartnerStory[] = [
   {
     names: ["ElevenLabs"],
     when: "Nov 30",
-    stat: "$897 each",
+    stat: "Up to $897",
     text: "Ran a voice agents mini hackathon, and winners could get up to $897 worth of ElevenLabs each.",
     featured: true,
   },
