@@ -151,6 +151,5 @@ export const workedAt: WorkedAt[] = [
   { name: "Epic Games", src: "/assets/devs/epicgames.svg", href: "https://www.epicgames.com" },
   { name: "Rivian", src: "/assets/devs/rivian.png", href: "https://rivian.com" },
   { name: "AbbVie", src: "/assets/devs/abbvie.svg", href: "https://www.abbvie.com" },
-  { name: "Ericsson", src: "/assets/devs/ericsson.svg", href: "https://www.ericsson.com" },
   { name: "Brunswick", src: "/assets/devs/brunswick.png", href: "https://www.brunswick.com" },
 ];
