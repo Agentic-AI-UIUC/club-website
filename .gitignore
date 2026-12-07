@@ -1,13 +1,24 @@
 .DS_Store
-# specs and plans stay local, never committed
-.planning/
+
+# superpowers
 docs/design/
 docs/plans/
 docs/superpowers/
 *-spec.md
 *-plan.md
+
+# claude
 .claude/memory/
+
+# vercel
 .vercel
+
+# impeccable
+.impeccable/
+PRODUCT.md
+
+# spartan
+.planning/
 
 # build
 node_modules/
