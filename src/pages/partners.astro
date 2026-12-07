@@ -1,0 +1,175 @@
+---
+import Base from "../layouts/Base.astro";
+import Entry from "../components/Entry.astro";
+import LogList from "../components/LogList.astro";
+import MarkStrip from "../components/MarkStrip.astro";
+import { events } from "../data/events";
+import { contact, meta, partnerMarks } from "../data/site";
+import { work } from "../data/work";
+import type { Entry as LogEntry } from "../lib/log";
+
+const now = new Date();
+const client = (id: string) => work.find((e) => e.id === id) as LogEntry;
+const withCompanies = events.filter((e) => e.client);
+const services = [
+  { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
+  { title: "Build and deploy", text: "A staffed team ships it in a semester." },
+  { title: "Agents and integrations", text: "Voice, MCP and the tools you already use." },
+  { title: "Talks and recruiting", text: "Meet students at a talk or recruiting event." },
+];
+---
+
+<Base title={meta.partners.title} description={meta.partners.description} current="partners">
+  <section class="hero partners-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 id="hero-h">Bring us your platform</h1>
+        <p class="hero__lead t-lead">
+          Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build
+          it with you over a semester.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
+          <button class="copy-link" type="button" data-copy={contact.email}>Copy {contact.email}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="logos" aria-labelledby="logos-h">
+    <div class="wrap">
+      <h2 class="section-title" id="logos-h">Who we've worked with</h2>
+      <MarkStrip marks={partnerMarks} columns={6} />
+    </div>
+  </section>
+
+  <section class="section" id="ways" aria-labelledby="ways-h">
+    <div class="wrap">
+      <h2 class="section-title" id="ways-h">Ways to work with us</h2>
+      <ul class="services">
+        {services.map((s) => (
+          <li>
+            <h3 class="services__title">{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="past" aria-labelledby="past-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="past-h">Past build nights and talks</h2>
+        <p class="t-lead">ElevenLabs, Optiver, Databricks and others have run build nights, talks and a hackathon with the club. Open a row for the details.</p>
+      </div>
+      <LogList entries={withCompanies} now={now} label="Past events with companies" photoHeight="320px" />
+    </div>
+  </section>
+
+  <section class="section" id="clients" aria-labelledby="clients-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="clients-h">Client projects</h2>
+        <p class="t-lead">Student teams build for startups backed by Y Combinator and a16z.</p>
+      </div>
+      <ol class="log" aria-label="Client projects">
+        <Entry entry={client("voiceos")} now={now} href="/projects" />
+        <Entry entry={client("chatoverflow")} now={now} href="/projects" />
+      </ol>
+      <p class="more-link"><a href="/projects">All projects</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  :global(main) > .hero.partners-hero {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .partners-hero h1 {
+    font-size: clamp(36px, 4.6vw, 68px);
+    line-height: 1.08;
+  }
+  .partners-hero .hero__lead {
+    margin-top: var(--s-5, 24px);
+    max-width: 52ch;
+  }
+  .partners-hero .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4, 16px);
+    margin-top: var(--s-6, 32px);
+  }
+  .partners-hero .btn-row .btn {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  #logos {
+    border-top: 0;
+  }
+  .section-title {
+    margin: 0 0 var(--s-6, 32px);
+  }
+  .section-head .t-lead {
+    margin-top: var(--s-3, 12px);
+  }
+  .services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gutter, 24px);
+  }
+  .services li {
+    padding: var(--s-5, 24px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+  }
+  .services__title {
+    margin: 0 0 var(--s-2, 8px);
+    font-size: 18px;
+  }
+  .services p {
+    margin: 0;
+  }
+  .log {
+    list-style: none;
+    margin: var(--s-5, 24px) 0 0;
+    padding: 0;
+  }
+  .more-link {
+    margin: var(--s-5, 24px) 0 0;
+  }
+  .more-link a {
+    text-decoration: underline 2px var(--p-accent);
+    text-underline-offset: 4px;
+  }
+  .copy-link {
+    all: unset;
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: underline 2px;
+    text-underline-offset: 3px;
+  }
+  .copy-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  @media (max-width: 1023px) {
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .services {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
