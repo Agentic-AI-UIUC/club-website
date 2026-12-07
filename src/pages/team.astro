@@ -41,7 +41,7 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
             return (
               <li>
                 <Card
-                  class="member"
+                  class="card member"
                   href={member.linkedin}
                   target={member.linkedin ? "_blank" : undefined}
                   rel={member.linkedin ? "noopener" : undefined}
@@ -98,22 +98,6 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
     flex-direction: column;
     gap: 2px;
     padding: var(--s-2, 8px) var(--s-2, 8px) var(--s-4, 16px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
-    color: var(--p-ink);
-    text-decoration: none;
-    transition:
-      transform 160ms ease-out,
-      border-color 160ms ease-out;
-  }
-  a.member:hover {
-    transform: translateY(-2px);
-    border-color: var(--p-accent);
-  }
-  a.member:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
   }
   .member__photo {
     width: 100%;
@@ -190,12 +174,8 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .member,
     .member__in {
       transition: none;
-    }
-    a.member:hover {
-      transform: none;
     }
   }
 </style>

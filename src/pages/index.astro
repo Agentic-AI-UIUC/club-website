@@ -77,7 +77,7 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
           const mark = logoOf(e.client);
           return (
             <li>
-              <a class="work-card" href="/projects">
+              <a class="card work-card" href="/projects">
                 <span class="work-card__logo">
                   <img class:list={{ "is-light": !mark?.colorSrc && mark?.light }} src={mark?.colorSrc ?? mark?.src} alt="" loading="lazy" />
                 </span>
@@ -88,7 +88,7 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
           );
         })}
         <li>
-          <a class="work-card" href={links.githubOpenSource} target="_blank" rel="noopener">
+          <a class="card work-card" href={links.githubOpenSource} target="_blank" rel="noopener">
             <span class="work-card__logo">
               <img class="is-light" src="/assets/social/github.svg" alt="" loading="lazy" />
             </span>
@@ -105,7 +105,7 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     <div class="wrap">
       <h2 class="ways-head" id="join-h">Come build with us</h2>
       <JoinFlow level={3} />
-      <div class="partner-card">
+      <div class="card partner-card">
         <div>
           <h3 class="partner-card__who">For companies</h3>
           <p>Host a build night, bring a project for a student team, or recruit at a talk.</p>
@@ -172,10 +172,6 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     object-position: center 35%;
     border-radius: var(--r-md, 12px);
     margin-bottom: var(--s-2, 8px);
-    transition: transform 200ms ease-out;
-  }
-  .highlight:hover .highlight__photo {
-    transform: translateY(-2px);
   }
   .highlight:hover .highlight__title {
     text-decoration: underline 2px var(--p-accent);
@@ -212,15 +208,12 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
   }
   .partner-card {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--s-4, 16px);
     margin-top: var(--s-7, 48px);
-    padding: var(--s-5, 24px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
   }
   .partner-card__who {
     margin: 0 0 var(--s-1, 4px);
@@ -247,17 +240,6 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     display: grid;
     gap: var(--s-2, 8px);
     height: 100%;
-    padding: var(--s-4, 16px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
-    color: var(--p-ink);
-    text-decoration: none;
-    transition: transform 160ms ease-out, border-color 160ms ease-out;
-  }
-  .work-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--p-accent);
   }
   .work-card__logo {
     display: grid;
@@ -307,15 +289,6 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
   @media (max-width: 639px) {
     .highlights {
       grid-template-columns: 1fr;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .highlight__photo {
-      transition: none;
-    }
-    .highlight:hover .highlight__photo,
-    .work-card:hover {
-      transform: none;
     }
   }
 </style>

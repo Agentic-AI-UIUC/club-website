@@ -43,7 +43,7 @@ const services = [
       <h2 class="section-title" id="ways-h">Ways to work with us</h2>
       <ul class="services">
         {services.map((s) => (
-          <li>
+          <li class="card">
             <h3 class="services__title">{s.title}</h3>
             <p>{s.text}</p>
           </li>
@@ -106,12 +106,6 @@ const services = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gutter, 24px);
-  }
-  .services li {
-    padding: var(--s-5, 24px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
   }
   .services__title {
     margin: 0 0 var(--s-2, 8px);

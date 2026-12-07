@@ -196,11 +196,10 @@ const hasClose = current !== undefined && current !== "home";
     padding: 0 var(--s-4, 16px);
     border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
     border-radius: var(--r-md, 12px);
-    transition: border-color 160ms ease-out, transform 160ms ease-out;
+    transition: border-color 160ms ease-out;
   }
   .foot__chip:hover {
     border-color: var(--p-accent);
-    transform: translateY(-2px);
   }
   .foot a:focus-visible {
     outline: 2px solid var(--p-accent);
@@ -232,9 +231,6 @@ const hasClose = current !== undefined && current !== "home";
   @media (prefers-reduced-motion: reduce) {
     .foot__chip {
       transition: none;
-    }
-    .foot__chip:hover {
-      transform: none;
     }
   }
 </style>

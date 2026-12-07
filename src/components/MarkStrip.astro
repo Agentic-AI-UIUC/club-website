@@ -91,12 +91,9 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     background: var(--p-chip);
     border-radius: var(--r-md, 12px);
     text-decoration: none;
-    transition:
-      transform 160ms ease-out,
-      box-shadow 160ms ease-out;
+    transition: box-shadow 160ms ease-out;
   }
   a.marks__tile:hover {
-    transform: translateY(-2px);
     box-shadow: 0 0 0 2px var(--p-accent);
   }
   a.marks__tile:focus-visible {
@@ -162,9 +159,6 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
   @media (prefers-reduced-motion: reduce) {
     .marks__tile {
       transition: none;
-    }
-    a.marks__tile:hover {
-      transform: none;
     }
   }
 </style>

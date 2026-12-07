@@ -58,7 +58,7 @@ const ways = [
       <span class="step__num" aria-hidden="true">1</span>
       <H class="step__title">Join the Discord</H>
     </div>
-    <div class="step__body card-box discord span-8 start-5">
+    <div class="step__body card discord span-8 start-5">
       <img class="discord__icon" src="/assets/social/discord.svg" alt="" width="40" height="40" />
       <p class="discord__text">We post announcements on the Discord, and project teams work there. Join it before you sign up.</p>
       <a class="btn btn--primary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
@@ -72,7 +72,7 @@ const ways = [
       <H class="step__title" id="signup-h">Sign up</H>
       <p class="step__text">Get on the member list for Fall 26. Your answers go straight into the club's records.</p>
     </div>
-    <div class="step__body card-box span-8 start-5">
+    <div class="step__body card span-8 start-5">
       <form
         class="form signup-form"
         id="interest-form"
@@ -311,12 +311,6 @@ const ways = [
     margin: 0;
     max-width: 36ch;
     color: var(--p-muted);
-  }
-  .card-box {
-    padding: clamp(20px, 3vw, 32px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
   }
   .discord {
     display: grid;

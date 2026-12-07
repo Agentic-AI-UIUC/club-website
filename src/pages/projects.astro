@@ -94,7 +94,7 @@ const youtubeId = "ONOMo_dVYHA";
         <h2 id="competition-h">Competition and recognition</h2>
       </div>
       <div class="grid feature">
-        <article class="nanoclaw span-5" aria-labelledby="nanoclaw-h">
+        <article class="card nanoclaw span-5" aria-labelledby="nanoclaw-h">
           <p class="prize" aria-hidden="true">$1,000</p>
           <h3 id="nanoclaw-h">{nanoclaw.title}</h3>
           <p>{nanoclaw.summary}</p>
@@ -197,12 +197,6 @@ const youtubeId = "ONOMo_dVYHA";
   .feature p {
     margin: var(--s-3, 12px) 0 0;
     max-width: 52ch;
-  }
-  .nanoclaw {
-    padding: var(--s-6, 32px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
   }
   .nanoclaw .prize {
     margin: 0 0 var(--s-6, 32px);
@@ -327,9 +321,6 @@ const youtubeId = "ONOMo_dVYHA";
   @media (max-width: 639px) {
     .repos {
       grid-template-columns: 1fr;
-    }
-    .nanoclaw {
-      padding: var(--s-5, 24px);
     }
   }
   @media (prefers-reduced-motion: reduce) {

@@ -13,9 +13,7 @@
   --display-tracking-xl: -0.03em;
 }
 
-/* One interaction pattern across the site. Solid orange is only for primary buttons. Linked cards: an
-   orange border on hover. Rows and photo cards: an orange underline on the title. Text links: an orange
-   underline. Nav: a quiet pill. Focus: a 2px orange outline. Card hairlines: ink at 14%. */
+/* solid orange is only for primary buttons; every hover is an orange border or underline, never a lift */
 
 /* the code font marks small details: dates, kinds, tags and labels */
 :is(.facts li, .highlight__meta, .list-label, .oss__domain, .repo__domain, .entry__date, .entry__kind,
@@ -39,6 +37,24 @@
 }
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* one card for the whole site; a linked card takes the orange border on hover and nothing else */
+.card {
+  padding: var(--s-5, 24px);
+  border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+  border-radius: var(--r-md, 12px);
+  background: var(--p-surface);
+}
+a.card {
+  color: var(--p-ink);
+  text-decoration: none;
+  transition: border-color 160ms ease-out;
+}
+a.card:hover { border-color: var(--p-accent); }
+a.card:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  a.card { transition: none; }
+}
 
 /* the highlight: black on orange, the same as the nav's current page */
 mark {
