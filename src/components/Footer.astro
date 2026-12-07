@@ -139,13 +139,13 @@ const hasClose = Astro.slots.has("close");
     gap: 10px;
     width: 100%;
     padding: 0 var(--s-4, 16px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
     border-radius: var(--r-md, 12px);
-    transition: border-color 160ms ease-out, background-color 160ms ease-out;
+    transition: border-color 160ms ease-out, transform 160ms ease-out;
   }
   .foot__chip:hover {
     border-color: var(--p-accent);
-    background: color-mix(in srgb, var(--p-ink) 5%, transparent);
+    transform: translateY(-2px);
   }
   .foot a:focus-visible {
     outline: 2px solid var(--p-accent);
@@ -177,6 +177,9 @@ const hasClose = Astro.slots.has("close");
   @media (prefers-reduced-motion: reduce) {
     .foot__chip {
       transition: none;
+    }
+    .foot__chip:hover {
+      transform: none;
     }
   }
 </style>

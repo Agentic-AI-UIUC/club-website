@@ -377,7 +377,7 @@ const ways = [
     transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
   }
   .way:hover {
-    border-color: color-mix(in srgb, var(--p-ink) 45%, transparent);
+    border-color: var(--p-accent);
   }
   .way:has(:checked) {
     border-color: var(--p-accent);
@@ -430,7 +430,7 @@ const ways = [
     display: grid;
     grid-template-rows: auto 1fr auto;
     padding: var(--s-3, 12px) var(--s-4, 16px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
     background: var(--p-surface);
     container-type: inline-size;
   }

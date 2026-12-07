@@ -13,6 +13,10 @@
   --display-tracking-xl: -0.03em;
 }
 
+/* One interaction pattern across the site. Cards: orange border and a 2px lift on hover. Rows and photo
+   cards: an orange underline on the title. Text links: an orange underline. Nav: an orange pill. Focus:
+   a 2px orange outline. "See all" links sit under their section. Card hairlines: ink at 14%. */
+
 /* the code font marks small details: dates, kinds, tags and labels */
 :is(.facts li, .highlight__meta, .list-label, .oss__domain, .repo__domain, .entry__date, .entry__kind,
   .story__when, .sched__label, .sched__n, .kind__label, .kind__n, .group__count, .roles__label,
