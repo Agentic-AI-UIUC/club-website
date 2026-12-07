@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import crowd from "../assets/photos/openai.jpg";
 import { events } from "../data/events";
 import { meta, partnerMarks, partnerStories } from "../data/site";
 import { logoHeight, logoRatio } from "../lib/logo";
@@ -38,9 +37,6 @@ const services = [
   <PageHeader
     title="Bring us your platform"
     lead="Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build it with you over a semester."
-    photo={crowd}
-    alt="Students building on laptops at the OpenAI Student Collective build night"
-    focus="center 35%"
   />
 
   <section class="section" id="ways" aria-labelledby="ways-h">

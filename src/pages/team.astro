@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import room from "../assets/photos/team-hero.jpg";
 import MarkStrip from "../components/MarkStrip.astro";
 import { currentTeam, foundingExec, initials, people, type Seat } from "../data/people";
 import { meta } from "../data/site";
@@ -22,9 +21,6 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
   <PageHeader
     title="The people behind the club"
     lead="The board and members of technical staff (MTS) run every build night and client project."
-    photo={room}
-    alt="A full room of students at a club build night"
-    focus="center 55%"
   />
 
   {groups.map((group) => (

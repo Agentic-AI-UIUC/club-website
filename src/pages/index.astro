@@ -3,7 +3,6 @@ import { ArrowUpRight } from "@lucide/astro";
 import Base from "../layouts/Base.astro";
 import JoinFlow from "../components/JoinFlow.astro";
 import PageHeader from "../components/PageHeader.astro";
-import lecture from "../assets/photos/lecture.png";
 import Faces from "../components/Faces.astro";
 import MarkStrip from "../components/MarkStrip.astro";
 import { events } from "../data/events";
@@ -24,8 +23,6 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     home
     title="UIUC's largest AI club"
     lead="A new AI tool every Monday, and a room full of students building AI agents with it. Our teams also build AI software for real companies."
-    photo={lecture}
-    alt="Students building on their laptops at a club build night"
   >
     <p class="who">Open to every major. No experience needed.</p>
     <div class="btn-row hero-actions">
