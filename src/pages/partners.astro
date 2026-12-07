@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
 import { contact, meta, partnerMarks, partnerStories } from "../data/site";
 import { logoHeight, logoRatio } from "../lib/logo";
 
@@ -28,21 +29,13 @@ const services = [
 ---
 
 <Base title={meta.partners.title} description={meta.partners.description} current="partners">
-  <section class="hero partners-hero" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text">
-        <h1 id="hero-h">Bring us your platform</h1>
-        <p class="hero__lead t-lead">
-          Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build
-          it with you over a semester.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
-          <button class="copy-link" type="button" data-copy={contact.email}>Copy {contact.email}</button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHeader
+    title="Bring us your platform"
+    lead="Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build it with you over a semester."
+  >
+    <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
+    <button class="copy-link" type="button" data-copy={contact.email}>Copy {contact.email}</button>
+  </PageHeader>
 
   <section class="section" id="ways" aria-labelledby="ways-h">
     <div class="wrap">
@@ -99,30 +92,6 @@ const services = [
 </Base>
 
 <style>
-  :global(main) > .hero.partners-hero {
-    height: auto;
-    min-height: 0;
-    padding-bottom: 0;
-  }
-  .partners-hero h1 {
-    font-size: clamp(36px, 4.6vw, 68px);
-    line-height: 1.08;
-  }
-  .partners-hero .hero__lead {
-    margin-top: var(--s-5, 24px);
-    max-width: 52ch;
-  }
-  .partners-hero .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-4, 16px);
-    margin-top: var(--s-6, 32px);
-  }
-  .partners-hero .btn-row .btn {
-    width: auto;
-    flex: 0 0 auto;
-  }
   #logos {
     border-top: 0;
   }

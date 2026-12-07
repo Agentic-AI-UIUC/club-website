@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
 import MarkStrip from "../components/MarkStrip.astro";
 import { currentTeam, foundingExec, initials, people, type Seat } from "../data/people";
 import { meta } from "../data/site";
@@ -17,17 +18,12 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
 ---
 
 <Base title={meta.team.title} description={meta.team.description} current="team">
-  <section class="hero team-hero" data-enter aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-text">
-        <h1 id="hero-h">The people behind the club</h1>
-        <p class="hero__lead t-lead">The board and members of technical staff (MTS) run every build night and client project.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHeader
+    title="The people behind the club"
+    lead="The board and members of technical staff (MTS) run every build night and client project."
+  >
+    <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
+  </PageHeader>
 
   {groups.map((group) => (
     <section class="section" id={group.id} aria-labelledby={`${group.id}-h`}>
@@ -78,28 +74,6 @@ const groups: { id: string; heading: string; lead?: string; seats: Seat[]; small
 </Base>
 
 <style>
-  /* a content page: the hero holds one line and a button, so it sizes to them instead of a full screen */
-  :global(main) > .hero.team-hero {
-    height: auto;
-    min-height: 0;
-    padding-bottom: 0;
-  }
-  .team-hero h1 {
-    font-size: clamp(36px, 4.6vw, 68px);
-    line-height: 1.08;
-  }
-  .team-hero .hero__lead {
-    margin-top: var(--s-5, 24px);
-    max-width: 52ch;
-  }
-  .team-hero .btn-row {
-    display: flex;
-    margin-top: var(--s-6, 32px);
-  }
-  .team-hero .btn-row .btn {
-    width: auto;
-    flex: 0 0 auto;
-  }
   .people {
     list-style: none;
     margin: 0;

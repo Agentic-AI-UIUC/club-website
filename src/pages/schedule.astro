@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
 import LogList from "../components/LogList.astro";
 import { events, nextBuildNight } from "../data/events";
 import { contact, links, meta } from "../data/site";
@@ -18,40 +19,14 @@ const rows: LogEntry[] = events.map((e) => ({
 ---
 
 <Base title={meta.schedule.title} description={meta.schedule.description} current="schedule">
-  <section class="hero ev-hero" data-enter aria-labelledby="hero-h">
-    <div class="wrap grid ev-hero__grid">
-      <div class="hero-text span-6">
-        <h1 id="hero-h">Every Monday, something new to build with</h1>
-        <p class="hero__lead">
-          Each week centers on a new AI tool, like a company's platform or a new model, and up to 72 people show up to
-          build AI agents with it. Companies also come in for talks and recruiting events.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
-          <a class="btn btn--secondary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
-        </div>
-      </div>
-      <aside class="sched span-5 start-8" aria-labelledby="sched-h">
-        <h2 class="sched__when" id="sched-h">Mondays, 7 to 9 PM</h2>
-        <ol class="sched__steps">
-          <li>
-            <img src="/assets/team-hero.jpg" alt="Students working on laptops at a club event" width="1600" height="1200" fetchpriority="high" />
-            <span class="sched__n">01</span>
-            <span class="sched__what">A new AI tool each week</span>
-          </li>
-          <li>
-            <img src="/assets/events-hero.jpg" alt="Students at a build night" width="1400" height="932" fetchpriority="high" />
-            <span class="sched__n">02</span>
-            <span class="sched__what">Students build with it</span>
-          </li>
-        </ol>
-        <p class="sched__next">
-          {dated && <span class="sched__label">Next build night</span>}
-          {nextText}
-        </p>
-      </aside>
-    </div>
-  </section>
+  <PageHeader
+    title="Every Monday, something new to build with"
+    lead="Each week centers on a new AI tool, like a company's platform or a new model, and up to 72 people show up to build AI agents with it. Companies also come in for talks and recruiting events."
+  >
+    <p slot="meta" class="page-hero__meta">{dated ? `Next build night: ${nextText}` : nextText}</p>
+    <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
+    <a class="page-hero__link" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
+  </PageHeader>
 
   <section class="section" id="fall" aria-labelledby="fall-h">
     <div class="wrap">
@@ -78,84 +53,6 @@ const rows: LogEntry[] = events.map((e) => ({
 </Base>
 
 <style>
-  .ev-hero__grid {
-    align-items: start;
-  }
-  .hero-text h1 {
-    font-size: clamp(36px, 4.6vw, 68px);
-    line-height: 1.08;
-    max-width: 16ch;
-  }
-  .hero-text .hero__lead {
-    margin-top: var(--s-5, 24px);
-    max-width: 44ch;
-  }
-  .ev-hero .btn-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--s-3, 12px);
-  }
-  .ev-hero .btn-row .btn {
-    width: auto;
-    flex: 0 0 auto;
-  }
-  .sched {
-    align-self: stretch;
-    max-height: 640px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-4, 16px);
-    padding: var(--s-5, 24px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
-  }
-  .sched__when {
-    margin: 0;
-    font-size: 24px;
-  }
-  .sched__steps {
-    flex: 1 1 auto;
-    min-height: 0;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    gap: 2px var(--s-3, 12px);
-  }
-  .sched__steps li {
-    grid-row: span 3;
-    display: grid;
-    grid-template-rows: subgrid;
-    min-height: 0;
-  }
-  .sched__steps img {
-    width: 100%;
-    height: 100%;
-    min-height: 160px;
-    object-fit: cover;
-    border-radius: var(--r-sm, 8px);
-    margin-bottom: var(--s-2, 8px);
-  }
-  .sched__n,
-  .sched__label {
-    font-size: var(--t-small, 14px);
-    color: var(--p-muted);
-  }
-  .sched__what {
-    font-weight: 500;
-  }
-  .sched__next {
-    margin: 0;
-    padding-top: var(--s-4, 16px);
-    border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-  }
-  .sched__label {
-    display: block;
-  }
   .section-head .t-lead {
     margin-top: var(--s-3, 12px);
   }
@@ -173,15 +70,5 @@ const rows: LogEntry[] = events.map((e) => ({
     outline-offset: 2px;
   }
   @media (max-width: 1023px) {
-    .sched {
-      margin-top: var(--s-6, 32px);
-    }
-    .sched__steps {
-      grid-template-rows: auto auto auto;
-    }
-    .sched__steps img {
-      height: auto;
-      aspect-ratio: 4 / 3;
-    }
   }
 </style>

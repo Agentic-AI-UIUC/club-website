@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
 import Entry from "../components/Entry.astro";
 import { people } from "../data/people";
 import { contact, links, meta } from "../data/site";
@@ -39,12 +40,6 @@ const groups = [
   { id: "open-source", title: "Open source", org: "OpenAgents-Illinois", orgHref: links.githubOpenSource, items: openSource },
 ];
 
-const index = [
-  { href: "#clients", n: clients.length, label: "Client projects", sub: clients.map((c) => c.client).join(", ") },
-  { href: "#competition", n: ofKind("Competition").length, label: "Competition", sub: nanoclaw.title },
-  { href: "#in-house", n: inHouse.length, label: "In-house projects", sub: "Agentic-AI-UIUC" },
-  { href: "#open-source", n: openSource.length, label: "Open-source projects", sub: "OpenAgents-Illinois" },
-];
 
 const lead = `Client projects for ${clients.length} companies, the NanoClaw competition and ${inHouse.length + openSource.length} projects on GitHub, built with Claude Code, Codex and OpenClaw.`;
 
@@ -57,29 +52,10 @@ const youtubeId = "ONOMo_dVYHA";
 ---
 
 <Base title={meta.projects.title} description={meta.projects.description} current="work">
-  <section class="hero work-hero" data-enter aria-labelledby="hero-h">
-    <div class="wrap grid work-hero__grid">
-      <div class="hero-text span-7">
-        <h1 id="hero-h">Shipped by students at Illinois</h1>
-        <p class="hero__lead">{lead}</p>
-        <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="#clients">See client work</a>
-          <a class="btn btn--secondary btn--xl" href="#archive">Browse the archive</a>
-        </div>
-      </div>
-      <nav class="kinds span-5 start-8" aria-label="Jump to a kind of work">
-        {index.map((k) => (
-          <a class="kind" href={k.href}>
-            <span class="kind__n">{k.n}</span>
-            <span class="kind__label">
-              {k.label}
-              <span class="kind__sub">{k.sub}</span>
-            </span>
-          </a>
-        ))}
-      </nav>
-    </div>
-  </section>
+  <PageHeader title="Shipped by students at Illinois" lead={lead}>
+    <a class="btn btn--primary btn--xl" href="/#join">Join us</a>
+    <a class="page-hero__link" href="/partners">Work with us</a>
+  </PageHeader>
 
   <section class="section clients" id="clients" aria-labelledby="clients-h">
     <div class="wrap">
@@ -201,72 +177,6 @@ const youtubeId = "ONOMo_dVYHA";
 </script>
 
 <style>
-  .work-hero__grid {
-    align-items: start;
-  }
-  .hero-text h1 {
-    font-size: clamp(36px, 4.6vw, 68px);
-    line-height: 1.08;
-    max-width: 16ch;
-  }
-  .hero-text .hero__lead {
-    margin-top: var(--s-5, 24px);
-    max-width: 48ch;
-  }
-  .work-hero .btn-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--s-3, 12px);
-    margin-top: var(--s-6, 32px);
-  }
-  .work-hero .btn-row .btn {
-    width: auto;
-    flex: 0 0 auto;
-  }
-  .kinds {
-    align-self: stretch;
-    max-height: 620px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: var(--s-3, 12px);
-  }
-  .kind {
-    display: grid;
-    align-content: space-between;
-    gap: var(--s-5, 24px);
-    min-height: 168px;
-    padding: var(--s-5, 24px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
-    color: var(--p-ink);
-    text-decoration: none;
-    transition: transform 160ms ease-out, border-color 160ms ease-out;
-  }
-  .kind:hover {
-    transform: translateY(-2px);
-    border-color: var(--p-accent);
-  }
-  .kind:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 2px;
-  }
-  .kind__n {
-    font-size: clamp(44px, 4.4vw, 64px);
-    font-weight: 500;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .kind__label {
-    display: grid;
-    gap: 2px;
-  }
-  .kind__sub {
-    font-size: var(--t-small, 14px);
-    color: var(--p-muted);
-  }
   .section-head .t-lead {
     margin-top: var(--s-3, 12px);
   }
@@ -440,9 +350,6 @@ const youtubeId = "ONOMo_dVYHA";
     margin-top: var(--s-6, 32px);
   }
   @media (max-width: 1023px) {
-    .kinds {
-      margin-top: var(--s-7, 48px);
-    }
     .repos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -451,20 +358,6 @@ const youtubeId = "ONOMo_dVYHA";
     }
   }
   @media (max-width: 639px) {
-    .kinds {
-      grid-template-columns: 1fr;
-      gap: var(--s-2, 8px);
-    }
-    .kind {
-      grid-template-columns: 3.5rem minmax(0, 1fr);
-      align-items: center;
-      gap: var(--s-3, 12px);
-      min-height: 72px;
-      padding: var(--s-3, 12px) var(--s-4, 16px);
-    }
-    .kind__n {
-      font-size: 36px;
-    }
     .repos {
       grid-template-columns: 1fr;
     }
@@ -473,12 +366,8 @@ const youtubeId = "ONOMo_dVYHA";
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .kind,
     .repo__link {
       transition: none;
-    }
-    .kind:hover {
-      transform: none;
     }
   }
 </style>
