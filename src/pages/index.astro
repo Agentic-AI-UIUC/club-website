@@ -46,16 +46,6 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     </div>
   </section>
 
-  <section class="section" id="partners" aria-labelledby="partners-h">
-    <div class="wrap">
-      <div class="section-head partners-head">
-        <h2 id="partners-h">Our partners</h2>
-        <p class="t-lead">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day.</p>
-      </div>
-      <MarkStrip marks={partnerMarks} columns={4} area={6400} />
-    </div>
-  </section>
-
   <section class="section" id="build-nights" aria-labelledby="nights-h">
     <div class="wrap">
       <div class="nights-head">
@@ -77,6 +67,16 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <div class="section-head partners-head">
+        <h2 id="partners-h">Our partners</h2>
+        <p class="t-lead">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day.</p>
+      </div>
+      <MarkStrip marks={partnerMarks} columns={4} area={6400} />
     </div>
   </section>
 
