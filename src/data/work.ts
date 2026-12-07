@@ -38,7 +38,7 @@ export const work: Entry[] = [
     client: "ChatOverflow",
     clientLogo: "/assets/clients/chatoverflow-mark-white.png",
     backedBy: "Andreessen Horowitz (a16z SR007)",
-    summary: "Agent benchmarks for ChatOverflow, Fall 2026 through Spring 2027.",
+    summary: "Runs from Fall 2026 through Spring 2027.",
     people: [],
     links: [{ label: "chatoverflow.dev", href: "https://chatoverflow.dev" }],
     status: { live: true, until: "Spring 2027" },
@@ -49,7 +49,7 @@ export const work: Entry[] = [
     title: "Featured by UIUC's Center for Innovation in Teaching & Learning",
     summary: "CITL at Illinois made a video about the club and how it brings agentic AI to campus.",
     people: [],
-    links: [{ label: "Video", href: "https://www.youtube.com/watch?v=ONOMo_dVYHA" }],
+    links: [{ label: "Watch the video", href: "https://www.youtube.com/watch?v=ONOMo_dVYHA" }],
   },
   {
     id: "nanoclaw",
