@@ -9,7 +9,7 @@ export const meta: Record<PageKey, PageMeta> = {
   index: {
     title: "Agentic AI @ UIUC | UIUC's largest AI club",
     description:
-      "A student club at the University of Illinois that builds real-world AI agents with the AI platforms used across industries.",
+      "UIUC's largest AI club. Every Monday, students build AI agents on something new: a company's platform or the latest model.",
   },
   schedule: {
     title: "Schedule | Agentic AI @ UIUC",

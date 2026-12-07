@@ -33,7 +33,7 @@
 main > :is(section, .section):not(.hero) {
   height: auto;
   min-height: 0;
-  padding: clamp(56px, 7vw, 96px) 0;
+  padding: clamp(40px, 4.5vw, 64px) 0;
 }
 main > :is(section, .section):not(.hero) + :is(section, .section) {
   border-top: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent);

@@ -55,47 +55,11 @@ const services = [
     </div>
   </section>
 
-  <section class="section" id="build-nights" aria-labelledby="nights-h">
-    <div class="wrap">
-      <div class="nights-head">
-        <div class="section-head">
-          <h2 id="nights-h">Mondays are build nights</h2>
-          <p class="t-lead">Mondays from 7 to 9 PM. Bring a laptop.</p>
-        </div>
-        <a class="nights-head__link" href="/schedule">Full schedule</a>
-      </div>
-      <ul class="highlights">
-        {highlights.map((e) => (
-          <li>
-            <a class="highlight" href="/schedule">
-              <img class="highlight__photo" src={e.photo!.src} alt={e.photo!.alt} loading="lazy" decoding="async" />
-              <span class="highlight__meta">{shortDate.format(new Date(`${e.date}T00:00:00Z`))} · {e.client ?? e.kind}</span>
-              <span class="highlight__title">{e.title}</span>
-              <span class="highlight__text">{e.summary}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section statement" id="build-night" data-moment="word-highlight" aria-label="A recent build night">
-    <div class="wrap">
-      <p class="mo-wh__text"><strong>Fifty people</strong> came to Agent Build Night on Oct 12, supported by Microsoft Copilot</p>
-      <p class="statement__meta">Monday, Oct 12, 7:30 PM at the Siebel Center for Design</p>
-      <MarkStrip
-        heading="Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day"
-        marks={partnerMarks}
-        columns={6}
-      />
-    </div>
-  </section>
-
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="work-h">Shipped by students</h2>
-        <p class="t-lead">Members of technical staff build projects for clients. Any member can work on the club's {openSource.length} open-source projects.</p>
+        <p class="t-lead">Student teams build MCP integrations for VoiceOS and agent benchmarks for ChatOverflow. Any member can jump into the club's {openSource.length} open-source projects on GitHub.</p>
       </div>
       <h3 class="list-label">Client projects</h3>
       <ol class="log" aria-label="Client projects">
@@ -119,12 +83,44 @@ const services = [
     </div>
   </section>
 
+  <section class="section" id="build-nights" aria-labelledby="nights-h">
+    <div class="wrap">
+      <div class="nights-head">
+        <div class="section-head">
+          <h2 id="nights-h">Mondays are build nights</h2>
+          <p class="t-lead">Mondays, 7 to 9 PM, at the Siebel Center for Design. Bring a laptop; most nights end with live demos.</p>
+        </div>
+        <a class="nights-head__link" href="/schedule">Full schedule</a>
+      </div>
+      <ul class="highlights">
+        {highlights.map((e) => (
+          <li>
+            <a class="highlight" href="/schedule">
+              <img class="highlight__photo" src={e.photo!.src} alt={e.photo!.alt} loading="lazy" decoding="async" />
+              <span class="highlight__meta">{shortDate.format(new Date(`${e.date}T00:00:00Z`))} · {e.client ?? e.kind}</span>
+              <span class="highlight__title">{e.title}</span>
+              <span class="highlight__text">{e.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <h2 class="partners-title" id="partners-h">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day</h2>
+      <MarkStrip marks={partnerMarks} columns={6} />
+    </div>
+  </section>
+
   <section class="section" id="team" style="--hm: 2" aria-labelledby="team-h">
     <div class="wrap">
       <div class="team-head">
         <h2 id="team-h">The people behind it</h2>
         <a href="/team">See the full team</a>
       </div>
+      <p class="t-lead team-lead">A team of {currentTeam.length} students runs the club, with experience at NVIDIA, OpenAI, Amazon and more.</p>
       <ul class="team-grid">
         {currentTeam.map((seat) => {
           const person = people[seat.id];
@@ -164,7 +160,7 @@ const services = [
     <div class="closing__cta close--type" id="contact">
       <div class="section-head">
         <h2 id="close-h">Bring us your platform</h2>
-        <p class="t-lead">Companies work with the club in four ways. Email us to get started.</p>
+        <p class="t-lead">Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build it with you over a semester.</p>
       </div>
       <ol class="services">
         {services.map((s) => (
@@ -388,14 +384,6 @@ const services = [
     align-items: center;
     min-height: 44px;
   }
-  .statement :global(.mo-wh__text) {
-    font-size: clamp(32px, 4.2vw, 60px);
-    max-width: 22ch;
-  }
-  .statement__meta {
-    margin: var(--s-4, 16px) 0 var(--s-7, 48px);
-    color: var(--p-muted);
-  }
   #worked-at h2 {
     margin-bottom: var(--s-6, 32px);
   }
@@ -404,6 +392,15 @@ const services = [
     align-items: baseline;
     justify-content: space-between;
     gap: var(--s-4, 16px);
+  }
+  .partners-title {
+    max-width: 34ch;
+    margin: 0 0 var(--s-6, 32px);
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.25;
+  }
+  .team-lead {
+    margin: var(--s-3, 12px) 0 0;
   }
   .team-grid {
     list-style: none;
