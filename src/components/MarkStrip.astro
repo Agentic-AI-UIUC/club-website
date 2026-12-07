@@ -10,6 +10,7 @@ interface Mark {
   colorSrc?: string;
   light?: boolean;
   href?: string;
+  scale?: number;
 }
 
 interface Props {
@@ -39,7 +40,7 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
               <img
                 class:list={["marks__img", { "is-light": !mark.colorSrc && mark.light }]}
                 src={mark.colorSrc ?? mark.src}
-                style={`--logo-h: ${height((mark.colorSrc ?? mark.src) as string)}px`}
+                style={`--logo-h: ${Math.round(height((mark.colorSrc ?? mark.src) as string) * (mark.scale ?? 1))}px`}
                 alt={mark.name}
                 loading="lazy"
               />

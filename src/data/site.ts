@@ -128,6 +128,8 @@ export interface WorkedAt {
   src: string;
   light?: boolean;
   href?: string;
+  /** Grows a logo past the equal-area size, for stacked marks that read small. */
+  scale?: number;
 }
 
 export const workedAt: WorkedAt[] = [
@@ -135,15 +137,18 @@ export const workedAt: WorkedAt[] = [
   { name: "OpenAI", src: "/assets/devs/openai.svg", href: "https://openai.com" },
   { name: "Amazon", src: "/assets/devs/amazon.png", href: "https://www.amazon.com" },
   { name: "Databricks", src: "/assets/devs/databricks.png", href: "https://databricks.com" },
+  { name: "Microsoft", src: "/assets/devs/microsoft.svg", href: "https://www.microsoft.com" },
   { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
   { name: "Samsung", src: "/assets/devs/samsung.svg", href: "https://www.samsung.com" },
   { name: "IBM", src: "/assets/devs/ibm.svg", href: "https://www.ibm.com" },
+  { name: "John Deere", src: "/assets/devs/johndeere.svg", href: "https://www.deere.com", scale: 1.4 },
   { name: "Palantir", src: "/assets/devs/palantir.svg", href: "https://www.palantir.com" },
   { name: "Snowflake", src: "/assets/devs/snowflake.svg", href: "https://www.snowflake.com" },
+  { name: "Caterpillar", src: "/assets/devs/caterpillar.svg", href: "https://www.caterpillar.com" },
   { name: "Y Combinator", src: "/assets/devs/ycombinator.svg", href: "https://www.ycombinator.com" },
   { name: "Epic Games", src: "/assets/devs/epicgames.svg", href: "https://www.epicgames.com" },
   { name: "Rivian", src: "/assets/devs/rivian.png", href: "https://rivian.com" },
+  { name: "AbbVie", src: "/assets/devs/abbvie.svg", href: "https://www.abbvie.com" },
   { name: "Ericsson", src: "/assets/devs/ericsson.svg", href: "https://www.ericsson.com" },
   { name: "Brunswick", src: "/assets/devs/brunswick.png", href: "https://www.brunswick.com" },
-  { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", light: true, href: "https://voiceos.com" },
 ];
