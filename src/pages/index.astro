@@ -34,8 +34,11 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
   >
     <p class="who">Open to every major. No experience needed.</p>
     <p class="next">
-      Next build night:{" "}
-      {nextDate ? <span class="next__date">{nextDate}, 7 to 9 PM</span> : <a href={links.discord} target="_blank" rel="noopener">date posted on the Discord</a>}
+      {nextDate ? (
+        <>Next build night: <span class="next__date">{nextDate}, 7 to 9 PM</span></>
+      ) : (
+        <>Build nights return next semester. Dates go up on <a href={links.discord} target="_blank" rel="noopener">the Discord</a>.</>
+      )}
     </p>
     <div class="btn-row hero-actions">
       <a class="btn btn--primary btn--xl" href="#join">Join us</a>
