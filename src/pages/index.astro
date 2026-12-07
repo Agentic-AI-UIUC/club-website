@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import Base from "../layouts/Base.astro";
+import JoinFlow from "../components/JoinFlow.astro";
 import MarkStrip from "../components/MarkStrip.astro";
 import { events } from "../data/events";
 import { links, meta, partnerMarks } from "../data/site";
@@ -30,7 +31,7 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
           <li>Anyone can join</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn--primary btn--xl" href="/join">Join us</a>
+          <a class="btn btn--primary btn--xl" href="#join">Join us</a>
           <a class="btn btn--secondary btn--xl" href="/partners">Work with us</a>
         </div>
       </div>
@@ -111,23 +112,14 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
 
   <section class="section" id="join" aria-labelledby="join-h">
     <div class="wrap">
-      <h2 class="ways-head" id="join-h">Get involved</h2>
-      <div class="doors">
-        <div class="door">
-          <h3 class="door__who">Member</h3>
-          <p>Build with a new AI tool at each build night, and work on open-source projects if you want.</p>
-          <a class="btn btn--primary" href="/join">Join as a member</a>
-        </div>
-        <div class="door">
-          <h3 class="door__who">Member of Technical Staff</h3>
-          <p>Join a student team that builds a product for a client company.</p>
-          <a class="btn btn--secondary" href="/join">Join as MTS</a>
-        </div>
-        <div class="door">
-          <h3 class="door__who">Partner</h3>
+      <h2 class="ways-head" id="join-h">Come build with us</h2>
+      <JoinFlow level={3} />
+      <div class="partner-card">
+        <div>
+          <h3 class="partner-card__who">For companies</h3>
           <p>Host a build night, bring a project for a student team, or recruit at a talk.</p>
-          <a class="btn btn--secondary" href="/partners">Work with us</a>
         </div>
+        <a class="btn btn--secondary" href="/partners">Work with us</a>
       </div>
     </div>
   </section>
@@ -253,6 +245,28 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
+  .partner-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4, 16px);
+    margin-top: var(--s-7, 48px);
+    padding: var(--s-5, 24px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+  }
+  .partner-card__who {
+    margin: 0 0 var(--s-1, 4px);
+  }
+  .partner-card p {
+    margin: 0;
+    color: var(--p-muted);
+  }
+  .partner-card .btn {
+    width: auto;
+  }
   .work-head {
     margin-bottom: var(--s-6, 32px);
   }
@@ -306,33 +320,7 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     font-size: var(--t-small, 14px);
     color: var(--p-muted);
   }
-  .doors {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gutter, 24px);
-  }
-  .door {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: var(--s-4, 16px);
-    padding: var(--s-6, 32px);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    border-radius: var(--r-md, 12px);
-    background: var(--p-surface);
-  }
-  .door__who {
-    margin: 0;
-  }
-  .door p {
-    margin: 0;
-    max-width: 44ch;
-  }
-  .door .btn {
-    width: auto;
-  }
   @media (max-width: 1023px) {
-    .doors,
     .work-cards {
       grid-template-columns: 1fr;
     }

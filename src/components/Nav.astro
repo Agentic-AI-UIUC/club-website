@@ -1,6 +1,6 @@
 ---
 interface Props {
-  current?: "home" | "work" | "schedule" | "team" | "partners" | "join";
+  current?: "home" | "work" | "schedule" | "team" | "partners";
 }
 
 const { current } = Astro.props;
@@ -30,7 +30,7 @@ const items = [
       }
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="/join" aria-current={current === "join" ? "page" : undefined}>Join us</a>
+      <a class="btn btn--primary" href="/#join">Join us</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>

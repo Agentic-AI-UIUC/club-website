@@ -81,7 +81,7 @@ const ways = [
       >
         <fieldset class="ways field--full" aria-describedby="ways-hint">
           <legend class="ways__legend">How do you want to take part?</legend>
-          <p class="ways__hint" id="ways-hint">Both start at the Monday build night.</p>
+          <p class="ways__hint" id="ways-hint">Pick one to sign up. Both start at the Monday build night.</p>
           <div class="ways__grid">
             {ways.map((w, i) => (
               <label class="way">
@@ -136,7 +136,6 @@ const ways = [
                     type="radio"
                     name={position.name}
                     value={w.option.value}
-                    checked={i === 0}
                     required
                     aria-labelledby={`way-${i}-t`}
                     aria-describedby={`way-${i}-d`}
@@ -341,6 +340,10 @@ const ways = [
     gap: var(--s-5, 24px) var(--s-4, 16px);
   }
   .signup-form[hidden] {
+    display: none;
+  }
+  /* the fields stay out of the way until someone picks a role */
+  .signup-form:not(:has(.way__radio:checked)) > :not(.ways) {
     display: none;
   }
   .ways {
