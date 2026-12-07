@@ -93,3 +93,10 @@ body footer.closing .closing__links {
     color: var(--p-accent);
   }
 }
+
+/* the footer draws its own hover states (orange border on the chips, orange underline on page links),
+   so the kit's drawn white underline stays off; the extra classes beat its (0,3,1) rule */
+html:not([data-motion="off"]) .footer .foot__col ul a {
+  background-image: none;
+  padding-bottom: 0;
+}
