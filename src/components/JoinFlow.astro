@@ -8,12 +8,12 @@ import { logoHeight, logoRatio } from "../lib/logo";
 
 interface Props {
   /** Heading level of the two step titles; the sign-up confirmation sits one below. */
-  level?: 2 | 3;
+  level?: 2 | 3 | 4;
 }
 
 const { level = 2 } = Astro.props;
-const H = `h${level}` as "h2" | "h3";
-const DoneH = `h${level + 1}` as "h3" | "h4";
+const H = `h${level}` as "h2" | "h3" | "h4";
+const DoneH = `h${level + 1}` as "h3" | "h4" | "h5";
 
 const field = (id: string) => interestForm.fields.find((f) => f.id === id) as FormField;
 const [name, email, major, position, questions] = ["name", "email", "major", "position", "questions"].map(field);

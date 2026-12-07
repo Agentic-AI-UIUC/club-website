@@ -55,6 +55,37 @@ const services = [
     </div>
   </section>
 
+  <section class="section" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <h2 class="partners-title" id="partners-h">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day</h2>
+      <MarkStrip marks={partnerMarks} columns={6} />
+    </div>
+  </section>
+
+  <section class="section" id="build-nights" aria-labelledby="nights-h">
+    <div class="wrap">
+      <div class="nights-head">
+        <div class="section-head">
+          <h2 id="nights-h">Mondays are build nights</h2>
+          <p class="t-lead">Mondays, 7 to 9 PM, at the Siebel Center for Design. Bring a laptop; most nights end with live demos.</p>
+        </div>
+        <a class="nights-head__link" href="/schedule">Full schedule</a>
+      </div>
+      <ul class="highlights">
+        {highlights.map((e) => (
+          <li>
+            <a class="highlight" href="/schedule">
+              <img class="highlight__photo" src={e.photo!.src} alt={e.photo!.alt} loading="lazy" decoding="async" />
+              <span class="highlight__meta">{shortDate.format(new Date(`${e.date}T00:00:00Z`))} · {e.client ?? e.kind}</span>
+              <span class="highlight__title">{e.title}</span>
+              <span class="highlight__text">{e.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
@@ -83,37 +114,6 @@ const services = [
     </div>
   </section>
 
-  <section class="section" id="build-nights" aria-labelledby="nights-h">
-    <div class="wrap">
-      <div class="nights-head">
-        <div class="section-head">
-          <h2 id="nights-h">Mondays are build nights</h2>
-          <p class="t-lead">Mondays, 7 to 9 PM, at the Siebel Center for Design. Bring a laptop; most nights end with live demos.</p>
-        </div>
-        <a class="nights-head__link" href="/schedule">Full schedule</a>
-      </div>
-      <ul class="highlights">
-        {highlights.map((e) => (
-          <li>
-            <a class="highlight" href="/schedule">
-              <img class="highlight__photo" src={e.photo!.src} alt={e.photo!.alt} loading="lazy" decoding="async" />
-              <span class="highlight__meta">{shortDate.format(new Date(`${e.date}T00:00:00Z`))} · {e.client ?? e.kind}</span>
-              <span class="highlight__title">{e.title}</span>
-              <span class="highlight__text">{e.summary}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="partners" aria-labelledby="partners-h">
-    <div class="wrap">
-      <h2 class="partners-title" id="partners-h">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day</h2>
-      <MarkStrip marks={partnerMarks} columns={6} />
-    </div>
-  </section>
-
   <section class="section" id="team" style="--hm: 2" aria-labelledby="team-h">
     <div class="wrap">
       <div class="team-head">
@@ -139,12 +139,7 @@ const services = [
           );
         })}
       </ul>
-    </div>
-  </section>
-
-  <section class="section" id="worked-at" aria-labelledby="worked-h">
-    <div class="wrap">
-      <h2 id="worked-h">Our members of technical staff go on to gain experience at</h2>
+      <h3 class="worked-title" id="worked-h">Our members of technical staff go on to gain experience at</h3>
       <MarkStrip columns={5} />
     </div>
   </section>
@@ -152,30 +147,28 @@ const services = [
   <section class="section" id="join" aria-labelledby="join-h">
     <div class="wrap">
       <h2 class="ways-head" id="join-h">Come build with us</h2>
-      <JoinFlow level={3} />
+      <div class="involve grid">
+        <div class="involve__students span-8">
+          <h3 class="involve__label">Students</h3>
+          <JoinFlow level={4} />
+        </div>
+        <aside class="involve__companies span-4 start-9" id="contact" aria-labelledby="contact-h">
+          <h3 class="involve__label" id="contact-h">Companies</h3>
+          <p class="involve__lead">Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build it with you over a semester.</p>
+          <ol class="services">
+            {services.map((s) => (
+              <li>
+                <h4 class="services__title">{s.title}</h4>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <a class="btn btn--primary" href={`mailto:${contact.email}`}>Email the club</a>
+          <button class="copy-link" type="button" data-copy={contact.email}>Copy {contact.email}</button>
+        </aside>
+      </div>
     </div>
   </section>
-
-  <Fragment slot="close">
-    <div class="closing__cta close--type" id="contact">
-      <div class="section-head">
-        <h2 id="close-h">Bring us your platform</h2>
-        <p class="t-lead">Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build it with you over a semester.</p>
-      </div>
-      <ol class="services">
-        {services.map((s) => (
-          <li>
-            <h3 class="services__title">{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="btn-row">
-        <a class="btn btn--primary btn--xl" href={`mailto:${contact.email}`}>Email the club</a>
-        <button class="copy-link" type="button" data-copy={contact.email}>Copy {contact.email}</button>
-      </div>
-    </div>
-  </Fragment>
 </Base>
 
 <script>
@@ -399,6 +392,39 @@ const services = [
     font-size: clamp(22px, 2.4vw, 32px);
     line-height: 1.25;
   }
+  .worked-title {
+    margin: var(--s-8, 64px) 0 var(--s-4, 16px);
+    font-size: clamp(20px, 2vw, 26px);
+  }
+  .involve {
+    align-items: start;
+    margin-top: var(--s-5, 24px);
+  }
+  .involve__label {
+    margin: 0 0 var(--s-4, 16px);
+    font-size: var(--t-small, 14px);
+    font-weight: 500;
+    color: var(--p-muted);
+    text-transform: none;
+  }
+  .involve__companies {
+    position: sticky;
+    top: calc(var(--nav, 72px) + var(--s-4, 16px));
+    display: grid;
+    gap: var(--s-4, 16px);
+    padding: var(--s-5, 24px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
+    border-radius: var(--r-md, 12px);
+    background: var(--p-surface);
+  }
+  .involve__lead {
+    margin: 0;
+  }
+  .involve__companies .services {
+    grid-template-columns: 1fr;
+    gap: var(--s-3, 12px);
+    margin: 0;
+  }
   .team-lead {
     margin: var(--s-3, 12px) 0 0;
   }
@@ -471,6 +497,10 @@ const services = [
     }
   }
   @media (max-width: 1023px) {
+    .involve__companies {
+      position: static;
+      margin-top: var(--s-6, 32px);
+    }
     .highlights {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
