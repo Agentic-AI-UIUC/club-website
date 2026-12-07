@@ -109,10 +109,12 @@ export interface Mark {
 
 export const partnerMarks: Mark[] = [
   { name: "Optiver", src: "/assets/clients/optiver.png", alt: "Optiver", light: true, href: "https://optiver.com" },
+  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
+  { name: "Meta", src: "/assets/clients/meta.svg", alt: "Meta", href: "https://about.meta.com" },
   { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", alt: "VoiceOS", light: true, href: "https://voiceos.com" },
   { name: "ChatOverflow", src: "/assets/clients/chatoverflow-wordmark.svg", alt: "ChatOverflow", href: "https://chatoverflow.dev" },
   { name: "OpenAI", src: "/assets/devs/openai.svg", alt: "OpenAI", href: "https://openai.com" },
-  { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
+  { name: "NVIDIA", src: "/assets/devs/nvidia.svg", alt: "NVIDIA", href: "https://www.nvidia.com" },
   { name: "AWS", src: "/assets/clients/aws.svg", alt: "AWS", href: "https://aws.amazon.com" },
   { name: "SpaceX", src: "/assets/clients/spacex.svg", alt: "SpaceX", scale: 1.15, href: "https://www.spacex.com" },
   { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true, colorSrc: "/assets/clients/copilot-lockup.png", href: "https://www.microsoft.com/copilot" },

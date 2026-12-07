@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
-  --p-bg: #0e0e0c; --p-surface: #1a1a17; --p-ink: #ecebe7; --p-muted: #a6a49b;
+  --p-bg: #0e0e0c; --p-surface: #1a1a17; --p-ink: #ecebe7; --p-muted: #b3b1a8;
   --p-accent: #ff5f05; --p-accent-ink: #0e0e0c; --p-action: #ff5f05; --p-action-ink: #0e0e0c;
-  --p-inv-bg: #161614; --p-inv-surface: #201f1c; --p-inv-ink: #ecebe7; --p-inv-muted: #a6a49b;
+  --p-inv-bg: #161614; --p-inv-surface: #201f1c; --p-inv-ink: #ecebe7; --p-inv-muted: #b3b1a8;
   --p-inv-accent: #ecebe7; --p-inv-accent-ink: #0e0e0c; --p-inv-action: #ecebe7; --p-inv-action-ink: #0e0e0c;
   --p-chip: #f2f1ed;
   --font-display: var(--font-geist);
@@ -66,6 +66,10 @@ body footer.closing {
   min-height: 0;
   padding: clamp(56px, 7vw, 96px) 0 var(--s-6, 32px);
 }
+/* with no closing band, the links' own top rule is the divider, so the footer adds no gap of its own */
+body footer.closing:not(:has(.closing__cta)) {
+  padding-top: 0;
+}
 body footer.closing > .wrap {
   height: auto;
   grid-template-rows: auto auto;
@@ -103,4 +107,11 @@ body footer.closing .closing__links {
 html:not([data-motion="off"]) .footer .foot__col ul a {
   background-image: none;
   padding-bottom: 0;
+}
+
+/* "see all" links are tap targets on a phone */
+.more-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

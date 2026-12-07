@@ -44,7 +44,7 @@ describe("site", () => {
   });
 
   test("every partner mark file exists, in the club's chosen order", () => {
-    expect(partnerMarks.slice(0, 5).map((m) => m.name)).toEqual(["Optiver", "VoiceOS", "ChatOverflow", "OpenAI", "Databricks"]);
+    expect(partnerMarks.slice(0, 5).map((m) => m.name)).toEqual(["Optiver", "Databricks", "Meta", "VoiceOS", "ChatOverflow"]);
     for (const m of partnerMarks) {
       if (m.src) expect(inPublic(m.src)).toBe(true);
       if (m.colorSrc) expect(inPublic(m.colorSrc)).toBe(true);
