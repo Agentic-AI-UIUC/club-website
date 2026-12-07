@@ -1,7 +1,6 @@
 import { defineConfig } from "astro/config";
 
-// build.format "file" keeps the old URLs (/events.html, /join.html) that
-// Instagram, Linktree and LinkedIn already link to.
+// Keeps the old .html URLs that Instagram, Linktree and LinkedIn link to.
 export default defineConfig({
   output: "static",
   build: { format: "file" },
