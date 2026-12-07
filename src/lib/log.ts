@@ -23,9 +23,9 @@ export interface Photo {
 
 export interface Entry {
   id: string;
-  /** ISO day, UTC: "2026-11-16". */
+  // ISO day in UTC, e.g. "2026-11-16".
   date?: string;
-  /** "Fall 2026". Used when there is no single date. */
+  // "Fall 2026", for work with no single date.
   term?: string;
   kind: Kind;
   domain?: Domain;
@@ -34,14 +34,13 @@ export interface Entry {
   clientLogo?: string;
   backedBy?: string;
   summary: string;
-  /** A real post, quoted as written. */
   quote?: { text: string; source: string };
-  /** Person ids from src/data/people.ts. */
+  // Ids from src/data/people.ts.
   people: string[];
   links: Link[];
   photo?: Photo;
   guests?: number;
-  /** Client work only. Officers flip `live` when the engagement ends. */
+  // Client work only; officers flip `live` when an engagement ends.
   status?: { live: boolean; until?: string };
 }
 
