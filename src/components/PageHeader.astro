@@ -17,7 +17,7 @@ const { title, lead, photo, alt, focus = "center 45%", home = false } = Astro.pr
 const words = title.split(" ");
 ---
 
-<section class:list={["hero page-hero", { "page-hero--home": home }]} data-enter aria-labelledby="hero-h">
+<section class:list={["hero page-hero", { "page-hero--home": home }]} aria-labelledby="hero-h">
   <Picture
     class="page-hero__bg"
     src={photo}
