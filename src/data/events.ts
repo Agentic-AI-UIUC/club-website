@@ -148,7 +148,7 @@ export const events: Entry[] = [
     kind: "Build night",
     title: "SpaceXAI Build Night: GrokBot",
     client: "SpaceXAI",
-    clientLogo: "/assets/clients/xai-white.svg",
+    clientLogo: "/assets/clients/spacex-white.svg",
     summary: "Thirty builders got an hour to build agents on GrokBot, SpaceXAI's agent platform, then demoed them live. Everyone left with a month of Cursor Pro.",
     people: [],
     links: [],

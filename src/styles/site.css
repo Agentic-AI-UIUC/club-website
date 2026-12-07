@@ -36,7 +36,7 @@
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* the site's highlight: one key phrase per page title, and the nav's current page, in black on orange */
+/* the highlight: black on orange, the same as the nav's current page */
 mark {
   padding: 0 0.16em;
   border-radius: 0.16em;
@@ -44,6 +44,7 @@ mark {
   background: var(--p-accent);
   white-space: nowrap;
 }
+
 
 /* sections size to their content; the kit's one-screen-per-section rule left large empty gaps */
 main > :is(section, .section):not(.hero) {
