@@ -11,19 +11,23 @@ interface Mark {
   light?: boolean;
   href?: string;
   scale?: number;
+  /** Shows the name beside an icon-only mark so the tile can be read. */
+  showName?: boolean;
 }
 
 interface Props {
   heading?: string;
   marks?: Mark[];
   columns?: number;
+  /** Slimmer tiles for a strip that supports a section instead of leading it. */
+  compact?: boolean;
 }
 
-const { heading, marks = workedAt, columns = 8 } = Astro.props;
+const { heading, marks = workedAt, columns = 8, compact = false } = Astro.props;
 const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), 4400, 60);
 ---
 
-<div class="marks" style={`--cols: ${columns}`}>
+<div class:list={["marks", { "marks--compact": compact }]} style={`--cols: ${columns}`}>
   {heading && <p class="marks__heading">{heading}</p>}
   <ul class="marks__grid">
     {marks.map((mark) => {
@@ -47,6 +51,7 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
             ) : (
               <span class="marks__name">{mark.name}</span>
             )}
+            {mark.showName && (mark.colorSrc || mark.src) && <span class="marks__name">{mark.name}</span>}
           </Tile>
         </li>
       );
@@ -72,11 +77,13 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
   }
   .marks__item {
     flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    min-width: 0;
   }
   .marks__tile {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: var(--s-2, 8px);
     height: 104px;
     padding: 0 var(--s-5, 24px);
     background: var(--p-chip);
@@ -110,6 +117,12 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     color: #0e0e0c;
     white-space: nowrap;
   }
+  .marks--compact .marks__tile {
+    height: 72px;
+  }
+  .marks--compact .marks__img {
+    height: calc(var(--logo-h) * 0.72);
+  }
   @media (max-width: 1023px) {
     .marks__item {
       flex-basis: calc((100% - 3 * var(--gap)) / 4);
@@ -125,6 +138,15 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     }
     .marks__img {
       height: calc(var(--logo-h) * 0.7);
+    }
+    .marks--compact .marks__tile {
+      height: 60px;
+    }
+    .marks__name {
+      font-size: 11px;
+    }
+    .marks--compact .marks__img {
+      height: calc(var(--logo-h) * 0.55);
     }
   }
   @media (prefers-reduced-motion: reduce) {

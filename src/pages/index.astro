@@ -29,7 +29,7 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
         <ul class="facts" aria-label="Who can join">
           <li>All majors are welcome</li>
           <li>No prerequisites</li>
-          <li>Free to join</li>
+          <li>Anyone can join</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn--primary btn--xl" href="/join">Join us</a>
@@ -50,7 +50,7 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
   <section class="section" id="partners" aria-labelledby="partners-h">
     <div class="wrap">
       <h2 class="partners-title" id="partners-h">Thank you to our partners, clients, and sponsors who have helped us push the frontier day by day</h2>
-      <MarkStrip marks={partnerMarks} columns={6} />
+      <MarkStrip marks={partnerMarks} columns={6} compact />
     </div>
   </section>
 
@@ -363,10 +363,12 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     gap: var(--s-4, 16px);
   }
   .partners-title {
-    max-width: 34ch;
-    margin: 0 0 var(--s-6, 32px);
-    font-size: clamp(22px, 2.4vw, 32px);
-    line-height: 1.25;
+    max-width: 60ch;
+    margin: 0 auto var(--s-5, 24px);
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
   }
   .worked-title {
     margin: var(--s-8, 64px) 0 var(--s-4, 16px);
@@ -490,6 +492,11 @@ const github = (e: LogEntry) => e.links.find((l) => l.href.startsWith("https://g
     }
   }
   @media (max-width: 639px) {
+    .nights-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-2, 8px);
+    }
     .highlights {
       grid-template-columns: 1fr;
     }

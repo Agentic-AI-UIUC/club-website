@@ -106,6 +106,8 @@ export interface Mark {
   /** Drawn in light colors for a dark background. */
   light?: boolean;
   href?: string;
+  /** Shows the name beside an icon-only mark. */
+  showName?: boolean;
 }
 
 export const partnerMarks: Mark[] = [
@@ -113,7 +115,7 @@ export const partnerMarks: Mark[] = [
   { name: "AWS", src: "/assets/clients/aws.svg", alt: "AWS", href: "https://aws.amazon.com" },
   { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
   { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", alt: "VoiceOS", light: true, href: "https://voiceos.com" },
-  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-mark-white.png", alt: "ChatOverflow", light: true, href: "https://chatoverflow.dev" },
+  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-mark-white.png", alt: "ChatOverflow", light: true, showName: true, href: "https://chatoverflow.dev" },
   { name: "OpenAI", src: "/assets/devs/openai.svg", alt: "OpenAI", href: "https://openai.com" },
   { name: "xAI", src: "/assets/clients/xai.svg", alt: "xAI", href: "https://x.ai" },
   { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true, colorSrc: "/assets/clients/copilot-lockup.png", href: "https://www.microsoft.com/copilot" },
@@ -140,7 +142,6 @@ export const workedAt: WorkedAt[] = [
   { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
   { name: "Microsoft", src: "/assets/devs/microsoft.svg", href: "https://www.microsoft.com" },
   { name: "Samsung", src: "/assets/devs/samsung.svg", href: "https://www.samsung.com" },
-  { name: "LinkedIn", src: "/assets/devs/linkedin.svg", href: "https://www.linkedin.com" },
   { name: "John Deere", src: "/assets/devs/johndeere.svg", href: "https://www.deere.com", scale: 1.4 },
   { name: "IBM", src: "/assets/devs/ibm.svg", href: "https://www.ibm.com" },
   { name: "Snowflake", src: "/assets/devs/snowflake.svg", href: "https://www.snowflake.com" },
