@@ -12,14 +12,14 @@ const ways = [
     option: member,
     num: "01",
     title: "Member",
-    text: `Come to the Monday lectures and workshops, and work on the club's ${openSource.length} open-source projects on GitHub.`,
+    text: `Come to the Monday build nights and work on the club's ${openSource.length} open-source projects on GitHub.`,
     img: "/assets/lecture.png",
   },
   {
     option: mts,
     num: "02 · MTS",
     title: "Member of Technical Staff",
-    text: "Go to the lectures and join a team building a project for a client, like VoiceOS or ChatOverflow.",
+    text: "Come to the build nights and join a team building a project for a client, like VoiceOS or ChatOverflow.",
     img: "/assets/projects/voiceos.png",
   },
 ];
@@ -38,7 +38,7 @@ const ways = [
           <li>All majors are welcome</li>
           <li>No prerequisites</li>
           <li>Free to join</li>
-          <li>Lecture + build night Mondays</li>
+          <li>Build nights every Monday</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn--primary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
@@ -67,7 +67,7 @@ const ways = [
           <div class="step__body card-box discord span-8 start-5">
             <img class="discord__icon" src="/assets/social/discord.svg" alt="" width="40" height="40" />
             <p class="discord__text">
-              Announcements, workshop help, project teams and memes all happen there. Join it first.
+              Announcements, project teams and memes all happen there. Join it first.
             </p>
             <a class="btn btn--primary btn--xl" href={links.discord} target="_blank" rel="noopener">Join the Discord</a>
             <span class="discord__url">{links.discord.replace("https://", "")}</span>
@@ -91,7 +91,7 @@ const ways = [
             >
               <fieldset class="ways field--full" aria-describedby="ways-hint">
                 <legend class="ways__legend">How do you want to take part?</legend>
-                <p class="ways__hint" id="ways-hint">Both start with the Monday lecture.</p>
+                <p class="ways__hint" id="ways-hint">Both start at the Monday build night.</p>
                 <div class="ways__grid">
                   {ways.map((w, i) => (
                     <label class="way">

@@ -14,10 +14,10 @@ const client = (id: string) => work.find((e) => e.id === id) as LogEntry;
 const recent = sortEntries(events).slice(0, 5);
 const openSource = work.filter((e) => e.kind === "Open source");
 const services = [
-  { title: "AI strategy", text: "Where AI pays off in your workflow." },
+  { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
   { title: "Build and deploy", text: "A staffed team ships it in a semester." },
   { title: "Agents and integrations", text: "Voice, MCP and the tools you already use." },
-  { title: "Workshops and events", text: "Hands-on build nights for your team." },
+  { title: "Talks and recruiting", text: "Meet students at a talk or recruiting event." },
 ];
 ---
 
@@ -27,9 +27,9 @@ const services = [
       <div class="hero-text span-7">
         <h1 id="hero-h">Students building AI agents at Illinois</h1>
         <p class="hero__lead">
-          We're a student club at the University of Illinois where students learn to build AI agents, then build real
-          ones. Every Monday is a lecture and a build night. Teams build MCP integrations and agent benchmarks for
-          clients like VoiceOS and ChatOverflow, plus the club's {openSource.length} open-source projects.
+          Agentic AI @ UIUC is a student club at the University of Illinois. Members build real-world AI agents and AI
+          software on the platforms used across industries, and every Monday a company brings its platform to a build
+          night.
         </p>
         <ul class="facts" aria-label="Who can join">
           <li>All majors are welcome</li>
@@ -56,17 +56,16 @@ const services = [
     <div class="wrap">
       <div class="section-head">
         <h2 id="ways-h">How to get involved</h2>
-        <p class="t-lead">Both start with the Monday lecture.</p>
+        <p class="t-lead">Both start at the Monday build night.</p>
       </div>
       <ol class="ways">
         <li>
           <a class="way" href="/join">
-            <img class="way__visual" src="/assets/lecture.png" alt="A lecture at the club" loading="lazy" decoding="async" />
+            <img class="way__visual" src="/assets/lecture.png" alt="Students at a club event" loading="lazy" decoding="async" />
             <span class="way__num">01</span>
             <h3 class="way__title">Member</h3>
             <p class="way__text">
-              Come to the Monday lectures and workshops, and work on the club's {openSource.length} open-source projects on
-              GitHub.
+              Come to the Monday build nights and work on the club's {openSource.length} open-source projects on GitHub.
             </p>
             <span class="way__go">Sign up</span>
           </a>
@@ -76,7 +75,7 @@ const services = [
             <img class="way__visual" src="/assets/projects/voiceos.png" alt="VoiceOS, one of the club's clients" loading="lazy" decoding="async" />
             <span class="way__num">02 · MTS</span>
             <h3 class="way__title">Member of Technical Staff</h3>
-            <p class="way__text">Go to the lectures and join a team building a project for a client, like VoiceOS or ChatOverflow.</p>
+            <p class="way__text">Come to the build nights and join a team building a project for a client, like VoiceOS or ChatOverflow.</p>
             <span class="way__go">Sign up</span>
           </a>
         </li>
@@ -90,7 +89,7 @@ const services = [
         <div class="span-7">
           <div class="section-head">
             <h2 id="companies-h">For companies</h2>
-            <p class="t-lead">Bring us a problem and a team of students will build it with you over a semester.</p>
+            <p class="t-lead">Bring your platform to a build night, or bring a problem and a student team will build it with you over a semester.</p>
           </div>
           <ol class="services">
             {services.map((s, i) => (

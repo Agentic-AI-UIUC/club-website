@@ -7,13 +7,13 @@ export interface PageMeta {
 
 export const meta: Record<PageKey, PageMeta> = {
   index: {
-    title: "Agentic AI @ UIUC | AI solutions built at Illinois",
+    title: "Agentic AI @ UIUC | Students building real-world AI agents",
     description:
-      "Student AI consultants at the University of Illinois who ship systems for real clients and run weekly build nights.",
+      "A student club at the University of Illinois that builds real-world AI agents with the AI platforms used across industries.",
   },
   events: {
     title: "Events | Agentic AI @ UIUC",
-    description: "Fall 2026 events: Monday lectures and build nights, plus company talks and recruiting events.",
+    description: "Fall 2026 events: Monday build nights where companies bring their platforms, plus talks and recruiting events.",
   },
   projects: {
     title: "Projects | Agentic AI @ UIUC",
@@ -84,10 +84,10 @@ export const interestForm = {
       required: true,
       // values must match the Google Form's choices exactly or the answer is dropped
       options: [
-        { value: "Member-Attend lectures and workshops", label: "Member: lectures, workshops and open-source projects" },
+        { value: "Member-Attend lectures and workshops", label: "Member: build nights and open-source projects" },
         {
           value: "MTS(Project Developer)-Attend lectures and actively participate in projects",
-          label: "Member of Technical Staff (MTS): lectures and client projects",
+          label: "Member of Technical Staff (MTS): build nights and client projects",
         },
       ],
     },
