@@ -31,4 +31,4 @@ Use Bun, not npm: `bun install`, `bun run dev`, `bun run build`, `bun run test`.
 ## Facts that are easy to get wrong
 
 - Build nights are Mondays: a lecture, then a build night.
-- Work in your fork and open pull requests to `Agentic-AI-UIUC/club-website`. A merge to its `main` deploys the live site through Vercel.
+- Push a branch to `Agentic-AI-UIUC/club-website` and open a pull request against `main`. A merge to `main` deploys the live site through Vercel, so changes reach it only through pull requests.
