@@ -7,6 +7,7 @@ import { people } from "../data/people";
 import { links, meta } from "../data/site";
 import { work } from "../data/work";
 import type { Entry as LogEntry } from "../lib/log";
+import { withCohort } from "../lib/title";
 
 const now = new Date();
 const ofKind = (kind: LogEntry["kind"]) => work.filter((e) => e.kind === kind);
@@ -34,15 +35,15 @@ const archive = (kind: LogEntry["kind"]) =>
     repo: e.links.find((l) => l.label === "GitHub")?.href,
     extra: e.links.filter((l) => l.label !== "GitHub"),
   }));
-const inHouse = archive("In-house");
-const openSource = archive("Open source");
+const inHouse = withCohort(archive("In-house"));
+const openSource = withCohort(archive("Open source"));
 const groups = [
   { id: "in-house", title: "In-house", org: "Agentic-AI-UIUC", orgHref: links.github, items: inHouse },
   { id: "open-source", title: "Open source", org: "OpenAgents-Illinois", orgHref: links.githubOpenSource, items: openSource },
 ];
 
 
-const lead = `Client projects for ${clients.length} companies, the NanoClaw competition and ${inHouse.length + openSource.length} projects on GitHub, built with Claude Code, Codex and OpenClaw.`;
+const lead = `Client work for ${clients.length} startups, the NanoClaw competition, and ${inHouse.length} in-house and ${openSource.length} open-source projects on GitHub, built with Claude Code, Codex and OpenClaw.`;
 
 const voiceos = byId("voiceos");
 const roles = [
@@ -196,12 +197,12 @@ const youtubeId = "ONOMo_dVYHA";
     max-width: 52ch;
   }
   .nanoclaw .prize {
-    margin: 0 0 var(--s-6, 32px);
-    font-size: clamp(56px, 6vw, 88px);
-    font-weight: 500;
-    line-height: 1;
+    margin: 0 0 var(--s-5, 24px);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(44px, 3.4vw, 60px);
+    line-height: 0.9;
     color: var(--p-accent);
-    font-variant-numeric: tabular-nums;
   }
   .citl__video {
     aspect-ratio: 16 / 9;

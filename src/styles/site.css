@@ -12,6 +12,7 @@
   --display-tracking: 0.005em;
   --display-tracking-xl: 0.005em;
   --t-h2: clamp(48px, 3.6vw + 30px, 96px);
+  --t-lead: clamp(18px, 0.4vw + 15px, 21px);
   --head-gap: 32px;
 }
 
