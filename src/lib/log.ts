@@ -5,6 +5,7 @@ export type Kind =
   | "Build night"
   | "Talk"
   | "Workshop"
+  | "Hackathon"
   | "Q&A"
   | "Recognition"
   | "Competition";

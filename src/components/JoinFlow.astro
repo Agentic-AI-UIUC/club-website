@@ -272,10 +272,16 @@ const ways = [
     bottom: calc(8px - var(--s-8, 64px));
     border-left: 1px solid color-mix(in srgb, var(--p-ink) 30%, transparent);
   }
+  /* circle in its own column, so the connecting line never crosses text */
   .step__head {
     display: grid;
-    gap: var(--s-4, 16px);
-    justify-items: start;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: var(--s-4, 16px);
+    row-gap: var(--s-2, 8px);
+    align-items: center;
+  }
+  .step__head > :not(.step__num) {
+    grid-column: 2;
   }
   .step__title {
     margin: 0;
