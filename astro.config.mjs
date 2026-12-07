@@ -6,10 +6,10 @@ export default defineConfig({
   build: { format: "file" },
   fonts: [
     {
-      name: "Figtree",
-      cssVariable: "--font-figtree",
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains-mono",
       provider: fontProviders.google(),
-      weights: [400, 500],
+      weights: [400, 500, 700],
       styles: ["normal"],
       subsets: ["latin"],
     },

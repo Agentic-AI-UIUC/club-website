@@ -1,13 +1,16 @@
 :root {
-  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
-  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
-  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
-  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
-  --font-display: var(--font-figtree);
-  --font-text: var(--font-figtree);
-  --display-weight: 400;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
+  color-scheme: dark;
+  --p-bg: #0e0e0c; --p-surface: #1a1a17; --p-ink: #ecebe7; --p-muted: #a6a49b;
+  --p-accent: #ff5f05; --p-accent-ink: #0e0e0c; --p-action: #ff5f05; --p-action-ink: #0e0e0c;
+  --p-inv-bg: #161614; --p-inv-surface: #201f1c; --p-inv-ink: #ecebe7; --p-inv-muted: #a6a49b;
+  --p-inv-accent: #ecebe7; --p-inv-accent-ink: #0e0e0c; --p-inv-action: #ecebe7; --p-inv-action-ink: #0e0e0c;
+  --p-chip: #f2f1ed;
+  --font-display: var(--font-jetbrains-mono);
+  --font-text: var(--font-jetbrains-mono);
+  --font-mono: var(--font-jetbrains-mono);
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
 }
 
 /* the design doc's link replaces the kit's drawn hairline: accent carries the line, never the text */
@@ -25,3 +28,13 @@
 }
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* sections size to their content; the kit's one-screen-per-section rule left large empty gaps */
+main > :is(section, .section):not(.hero) {
+  height: auto;
+  min-height: 0;
+  padding: clamp(56px, 7vw, 96px) 0;
+}
+main > :is(section, .section):not(.hero) + :is(section, .section) {
+  border-top: 1px solid color-mix(in srgb, var(--p-ink) 10%, transparent);
+}
