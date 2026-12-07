@@ -59,17 +59,17 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
   {hasRecord && (
     <div class="entry__record" id={regionId} role="region" aria-label={entry.title}>
       <div class="entry__inner">
-        <div class:list={["entry__body", { "has-photo": entry.photo || entry.instagram }]} style={`--photo-h: ${photoHeight}`}>
-          {entry.instagram ? (
-            <div class="entry__embed">
-              <blockquote class="instagram-media" data-instgrm-permalink={entry.instagram} data-instgrm-version="14">
-                <a href={entry.instagram} target="_blank" rel="noopener">See this post on Instagram</a>
-              </blockquote>
-            </div>
-          ) : (
-            entry.photo && (
+        <div class:list={["entry__body", { "has-photo": entry.photo }]} style={`--photo-h: ${photoHeight}`}>
+          {entry.photo && entry.instagram && (
+            <a class="entry__post" href={entry.instagram} target="_blank" rel="noopener">
+              <img class="entry__photo" src={entry.photo.src} alt={entry.photo.alt} loading="lazy" decoding="async" />
+              <span class="entry__post-label">
+                <img src="/assets/social/instagram.svg" alt="" width="16" height="16" />View on Instagram
+              </span>
+            </a>
+          )}
+          {entry.photo && !entry.instagram && (
             <img class="entry__photo" src={entry.photo.src} alt={entry.photo.alt} loading="lazy" decoding="async" />
-            )
           )}
           <div class="entry__text">
             {entry.summary && <p>{entry.summary}</p>}
@@ -226,13 +226,37 @@ const meta = [entry.backedBy ? `${entry.client}, backed by ${entry.backedBy}` : 
   .entry__body.has-photo {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
-  .entry__embed {
+  .entry__post {
+    position: relative;
+    display: block;
     min-width: 0;
+    border-radius: var(--r-md, 12px);
+    overflow: hidden;
   }
-  .entry__embed :global(.instagram-media) {
-    margin: 0 !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
+  .entry__post .entry__photo {
+    display: block;
+    object-position: center 35%;
+    transition: transform 240ms ease-out;
+  }
+  .entry__post:hover .entry__photo {
+    transform: scale(1.02);
+  }
+  .entry__post:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .entry__post-label {
+    position: absolute;
+    left: var(--s-3, 12px);
+    bottom: var(--s-3, 12px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(14, 14, 12, 0.8);
+    color: #ecebe7;
+    font-size: var(--t-small, 14px);
   }
   .entry__photo {
     width: 100%;
