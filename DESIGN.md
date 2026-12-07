@@ -33,7 +33,7 @@ typography:
     letterSpacing: "0.005em"
   section:
     fontFamily: "Big Shoulders, Arial, sans-serif"
-    fontSize: "clamp(48px, 3.6vw + 30px, 96px)"
+    fontSize: "clamp(44px, 2.8vw + 26px, 80px)"
     fontWeight: 800
     lineHeight: 0.92
     letterSpacing: "0.005em"
@@ -252,7 +252,7 @@ A warm black-and-bone poster palette with a single high-voltage accent, Illinois
 ### Hierarchy
 - **Display** (800, clamp 72 to 200px, 0.9, uppercase): the home headline only, "UIUC's largest AI club", about 187px at 1440, max 15ch, streamed in word by word.
 - **Headline** (800, clamp 48 to 88px, 0.9, uppercase): the h1 of every inner page, in the shared header. It appears at once, with no streaming. From 1024px a chosen phrase can be held on one line so the break falls between phrases.
-- **Section** (800, clamp 48 to 96px, 0.92, uppercase): every h2, about 82px at 1440. Section heads run the full width so short ones stay on one line; the lead under them keeps a 50ch measure.
+- **Section** (800, clamp 44 to 80px, 0.92, uppercase): every h2, about 66px at 1440, always below the inner page title. Section heads run the full width so short ones stay on one line; the lead under them keeps a 50ch measure.
 - **Stat** (800, clamp 44 to 60px, 0.9, uppercase): big numerals inside cards, such as "72 people", "$897 each" and the "$1,000" prize.
 - **Title** (Geist 600, 28px from 1024px and 24px below, 1.2, -0.01em): h3s. An h3 placed directly in a card drops to Geist 500 at 18 to 20px.
 - **Title Small** (Geist 600, 20px, 1.3): ledger row titles.

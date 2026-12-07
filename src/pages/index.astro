@@ -5,10 +5,10 @@ import JoinFlow from "../components/JoinFlow.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Faces from "../components/Faces.astro";
 import MarkStrip from "../components/MarkStrip.astro";
-import { events } from "../data/events";
+import { events, nextBuildNight } from "../data/events";
 import { links, meta, partnerMarks } from "../data/site";
 import { work } from "../data/work";
-import { sortEntries, type Entry as LogEntry } from "../lib/log";
+import { nextBuildNightText, sortEntries, type Entry as LogEntry } from "../lib/log";
 
 const client = (id: string) => work.find((e) => e.id === id) as LogEntry;
 const highlights = sortEntries(events.filter((e) => e.highlight));
@@ -16,6 +16,8 @@ const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numer
 const openSource = work.filter((e) => e.kind === "Open source");
 const clients = ["voiceos", "chatoverflow"].map(client);
 const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
+const now = new Date();
+const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== nextBuildNightText(null, now) ? nextBuildNightText(nextBuildNight, now) : null;
 ---
 
 <Base title={meta.index.title} description={meta.index.description} current="home">
@@ -25,6 +27,10 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     lead="A new AI tool every Monday, and a room full of students building AI agents with it. Our teams also build AI software for real companies."
   >
     <p class="who">Open to every major. No experience needed.</p>
+    <p class="next">
+      Next build night:{" "}
+      {nextDate ? <span class="next__date">{nextDate}, 7 to 9 PM</span> : <a href={links.discord} target="_blank" rel="noopener">date posted on the Discord</a>}
+    </p>
     <div class="btn-row hero-actions">
       <a class="btn btn--primary btn--xl" href="#join">Join us</a>
       <a class="btn btn--secondary btn--xl" href="/partners">Work with us</a>
@@ -127,8 +133,16 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
     flex: 0 0 auto;
   }
   .who {
-    margin: var(--s-3, 12px) 0 var(--s-6, 32px);
+    margin: var(--s-3, 12px) 0 0;
     color: var(--p-muted);
+  }
+  .next {
+    margin: var(--s-1, 4px) 0 var(--s-6, 32px);
+    color: var(--p-muted);
+  }
+  .next__date {
+    font-family: var(--font-mono);
+    color: var(--p-ink);
   }
   .highlights {
     list-style: none;
@@ -227,7 +241,10 @@ const logoOf = (name?: string) => partnerMarks.find((m) => m.name === name);
       gap: 0;
     }
     .highlights {
-      grid-template-columns: 1fr;
+      gap: var(--s-4, 16px);
+    }
+    .highlight__title {
+      font-size: 16px;
     }
   }
 </style>

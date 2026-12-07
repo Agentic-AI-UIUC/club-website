@@ -11,7 +11,7 @@
   --display-weight: 800;
   --display-tracking: 0.005em;
   --display-tracking-xl: 0.005em;
-  --t-h2: clamp(48px, 3.6vw + 30px, 96px);
+  --t-h2: clamp(44px, 2.8vw + 26px, 80px);
   --t-lead: clamp(18px, 0.4vw + 15px, 21px);
   --head-gap: 32px;
 }
@@ -40,6 +40,10 @@
 }
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* in-page links land below the fixed nav */
+html { scroll-padding-top: 88px; }
+@media (max-width: 1023px) { html { scroll-padding-top: 72px; } }
 
 /* poster headlines: Big Shoulders for h1 and h2 only; smaller heads stay in the reading face */
 :is(h1, h2) { text-transform: uppercase; line-height: 0.92; }
