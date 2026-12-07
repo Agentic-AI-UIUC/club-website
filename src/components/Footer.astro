@@ -1,12 +1,20 @@
 ---
-import { links } from "../data/site";
+import { ArrowUpRight, AtSign, CalendarDays, FolderGit2, Mail, UserPlus, Users } from "@lucide/astro";
+import { contact, links } from "../data/site";
 
-const items = [
-  { label: "Discord", href: links.discord },
-  { label: "GitHub", href: links.github },
-  { label: "Instagram", href: links.instagram },
-  { label: "LinkedIn", href: links.linkedin },
-  { label: "Socials", href: "/socials.html" },
+const pages = [
+  { label: "Projects", href: "/projects", icon: FolderGit2 },
+  { label: "Events", href: "/events", icon: CalendarDays },
+  { label: "Team", href: "/team", icon: Users },
+  { label: "Join", href: "/join", icon: UserPlus },
+  { label: "Socials", href: "/socials", icon: AtSign },
+];
+const socials = [
+  { label: "Discord", href: links.discord, icon: "/assets/social/discord.svg" },
+  { label: "Instagram", href: links.instagram, icon: "/assets/social/instagram.svg" },
+  { label: "LinkedIn", href: links.linkedin, icon: "/assets/social/linkedin.svg" },
+  { label: "GitHub", href: links.github, icon: "/assets/social/github.svg" },
+  { label: "Linktree", href: links.linktree, icon: "/assets/social/linktree.svg" },
 ];
 const hasClose = Astro.slots.has("close");
 ---
@@ -14,29 +22,152 @@ const hasClose = Astro.slots.has("close");
 <footer class:list={["footer footer--dark ground-inverse", { closing: hasClose }]} aria-labelledby={hasClose ? "close-h" : undefined}>
   <div class="wrap">
     {hasClose && <slot name="close" />}
-    <div class:list={{ "closing__links": hasClose }}>
-    <div class="grid">
-      <div class="span-8">
-        <a class="footer__mark" href="/"><img src="/assets/agentic-mark-white.png" alt="" width="126" height="96" />Agentic AI @&nbsp;UIUC</a>
+    <div class:list={{ closing__links: hasClose }}>
+      <div class="foot">
+        <div class="foot__brand">
+          <a class="foot__mark" href="/"><img src="/assets/agentic-mark-white.png" alt="" width="126" height="96" />Agentic AI @&nbsp;UIUC</a>
+          <p class="foot__about">A student AI club at the University of Illinois.</p>
+          <a class="foot__email" href={`mailto:${contact.email}`}><Mail size={18} aria-hidden="true" />{contact.email}</a>
+        </div>
+        <nav class="foot__col" aria-labelledby="foot-pages">
+          <p class="foot__label" id="foot-pages">Pages</p>
+          <ul>
+            {pages.map((p) => (
+              <li>
+                <a href={p.href}><p.icon size={16} class="foot__icon" aria-hidden="true" />{p.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="foot__col">
+          <p class="foot__label" id="foot-follow">Follow</p>
+          <ul class="foot__social" aria-labelledby="foot-follow">
+            {socials.map((s) => (
+              <li>
+                <a class="foot__chip" href={s.href} target="_blank" rel="noopener">
+                  <img src={s.icon} alt="" width="18" height="18" />
+                  {s.label}
+                  <ArrowUpRight size={16} class="foot__ext" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <ul class="footer__col span-3 start-10">
-        {items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </div>
-    <div class="footer__legal">
-      <span>Urbana-Champaign, IL</span>
-    </div>
+      <div class="foot__legal">
+        <span>© 2026 Agentic AI @ UIUC</span>
+        <span>Urbana-Champaign, IL</span>
+      </div>
     </div>
   </div>
 </footer>
 
 <style>
-  @media (max-width: 639px) {
-    .footer__col {
-      display: grid;
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 4fr);
+    gap: var(--s-7, 48px) var(--gutter, 24px);
+    padding: var(--s-6, 32px) 0;
+  }
+  .foot__mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-size: clamp(24px, 2.4vw, 34px);
+    color: var(--p-ink);
+    text-decoration: none;
+  }
+  .foot__mark img {
+    height: 0.8em;
+    width: auto;
+  }
+  .foot__about {
+    margin: var(--s-4, 16px) 0 var(--s-3, 12px);
+    max-width: 38ch;
+    color: var(--p-muted);
+  }
+  .foot__email,
+  .foot__col a {
+    color: var(--p-ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+  .foot__icon,
+  .foot__ext {
+    color: var(--p-muted);
+    flex: none;
+  }
+  .foot__ext {
+    margin-left: auto;
+  }
+  .foot__chip:hover .foot__ext {
+    color: var(--p-accent);
+  }
+  .foot__email:hover,
+  .foot__col ul:not(.foot__social) a:hover {
+    text-decoration: underline 2px var(--p-accent);
+    text-underline-offset: 4px;
+  }
+  .foot__label {
+    margin: 0 0 var(--s-2, 8px);
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .foot__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .foot__social {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2, 8px);
+  }
+  .foot__chip {
+    gap: 10px;
+    width: 100%;
+    padding: 0 var(--s-4, 16px);
+    border: 1px solid color-mix(in srgb, var(--p-ink) 16%, transparent);
+    border-radius: var(--r-md, 12px);
+    transition: border-color 160ms ease-out, background-color 160ms ease-out;
+  }
+  .foot__chip:hover {
+    border-color: var(--p-accent);
+    background: color-mix(in srgb, var(--p-ink) 5%, transparent);
+  }
+  .foot a:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .foot__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3, 12px);
+    padding-top: var(--s-5, 24px);
+    border-top: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent);
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  @media (max-width: 1023px) {
+    .foot {
       grid-template-columns: 1fr 1fr;
     }
+    .foot__brand {
+      grid-column: 1 / -1;
+    }
   }
-  .footer__mark { gap: 0.3em; }
-  .footer__mark img { height: 0.8em; width: auto; }
+  @media (max-width: 639px) {
+    .foot {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foot__chip {
+      transition: none;
+    }
+  }
 </style>
