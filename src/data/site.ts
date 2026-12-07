@@ -128,6 +128,8 @@ export interface PartnerStory {
   /** Names from partnerMarks; more than one when companies came together. */
   names: string[];
   when: string;
+  /** The story's own number, shown large; only figures the text already states. */
+  stat?: string;
   text: string;
   /** Shown as a card on the Partners page. */
   featured?: boolean;
@@ -161,23 +163,27 @@ export const partnerStories: PartnerStory[] = [
   {
     names: ["OpenAI"],
     when: "Oct 26",
+    stat: "72 people",
     text: "Kash and Billy from the OpenAI Student Collective demoed Codex Dots at a build night that drew 72 people.",
     featured: true,
   },
   {
     names: ["SpaceX"],
     when: "Sep 3",
+    stat: "30 builders",
     text: "Thirty builders made agents on GrokBot, SpaceXAI's agent platform, and demoed them live.",
   },
   {
     names: ["Microsoft Copilot"],
     when: "Oct 12",
+    stat: "50 people",
     text: "Supported an open build night with sessions on context engineering and Copilot Studio. Fifty people came.",
     featured: true,
   },
   {
     names: ["ElevenLabs"],
     when: "Nov 30",
+    stat: "$897 each",
     text: "Ran a voice agents mini hackathon, and winners could get up to $897 worth of ElevenLabs each.",
     featured: true,
   },

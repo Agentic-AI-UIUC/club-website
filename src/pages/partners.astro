@@ -4,6 +4,7 @@ import { join } from "node:path";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import crowd from "../assets/photos/openai.jpg";
+import { events } from "../data/events";
 import { meta, partnerMarks, partnerStories } from "../data/site";
 import { logoHeight, logoRatio } from "../lib/logo";
 
@@ -20,6 +21,10 @@ const logoH = (name: string, area: number, max: number) => {
   const h = logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), area, max);
   return Math.round(h * (mark(name)?.scale ?? 1));
 };
+
+const photoFor = (names: string[]) => events.find((e) => e.photo && names.some((n) => e.client?.includes(n)))?.photo;
+// cards with a photo share the top row; the ones without sit wider underneath
+stories.sort((a, b) => Number(!photoFor(a.names)) - Number(!photoFor(b.names)));
 
 const services = [
   { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
@@ -58,36 +63,34 @@ const services = [
     <div class="wrap">
       <div class="section-head">
         <h2 id="stories-h">What partners have done with us</h2>
-        <p class="t-lead">Hover or tap a card to see what each partner did.</p>
       </div>
-      <ul class="flips">
-        {stories.map((story, i) => (
-          <li>
-            <button class="flip" type="button" aria-pressed="false" aria-label={`${story.names.join(" and ")}, ${story.when}`} aria-describedby={`story-${i}`}>
-              <span class="flip__inner">
-                <span class="flip__face flip__front">
-                  <span class="flip__badge">
+      <ul class="stories">
+        {stories.map((story) => {
+          const photo = photoFor(story.names);
+          return (
+            <li class:list={["card story", { "story--text": !photo }]}>
+              {photo && <img class="story__photo" src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />}
+              <div class="story__body">
+                <div class="story__head">
+                  <span class="story__logos">
                     {story.names.map((name) => (
                       <img
                         class:list={{ "is-light": !mark(name)?.colorSrc && mark(name)?.light }}
                         src={logoSrc(name)}
-                        alt=""
-                        style={`height: ${logoH(name, 7000, 72)}px`}
+                        alt={name}
+                        style={`height: ${logoH(name, 1800, 28)}px`}
                         loading="lazy"
                       />
                     ))}
                   </span>
-                  <span class="flip__when">{story.when}</span>
-                </span>
-                <span class="flip__face flip__back">
-                  <span class="flip__name">{story.names.join(" · ")}</span>
-                  <span class="flip__when">{story.when}</span>
-                  <span class="flip__text" id={`story-${i}`}>{story.text}</span>
-                </span>
-              </span>
-            </button>
-          </li>
-        ))}
+                  <span class="story__when">{story.when}</span>
+                </div>
+                {story.stat && <p class="story__stat">{story.stat}</p>}
+                <p class="story__text">{story.text}</p>
+              </div>
+            </li>
+          );
+        })}
       </ul>
       <p class="more-link">See every past event on the <a href="/schedule">schedule</a> and our client work on the <a href="/projects">projects page</a>.</p>
     </div>
@@ -110,123 +113,72 @@ const services = [
   .services p {
     margin: 0;
   }
-  .flips {
+  .stories {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gutter, 24px);
   }
-  .flip {
-    all: unset;
-    box-sizing: border-box;
-    display: block;
-    width: 100%;
-    aspect-ratio: 5 / 4;
-    perspective: 1400px;
-    cursor: pointer;
-    border-radius: var(--r-md, 12px);
+  .story--text {
+    grid-column: span 2;
   }
-  .flip:focus-visible {
-    outline: 2px solid var(--p-accent);
-    outline-offset: 3px;
-  }
-  .flip__inner {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .flip[aria-pressed="true"] .flip__inner {
-    transform: rotateY(180deg);
-  }
-  @media (hover: hover) {
-    .flip:hover .flip__inner {
-      transform: rotateY(180deg);
-    }
-  }
-  /* every layer on a face hides its back, or badges show through mirrored mid-flip */
-  .flip__face,
-  .flip__face * {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .flip__face {
-    position: absolute;
-    inset: 0;
+  .story {
     display: flex;
     flex-direction: column;
+    padding: 0;
     overflow: hidden;
-    border-radius: var(--r-md, 12px);
   }
-  .flip__front {
-    align-items: center;
-    justify-content: center;
-    background: var(--p-chip);
-    color: #5c5a54;
-    transform: rotateY(0deg);
+  .story__photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
   }
-  .flip__badge {
+  .story__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3, 12px);
+    padding: var(--s-5, 24px);
+  }
+  .story__head {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: var(--s-2, 8px);
-    max-width: 80%;
+    justify-content: space-between;
+    gap: var(--s-3, 12px);
   }
-  .flip__badge img {
+  .story__logos {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3, 12px);
+    padding: 8px 12px;
+    background: var(--p-chip);
+    border-radius: var(--r-sm, 8px);
+  }
+  .story__logos img {
     width: auto;
-    max-width: 100%;
-    object-fit: contain;
   }
-  .flip__badge img.is-light {
+  .story__logos img.is-light {
     filter: invert(1) hue-rotate(180deg);
   }
-  .flip__front .flip__when {
-    position: absolute;
-    right: var(--s-4, 16px);
-    bottom: var(--s-4, 16px);
-    font-size: var(--t-small, 14px);
-  }
-  .flip__back {
-    gap: var(--s-2, 8px);
-    padding: var(--s-5, 24px);
-    background: var(--p-surface);
-    border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent);
-    transform: rotateY(180deg);
-  }
-  .flip__name {
-    font-size: 24px;
-    font-weight: 500;
-  }
-  .flip__back .flip__when {
+  .story__when {
+    font-family: var(--font-mono);
     font-size: var(--t-small, 14px);
     color: var(--p-muted);
   }
-  .flip__text {
-    margin-top: var(--s-2, 8px);
+  .story__stat {
+    margin: var(--s-2, 8px) 0 0;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(44px, 3.4vw, 60px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--p-accent);
+  }
+  .story__text {
+    margin: 0;
     font-size: 17px;
     line-height: 1.5;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .flip__inner {
-      transition: none;
-    }
-    .flip[aria-pressed="true"] .flip__inner,
-    .flip:hover .flip__inner {
-      transform: none;
-    }
-    .flip__back {
-      transform: none;
-      opacity: 0;
-      transition: opacity 150ms linear;
-    }
-    .flip[aria-pressed="true"] .flip__back,
-    .flip:hover .flip__back {
-      opacity: 1;
-    }
   }
   .more-link {
     margin: var(--s-5, 24px) 0 0;
@@ -236,8 +188,11 @@ const services = [
     text-underline-offset: 4px;
   }
   @media (max-width: 1023px) {
-    .flips {
+    .stories {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .story--text {
+      grid-column: 1 / -1;
     }
     .services {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -247,11 +202,8 @@ const services = [
     .services {
       grid-template-columns: 1fr;
     }
-    .flips {
+    .stories {
       grid-template-columns: 1fr;
-    }
-    .flip {
-      aspect-ratio: 4 / 3;
     }
   }
 </style>
@@ -260,10 +212,4 @@ const services = [
   import { initLog } from "../scripts/log-client";
   // the closing band's copy-address button gets its click handler here
   initLog();
-
-  for (const card of document.querySelectorAll<HTMLButtonElement>(".flip")) {
-    card.addEventListener("click", () => {
-      card.setAttribute("aria-pressed", String(card.getAttribute("aria-pressed") !== "true"));
-    });
-  }
 </script>
