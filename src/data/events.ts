@@ -36,7 +36,7 @@ export const events: Entry[] = [
     id: "2026-11-05-lovable",
     date: "2026-11-05",
     kind: "Build night",
-    title: "Build Night",
+    title: "Build Night: Agentic AI @ UIUC x Lovable",
     client: "Lovable",
     clientLogo: "/assets/clients/lovable-light.png",
     summary: "A build night with Lovable in the Siebel Center for Design's Sunrise Studio. Everyone who came got 100 free Lovable credits.",
