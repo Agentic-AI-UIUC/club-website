@@ -10,6 +10,7 @@ interface Mark {
   colorSrc?: string;
   light?: boolean;
   darkSrc?: string;
+  darkInvert?: boolean;
   href?: string;
   scale?: number;
   /** Shows the name beside an icon-only mark so the tile can be read. */
@@ -48,7 +49,7 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
           >
             {file ? (
               <img
-                class:list={["marks__img", { "is-light": !band && !mark.colorSrc && mark.light }]}
+                class:list={["marks__img", { "is-light": band ? mark.darkInvert : !mark.colorSrc && mark.light }]}
                 src={file}
                 style={`--logo-h: ${Math.round(height(file) * (mark.scale ?? 1))}px`}
                 alt={mark.name}
@@ -132,6 +133,9 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     height: 80px;
     background: var(--p-surface);
     border-radius: 8px;
+  }
+  .marks--band .marks__img {
+    max-height: 52px;
   }
   /* an icon with its name beside it: keep the icon whole and let the name size down */
   .marks__tile:has(.marks__name) .marks__img {
