@@ -21,15 +21,17 @@ interface Props {
   columns?: number;
   /** Slimmer tiles for a strip that supports a section instead of leading it. */
   compact?: boolean;
+  /** One light panel behind every logo, in place of a box per logo. */
+  band?: boolean;
   /** Area each logo gets; raise it when the tiles are wider. */
   area?: number;
 }
 
-const { heading, marks = workedAt, columns = 8, compact = false, area = 4400 } = Astro.props;
+const { heading, marks = workedAt, columns = 8, compact = false, band = false, area = 4400 } = Astro.props;
 const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), area, 64);
 ---
 
-<div class:list={["marks", { "marks--compact": compact }]} style={`--cols: ${columns}`}>
+<div class:list={["marks", { "marks--compact": compact, "marks--band": band }]} style={`--cols: ${columns}`}>
   {heading && <p class="marks__heading">{heading}</p>}
   <ul class="marks__grid">
     {marks.map((mark) => {
@@ -119,6 +121,17 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
   .marks--compact .marks__tile {
     height: 72px;
     padding: 0 var(--s-3, 12px);
+  }
+  .marks--band .marks__grid {
+    --gap: 0px;
+    padding: var(--s-3, 12px) var(--s-4, 16px);
+    background: var(--p-chip);
+    border-radius: var(--r-md, 12px);
+  }
+  .marks--band .marks__tile {
+    height: 64px;
+    background: none;
+    border-radius: 6px;
   }
   /* an icon with its name beside it: keep the icon whole and let the name size down */
   .marks__tile:has(.marks__name) .marks__img {
