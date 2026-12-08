@@ -21,7 +21,7 @@ interface Props {
   columns?: number;
   /** Slimmer tiles for a strip that supports a section instead of leading it. */
   compact?: boolean;
-  /** One light panel behind every logo, in place of a box per logo. */
+  /** White logos with no boxes; a logo shows its colors on hover or focus. */
   band?: boolean;
   /** Area each logo gets; raise it when the tiles are wider. */
   area?: number;
@@ -122,16 +122,28 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     height: 72px;
     padding: 0 var(--s-3, 12px);
   }
+  /* white logos on the page; the one under the pointer or focus takes its brand colors on a light chip */
   .marks--band .marks__grid {
-    --gap: 0px;
-    padding: var(--s-3, 12px) var(--s-4, 16px);
-    background: var(--p-chip);
-    border-radius: var(--r-md, 12px);
+    --gap: var(--s-2, 8px);
   }
   .marks--band .marks__tile {
-    height: 64px;
+    height: 72px;
     background: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    transition: background-color 160ms ease-out;
+  }
+  .marks--band .marks__img {
+    filter: brightness(0) invert(1);
+  }
+  .marks--band .marks__tile:is(:hover, :focus-visible) {
+    background: var(--p-chip);
+    box-shadow: none;
+  }
+  .marks--band .marks__tile:is(:hover, :focus-visible) .marks__img {
+    filter: none;
+  }
+  .marks--band .marks__tile:is(:hover, :focus-visible) .marks__img.is-light {
+    filter: invert(1) hue-rotate(180deg);
   }
   /* an icon with its name beside it: keep the icon whole and let the name size down */
   .marks__tile:has(.marks__name) .marks__img {

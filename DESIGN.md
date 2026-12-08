@@ -239,7 +239,7 @@ A warm black-and-bone poster palette with a single high-voltage accent, Illinois
 
 **The Line, Not the Letters Rule.** Orange draws lines, fills buttons and backs highlighted words. Text is never set in orange; a link is bone text with an orange underline.
 
-**The Paper Tile Rule.** A logo in its full brand colors sits on a Paper Tile. Set directly on black (log rows, the join covers), a logo uses the brand's light version, and the home ledger sets it solid bone.
+**The Paper Tile Rule.** A logo in its full brand colors sits on a Paper Tile. Set directly on black (log rows, the join covers), a logo uses the brand's light version, and the home ledger sets it on a small Paper Tile chip.
 
 ## Typography
 
@@ -332,13 +332,13 @@ Two radio cards side by side (stacked under 820px): Coal fill, 1px hairline, 12p
 - **Mobile:** under 1024px a menu toggle opens a full-width list of 56px rows at 20px; the current page and a hovered link take a 2px orange underline.
 
 ### Ledger Rows
-The signature list for short sets that would otherwise be equal cards ("Shipped by students", "Ways to work with us"). A 14% hairline above the list and under each row, 24px vertical padding, a three-part grid (a 12rem lead column, the title and text, then an optional end slot such as faces). Titles are Title Small in bone, text in Ash. A linked row underlines its title in orange (2px, 4px offset) on hover. Logos in the lead column are set solid bone.
+The signature list for short sets that would otherwise be equal cards ("Shipped by students", "Ways to work with us"). A 14% hairline above the list and under each row, 24px vertical padding, a three-part grid (a 12rem lead column, the title and text, then an optional end slot such as faces). Titles are Title Small in bone, text in Ash. A linked row underlines its title in orange (2px, 4px offset) on hover. Logos in the lead column sit on a 64px Paper Tile chip in brand color.
 
 ### Log Rows (schedule and client work)
 Expandable rows at least 72px tall, parted by 18% hairlines: date and kind in Ash Geist Mono, the title in Geist 500 with its meta line below, a light client logo, a Live label with an orange dot, faces, and a chevron that turns 180° over 320ms. Hover underlines the title in orange. An open row shows a photograph (12px corners) beside the summary, people and links.
 
 ### Logo Tiles
-Paper Tile chips, 104px tall (72px on a phone), 12px corners, logos in full brand color at a size that equalizes their visual area. White-only logo files are flipped dark with their hues kept. A linked tile shows the 2px orange hover ring.
+Paper Tile chips, 104px tall (72px on a phone), 12px corners, logos in full brand color at a size that equalizes their visual area. White-only logo files are flipped dark with their hues kept. A linked tile shows the 2px orange hover ring. The home partner row drops the tiles: logos are solid bone on the ground, 72px tall cells, and the one under the pointer or focus takes its Paper Tile and brand colors.
 
 ### Faces
 Overlapping 36px circular headshots (-8px overlap) with a 2px ground-colored rim, "+N" in Ash after them. Hovering a person's name elsewhere on the page lights their face with the orange hover ring.
