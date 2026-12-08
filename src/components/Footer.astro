@@ -16,11 +16,11 @@ const pages = [
   { label: "Join", href: "/#join", icon: UserPlus },
 ];
 const socials = [
-  { label: "Discord", href: links.discord, icon: "/assets/social/discord.svg" },
-  { label: "Instagram", href: links.instagram, icon: "/assets/social/instagram.svg" },
-  { label: "LinkedIn", href: links.linkedin, icon: "/assets/social/linkedin.svg" },
+  { label: "Discord", href: links.discord, icon: "/assets/social/discord-color.svg" },
+  { label: "Instagram", href: links.instagram, icon: "/assets/social/instagram-color.svg" },
+  { label: "LinkedIn", href: links.linkedin, icon: "/assets/social/linkedin-color.svg" },
   { label: "GitHub", href: links.github, icon: "/assets/social/github.svg" },
-  { label: "Linktree", href: links.linktree, icon: "/assets/social/linktree.svg" },
+  { label: "Linktree", href: links.linktree, icon: "/assets/social/linktree-color.svg" },
 ];
 // every page but home (which ends on the sign-up) closes on the same band
 const { current } = Astro.props;
@@ -59,7 +59,7 @@ const hasClose = current !== undefined && current !== "home";
       <div class="foot">
         <div class="foot__brand">
           <a class="foot__mark" href="/"><img src="/assets/agentic-white.png" alt="Agentic AI @ UIUC home" width="175" height="139" /></a>
-          <p class="foot__about">A student club at the University of Illinois Urbana-Champaign. Build nights run Mondays during the semester.</p>
+          <p class="foot__about">Students from every major build AI agents together at the University of Illinois Urbana-Champaign. Build nights run most Mondays during the semester.</p>
           <a class="foot__email" href={`mailto:${contact.email}`}><Mail size={18} aria-hidden="true" />{contact.email}</a>
         </div>
         <nav class="foot__col" aria-labelledby="foot-pages">
