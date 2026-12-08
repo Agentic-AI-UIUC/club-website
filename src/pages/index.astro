@@ -81,7 +81,7 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
           return (
             <li>
               <a class="ledger__row" href={`/projects#${e.id}`}>
-                <img class="work__logo" src={mark?.src ?? mark?.colorSrc} alt={e.client ?? ""} loading="lazy" />
+                <span class="work__chip"><img class:list={["work__logo", { "is-light": !mark?.colorSrc && mark?.light }]} src={mark?.colorSrc ?? mark?.src} alt={e.client ?? ""} loading="lazy" /></span>
                 <span>
                   <span class="ledger__title">{plainTitle[e.id] ?? e.title}</span>
                   <span class="ledger__text work__meta">Backed by {backer(e)}</span>
@@ -93,7 +93,7 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
         })}
         <li>
           <a class="ledger__row" href={links.githubOpenSource} target="_blank" rel="noopener">
-            <img class="work__logo" src="/assets/social/github.svg" alt="GitHub" loading="lazy" />
+            <span class="work__chip"><img class="work__logo is-light" src="/assets/social/github.svg" alt="GitHub" loading="lazy" /></span>
             <span>
               <span class="ledger__title">{openSource.length} open-source projects</span>
               <span class="ledger__text work__meta">Browse them on GitHub <ArrowUpRight size={14} aria-hidden="true" /></span>
@@ -246,7 +246,19 @@ const nextDate = nextBuildNight && nextBuildNightText(nextBuildNight, now) !== n
     max-width: 100%;
     object-fit: contain;
     object-position: left;
-    filter: brightness(0) invert(1);
+  }
+  /* logos keep their brand colors on a light chip, like the partner tiles */
+  .work__chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    padding: 0 var(--s-4, 16px);
+    border-radius: 4px;
+    background: var(--p-chip);
+  }
+  .work__logo.is-light {
+    filter: invert(1) hue-rotate(180deg);
   }
   .work__meta {
     display: flex;
