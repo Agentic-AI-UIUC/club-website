@@ -11,6 +11,7 @@ interface Mark {
   light?: boolean;
   darkSrc?: string;
   darkInvert?: boolean;
+  paper?: boolean;
   href?: string;
   scale?: number;
   /** Shows the name beside an icon-only mark so the tile can be read. */
@@ -42,7 +43,7 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
       return (
         <li class="marks__item">
           <Tile
-            class="marks__tile"
+            class:list={["marks__tile", { "marks__tile--paper": mark.paper }]}
             href={mark.href}
             target={mark.href ? "_blank" : undefined}
             rel={mark.href ? "noopener" : undefined}
@@ -133,6 +134,9 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     height: 80px;
     background: var(--p-surface);
     border-radius: 8px;
+  }
+  .marks--band .marks__tile--paper {
+    background: var(--p-chip);
   }
   .marks--band .marks__img {
     max-height: 52px;

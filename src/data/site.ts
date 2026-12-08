@@ -212,6 +212,8 @@ export interface WorkedAt {
   light?: boolean;
   /** A version for dark tiles, when `src` has dark lettering. */
   darkSrc?: string;
+  /** Keeps a light tile in a dark row, for a brand color too dark to read on Coal. */
+  paper?: boolean;
   /** On dark tiles, flip a dark mark light with a filter (no dark-tile file exists). */
   darkInvert?: boolean;
   href?: string;
@@ -226,9 +228,9 @@ export const workedAt: WorkedAt[] = [
   { name: "Databricks", src: "/assets/devs/databricks.png", darkSrc: "/assets/clients/databricks-light.png", href: "https://databricks.com" },
   { name: "T-Mobile", src: "/assets/devs/tmobile.png", href: "https://www.t-mobile.com" },
   { name: "Microsoft", src: "/assets/devs/microsoft.svg", darkSrc: "/assets/devs/microsoft-white.svg", href: "https://www.microsoft.com" },
-  { name: "Samsung", src: "/assets/devs/samsung.svg", darkSrc: "/assets/devs/samsung-white.svg", href: "https://www.samsung.com" },
+  { name: "Samsung", src: "/assets/devs/samsung.svg", paper: true, href: "https://www.samsung.com" },
   { name: "John Deere", src: "/assets/devs/johndeere.svg", href: "https://www.deere.com", scale: 1.4 },
-  { name: "IBM", src: "/assets/devs/ibm.svg", darkSrc: "/assets/devs/ibm-white.svg", href: "https://www.ibm.com" },
+  { name: "IBM", src: "/assets/devs/ibm.svg", paper: true, href: "https://www.ibm.com" },
   { name: "Snowflake", src: "/assets/devs/snowflake.svg", href: "https://www.snowflake.com" },
   { name: "Caterpillar", src: "/assets/devs/caterpillar.svg", darkSrc: "/assets/devs/caterpillar-white.svg", href: "https://www.caterpillar.com" },
   { name: "Y Combinator", src: "/assets/devs/ycombinator.svg", darkSrc: "/assets/devs/ycombinator-white.svg", href: "https://www.ycombinator.com" },
@@ -236,6 +238,6 @@ export const workedAt: WorkedAt[] = [
   { name: "Arcade", src: "/assets/devs/arcade.svg", darkInvert: true, href: "https://www.arcade.software" },
   { name: "Epic Games", src: "/assets/devs/epicgames.svg", darkInvert: true, href: "https://www.epicgames.com" },
   { name: "Rivian", src: "/assets/devs/rivian.png", darkSrc: "/assets/devs/rivian-white.png", href: "https://rivian.com" },
-  { name: "AbbVie", src: "/assets/devs/abbvie.svg", darkSrc: "/assets/devs/abbvie-white.svg", href: "https://www.abbvie.com" },
+  { name: "AbbVie", src: "/assets/devs/abbvie.svg", paper: true, href: "https://www.abbvie.com" },
   { name: "Brunswick", src: "/assets/devs/brunswick.png", darkSrc: "/assets/devs/brunswick-white.png", href: "https://www.brunswick.com" },
 ];
