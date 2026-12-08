@@ -338,7 +338,7 @@ The signature list for short sets that would otherwise be equal cards ("Shipped 
 Expandable rows at least 72px tall, parted by 18% hairlines: date and kind in Ash Geist Mono, the title in Geist 500 with its meta line below, a light client logo, a Live label with an orange dot, faces, and a chevron that turns 180° over 320ms. Hover underlines the title in orange. An open row shows a photograph (12px corners) beside the summary, people and links.
 
 ### Logo Tiles
-Paper Tile chips, 104px tall (72px on a phone), 12px corners, logos in full brand color at a size that equalizes their visual area. White-only logo files are flipped dark with their hues kept. A linked tile shows the 2px orange hover ring. The home partner row drops the tiles: logos are solid bone on the ground, 72px tall cells, and the one under the pointer or focus takes its Paper Tile and brand colors.
+Paper Tile chips, 104px tall (72px on a phone), 12px corners, logos in full brand color at a size that equalizes their visual area. White-only logo files are flipped dark with their hues kept. A linked tile shows the 2px orange hover ring. The home partner row uses Coal tiles, 80px tall with 8px corners: logos are solid bone, and the tile under the pointer or focus turns into a Paper Tile with the logo in brand colors.
 
 ### Faces
 Overlapping 36px circular headshots (-8px overlap) with a 2px ground-colored rim, "+N" in Ash after them. Hovering a person's name elsewhere on the page lights their face with the orange hover ring.

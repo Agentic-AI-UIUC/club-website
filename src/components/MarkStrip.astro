@@ -21,7 +21,7 @@ interface Props {
   columns?: number;
   /** Slimmer tiles for a strip that supports a section instead of leading it. */
   compact?: boolean;
-  /** White logos with no boxes; a logo shows its colors on hover or focus. */
+  /** White logos on dark tiles; a tile turns light and shows brand colors on hover or focus. */
   band?: boolean;
   /** Area each logo gets; raise it when the tiles are wider. */
   area?: number;
@@ -122,13 +122,13 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     height: 72px;
     padding: 0 var(--s-3, 12px);
   }
-  /* white logos on the page; the one under the pointer or focus takes its brand colors on a light chip */
+  /* white logos on dark tiles; the one under the pointer or focus turns light and takes its brand colors */
   .marks--band .marks__grid {
     --gap: var(--s-2, 8px);
   }
   .marks--band .marks__tile {
-    height: 72px;
-    background: none;
+    height: 80px;
+    background: var(--p-surface);
     border-radius: 8px;
     transition: background-color 160ms ease-out;
   }
