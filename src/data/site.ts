@@ -100,6 +100,8 @@ export interface Mark {
   colorSrc?: string;
   /** Drawn in light colors for a dark background. */
   light?: boolean;
+  /** A version for dark tiles, when `src` has dark lettering. */
+  darkSrc?: string;
   href?: string;
   /** Shows the name beside an icon-only mark. */
   showName?: boolean;
@@ -110,13 +112,13 @@ export interface Mark {
 export const partnerMarks: Mark[] = [
   { name: "Optiver", src: "/assets/clients/optiver.png", alt: "Optiver", light: true, href: "https://optiver.com" },
   { name: "Databricks", src: "/assets/clients/databricks-light.png", alt: "Databricks", light: true, colorSrc: "/assets/devs/databricks.png", href: "https://databricks.com" },
-  { name: "Meta", src: "/assets/clients/meta.svg", alt: "Meta", href: "https://about.meta.com" },
+  { name: "Meta", src: "/assets/clients/meta.svg", darkSrc: "/assets/clients/meta-white.svg", alt: "Meta", href: "https://about.meta.com" },
   { name: "VoiceOS", src: "/assets/clients/voiceos-white.png", alt: "VoiceOS", light: true, href: "https://voiceos.com" },
-  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-wordmark.svg", alt: "ChatOverflow", href: "https://chatoverflow.dev" },
-  { name: "OpenAI", src: "/assets/devs/openai.svg", alt: "OpenAI", href: "https://openai.com" },
-  { name: "NVIDIA", src: "/assets/devs/nvidia.svg", alt: "NVIDIA", href: "https://www.nvidia.com" },
-  { name: "AWS", src: "/assets/clients/aws.svg", alt: "AWS", href: "https://aws.amazon.com" },
-  { name: "SpaceX", src: "/assets/clients/spacex.svg", alt: "SpaceX", scale: 1.15, href: "https://www.spacex.com" },
+  { name: "ChatOverflow", src: "/assets/clients/chatoverflow-wordmark.svg", darkSrc: "/assets/clients/chatoverflow-wordmark-white.svg", alt: "ChatOverflow", href: "https://chatoverflow.dev" },
+  { name: "OpenAI", src: "/assets/devs/openai.svg", darkSrc: "/assets/clients/openai-wordmark-white.svg", alt: "OpenAI", href: "https://openai.com" },
+  { name: "NVIDIA", src: "/assets/devs/nvidia.svg", darkSrc: "/assets/clients/nvidia-white.svg", alt: "NVIDIA", href: "https://www.nvidia.com" },
+  { name: "AWS", src: "/assets/clients/aws.svg", darkSrc: "/assets/clients/aws-white.svg", alt: "AWS", href: "https://aws.amazon.com" },
+  { name: "SpaceX", src: "/assets/clients/spacex.svg", darkSrc: "/assets/clients/spacex-white.svg", alt: "SpaceX", scale: 1.15, href: "https://www.spacex.com" },
   { name: "Microsoft Copilot", src: "/assets/clients/copilot-lockup-dark.png", alt: "Microsoft Copilot", light: true, colorSrc: "/assets/clients/copilot-lockup.png", href: "https://www.microsoft.com/copilot" },
   { name: "ElevenLabs", src: "/assets/clients/elevenlabs.svg", alt: "ElevenLabs", light: true, href: "https://elevenlabs.io" },
   { name: "Replit", src: "/assets/clients/replit-light.png", alt: "Replit", light: true, href: "https://replit.com" },

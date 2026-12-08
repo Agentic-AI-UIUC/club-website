@@ -9,6 +9,7 @@ interface Mark {
   src: string | null;
   colorSrc?: string;
   light?: boolean;
+  darkSrc?: string;
   href?: string;
   scale?: number;
   /** Shows the name beside an icon-only mark so the tile can be read. */
@@ -21,7 +22,7 @@ interface Props {
   columns?: number;
   /** Slimmer tiles for a strip that supports a section instead of leading it. */
   compact?: boolean;
-  /** White logos on dark tiles; a tile turns light and shows brand colors on hover or focus. */
+  /** Dark tiles with each logo's dark-background version. */
   band?: boolean;
   /** Area each logo gets; raise it when the tiles are wider. */
   area?: number;
@@ -36,6 +37,7 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
   <ul class="marks__grid">
     {marks.map((mark) => {
       const Tile = mark.href ? "a" : "div";
+      const file = band ? (mark.darkSrc ?? mark.src) : (mark.colorSrc ?? mark.src);
       return (
         <li class="marks__item">
           <Tile
@@ -44,11 +46,11 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
             target={mark.href ? "_blank" : undefined}
             rel={mark.href ? "noopener" : undefined}
           >
-            {mark.colorSrc || mark.src ? (
+            {file ? (
               <img
-                class:list={["marks__img", { "is-light": !mark.colorSrc && mark.light }]}
-                src={mark.colorSrc ?? mark.src}
-                style={`--logo-h: ${Math.round(height((mark.colorSrc ?? mark.src) as string) * (mark.scale ?? 1))}px`}
+                class:list={["marks__img", { "is-light": !band && !mark.colorSrc && mark.light }]}
+                src={file}
+                style={`--logo-h: ${Math.round(height(file) * (mark.scale ?? 1))}px`}
                 alt={mark.name}
                 loading="lazy"
               />
@@ -122,7 +124,7 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     height: 72px;
     padding: 0 var(--s-3, 12px);
   }
-  /* white logos on dark tiles; the one under the pointer or focus turns light and takes its brand colors */
+  /* dark tiles: each logo uses its dark-background file, so brand colors show with light lettering */
   .marks--band .marks__grid {
     --gap: var(--s-2, 8px);
   }
@@ -130,20 +132,6 @@ const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.c
     height: 80px;
     background: var(--p-surface);
     border-radius: 8px;
-    transition: background-color 160ms ease-out;
-  }
-  .marks--band .marks__img {
-    filter: brightness(0) invert(1);
-  }
-  .marks--band .marks__tile:is(:hover, :focus-visible) {
-    background: var(--p-chip);
-    box-shadow: none;
-  }
-  .marks--band .marks__tile:is(:hover, :focus-visible) .marks__img {
-    filter: none;
-  }
-  .marks--band .marks__tile:is(:hover, :focus-visible) .marks__img.is-light {
-    filter: invert(1) hue-rotate(180deg);
   }
   /* an icon with its name beside it: keep the icon whole and let the name size down */
   .marks__tile:has(.marks__name) .marks__img {
