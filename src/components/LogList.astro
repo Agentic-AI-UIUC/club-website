@@ -1,0 +1,30 @@
+---
+import Entry from "./Entry.astro";
+import { sortEntries, type Entry as LogEntry } from "../lib/log";
+
+interface Props {
+  entries: LogEntry[];
+  now: Date;
+  photoHeight?: string;
+  label: string;
+}
+
+const { entries, now, photoHeight, label } = Astro.props;
+---
+
+<ol class="log" data-log aria-label={label}>
+  {sortEntries(entries).map((entry) => <Entry entry={entry} now={now} photoHeight={photoHeight} />)}
+</ol>
+
+<script>
+  import { initLog } from "../scripts/log-client";
+  initLog();
+</script>
+
+<style>
+  .log {
+    list-style: none;
+    margin: var(--s-6, 32px) 0 0;
+    padding: 0;
+  }
+</style>

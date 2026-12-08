@@ -1,11 +1,26 @@
 .DS_Store
-# specs/plans/agent docs stay local — never committed
+
+# superpowers
 docs/design/
 docs/plans/
 docs/superpowers/
-CLAUDE.md
-AGENTS.md
 *-spec.md
 *-plan.md
+
+# claude
 .claude/memory/
+
+# vercel
 .vercel
+
+# impeccable
+.impeccable/
+PRODUCT.md
+
+# spartan
+.planning/
+
+# build
+node_modules/
+dist/
+.astro/

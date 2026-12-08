@@ -1,0 +1,210 @@
+---
+import { getImage } from "astro:assets";
+import venue from "../assets/photos/scd-night.png";
+import { events } from "../data/events";
+
+const venuePhoto = { src: (await getImage({ src: venue, width: 900, format: "webp" })).src, alt: "Siebel Center for Design at night" };
+const ids = ["2026-10-26-openai", "2026-11-06-replit", "2026-10-12-microsoft-copilot", "2026-09-21-optiver"];
+const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
+const posters = ids.map((id) => {
+  const event = events.find((e) => e.id === id)!;
+  const date = new Date(`${event.date}T00:00:00Z`);
+  return {
+    event,
+    month: month.format(date),
+    day: date.getUTCDate(),
+    host: event.client?.split(" · ")[0],
+    photo: event.photo ?? venuePhoto,
+  };
+});
+---
+
+<div class="wall">
+  <ul class="wall__posters" aria-label="Events this semester">
+    {
+      posters.map(({ event, month, day, host, photo }, i) => (
+        <li class="poster" style={`--i: ${i}`}>
+          <button class="poster__flip" type="button" aria-pressed="false">
+            <span class="poster__face poster__front">
+              <span class="poster__date">
+                <span class="poster__month">{month}</span>
+                <span class="poster__day">{day}</span>
+              </span>
+              <span class="poster__host">{host}</span>
+              <span class="poster__meta">
+                {event.kind}
+                {event.guests && <> · {event.guests} people</>}
+              </span>
+            </span>
+            <span class="poster__face poster__back">
+              <img src={photo.src} alt={photo.alt} width="540" height="720" loading="lazy" decoding="async" />
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="wall__hint">Pick a poster to see the room</p>
+</div>
+
+<script>
+  const posters = [...document.querySelectorAll<HTMLButtonElement>(".poster__flip")];
+  for (const poster of posters) {
+    poster.addEventListener("click", () => {
+      const open = poster.getAttribute("aria-pressed") === "true";
+      for (const other of posters) other.setAttribute("aria-pressed", "false");
+      poster.setAttribute("aria-pressed", String(!open));
+    });
+  }
+</script>
+
+<style>
+  .wall {
+    margin-top: var(--s-7, 48px);
+  }
+  .wall__posters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3, 12px);
+  }
+  .poster {
+    --tilt: calc((var(--i) - 1.5) * 2.5deg);
+    container-type: inline-size;
+    perspective: 900px;
+    transform: rotate(var(--tilt));
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .poster:has(.poster__flip[aria-pressed="true"]),
+  .poster:focus-within {
+    z-index: 2;
+    transform: rotate(0deg) scale(1.04);
+  }
+  .poster__flip {
+    all: unset;
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .poster__flip[aria-pressed="true"] {
+    transform: rotateY(180deg);
+  }
+  .poster__flip:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 4px;
+  }
+  .poster__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 4px;
+    backface-visibility: hidden;
+    box-shadow: 0 14px 28px -12px rgb(0 0 0 / 0.7);
+  }
+  .poster__front {
+    padding: 9cqw;
+    background: var(--p-ink);
+    color: var(--p-bg);
+  }
+  .poster:nth-child(4n + 1) .poster__front {
+    background: var(--p-accent);
+    color: var(--p-accent-ink);
+  }
+  .poster:nth-child(4n + 3) .poster__front {
+    background: var(--p-surface);
+    color: var(--p-ink);
+    outline: 1px solid color-mix(in srgb, var(--p-ink) 22%, transparent);
+    outline-offset: -1px;
+  }
+  .poster__date {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.82;
+  }
+  .poster__month {
+    font-size: 17cqw;
+  }
+  .poster__day {
+    font-size: 58cqw;
+  }
+  .poster__host {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13cqw;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .poster__meta {
+    margin-top: var(--s-2, 8px);
+    font-family: var(--font-mono);
+    font-size: max(11px, 6cqw);
+    text-transform: uppercase;
+  }
+  .poster__back {
+    transform: rotateY(180deg);
+    background: var(--p-surface);
+  }
+  .poster__back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .wall__hint {
+    margin: var(--s-4, 16px) 0 0;
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .poster:hover {
+      z-index: 2;
+      transform: rotate(0deg) scale(1.04);
+    }
+    .poster:hover .poster__flip {
+      transform: rotateY(180deg);
+    }
+  }
+  /* beside the headline's short second line, the posters overlap like a pasted wall */
+  @media (min-width: 1100px) {
+    .wall {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: min(47vw, 700px);
+      margin: 0;
+    }
+    .wall__posters {
+      display: flex;
+      gap: 0;
+    }
+    .poster {
+      flex: 1 1 0;
+      --tilt: calc((var(--i) - 1.5) * 4deg);
+      transform: translateY(calc(abs(var(--i) - 1.5) * 10px)) rotate(var(--tilt));
+    }
+    .poster + .poster {
+      margin-left: -3%;
+    }
+    .wall__hint {
+      text-align: right;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .poster,
+    .poster__flip {
+      transition: none;
+    }
+  }
+</style>

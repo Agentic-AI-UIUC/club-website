@@ -1,0 +1,185 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { workedAt } from "../data/site";
+import { logoHeight, logoRatio } from "../lib/logo";
+
+interface Mark {
+  name: string;
+  src: string | null;
+  colorSrc?: string;
+  light?: boolean;
+  darkSrc?: string;
+  darkInvert?: boolean;
+  paper?: boolean;
+  href?: string;
+  scale?: number;
+  /** Shows the name beside an icon-only mark so the tile can be read. */
+  showName?: boolean;
+}
+
+interface Props {
+  heading?: string;
+  marks?: Mark[];
+  columns?: number;
+  /** Slimmer tiles for a strip that supports a section instead of leading it. */
+  compact?: boolean;
+  /** Dark tiles with each logo's dark-background version. */
+  band?: boolean;
+  /** Area each logo gets; raise it when the tiles are wider. */
+  area?: number;
+}
+
+const { heading, marks = workedAt, columns = 8, compact = false, band = false, area = 4400 } = Astro.props;
+const height = (src: string) => logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), area, 64);
+---
+
+<div class:list={["marks", { "marks--compact": compact, "marks--band": band }]} style={`--cols: ${columns}`}>
+  {heading && <p class="marks__heading">{heading}</p>}
+  <ul class="marks__grid">
+    {marks.map((mark) => {
+      const Tile = mark.href ? "a" : "div";
+      const file = band ? (mark.darkSrc ?? mark.src) : (mark.colorSrc ?? mark.src);
+      return (
+        <li class="marks__item">
+          <Tile
+            class:list={["marks__tile", { "marks__tile--paper": mark.paper }]}
+            href={mark.href}
+            target={mark.href ? "_blank" : undefined}
+            rel={mark.href ? "noopener" : undefined}
+          >
+            {file ? (
+              <img
+                class:list={["marks__img", { "is-light": band ? mark.darkInvert : !mark.colorSrc && mark.light }]}
+                src={file}
+                style={`--logo-h: ${Math.round(height(file) * (mark.scale ?? 1))}px`}
+                alt={mark.name}
+                loading="lazy"
+              />
+            ) : (
+              <span class="marks__name">{mark.name}</span>
+            )}
+            {mark.showName && (mark.colorSrc || mark.src) && <span class="marks__name">{mark.name}</span>}
+          </Tile>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  .marks__heading {
+    margin: 0 0 var(--s-3, 12px);
+    color: var(--p-ink);
+  }
+  /* flex, not grid, so a short last row sits centred */
+  .marks__grid {
+    --gap: var(--s-3, 12px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+  }
+  .marks__item {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    min-width: 0;
+  }
+  .marks__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2, 8px);
+    height: 104px;
+    padding: 0 var(--s-3, 12px);
+    background: var(--p-chip);
+    border-radius: var(--r-md, 12px);
+    text-decoration: none;
+    transition: box-shadow 160ms ease-out;
+  }
+  a.marks__tile:hover {
+    box-shadow: 0 0 0 2px var(--p-accent);
+  }
+  a.marks__tile:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 2px;
+  }
+  .marks__img {
+    height: var(--logo-h);
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    object-fit: contain;
+  }
+  /* white logo files: flip to dark for the light chip but keep their brand hues */
+  .marks__img.is-light {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  .marks__name {
+    font-weight: 700;
+    color: #0e0e0c;
+    white-space: nowrap;
+  }
+  .marks--compact .marks__tile {
+    height: 72px;
+    padding: 0 var(--s-3, 12px);
+  }
+  /* dark tiles: each logo uses its dark-background file, so brand colors show with light lettering */
+  .marks--band .marks__grid {
+    --gap: var(--s-2, 8px);
+  }
+  .marks--band .marks__tile {
+    height: 80px;
+    background: var(--p-surface);
+    border-radius: 8px;
+  }
+  .marks--band .marks__tile--paper {
+    background: var(--p-chip);
+  }
+  .marks--band .marks__img {
+    max-height: 52px;
+  }
+  /* an icon with its name beside it: keep the icon whole and let the name size down */
+  .marks__tile:has(.marks__name) .marks__img {
+    flex-shrink: 0;
+  }
+  .marks__img + .marks__name {
+    font-size: 13px;
+  }
+  .marks--compact .marks__img {
+    height: calc(var(--logo-h) * 0.72);
+  }
+  @media (max-width: 1023px) {
+    .marks__item {
+      flex-basis: calc((100% - 3 * var(--gap)) / 4);
+    }
+  }
+  @media (max-width: 639px) {
+    .marks__item {
+      flex-basis: calc((100% - 2 * var(--gap)) / 3);
+    }
+    .marks__tile {
+      height: 72px;
+      padding: 0 var(--s-3, 12px);
+    }
+    .marks__img {
+      height: calc(var(--logo-h) * 0.7);
+    }
+    .marks--compact .marks__tile {
+      height: 60px;
+    }
+    .marks__name {
+      font-size: 11px;
+    }
+    .marks--compact .marks__img {
+      height: calc(var(--logo-h) * 0.55);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marks__tile {
+      transition: none;
+    }
+  }
+</style>

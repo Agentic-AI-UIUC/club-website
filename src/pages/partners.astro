@@ -1,0 +1,198 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { events } from "../data/events";
+import { meta, partnerMarks, partnerStories } from "../data/site";
+import { logoHeight, logoRatio } from "../lib/logo";
+
+const mark = (name: string) => partnerMarks.find((m) => m.name === name);
+const stories = partnerStories.filter((s) => s.featured).sort(
+  (a, b) => partnerMarks.findIndex((m) => m.name === a.names[0]) - partnerMarks.findIndex((m) => m.name === b.names[0]),
+);
+const logoSrc = (name: string) => {
+  const m = mark(name);
+  return (m?.colorSrc ?? m?.src) as string;
+};
+const logoH = (name: string, area: number, max: number) => {
+  const src = logoSrc(name);
+  const h = logoHeight(logoRatio(readFileSync(join(process.cwd(), "public", src)), src), area, max);
+  return Math.round(h * (mark(name)?.scale ?? 1));
+};
+
+const photoFor = (names: string[]) => events.find((e) => e.photo && names.some((n) => e.client?.includes(n)))?.photo;
+// cards with a photo share the top row; the ones without sit wider underneath
+stories.sort((a, b) => Number(!photoFor(a.names)) - Number(!photoFor(b.names)));
+
+const services = [
+  { title: "Host a build night", text: "Bring your platform on a Monday and students build AI agents with it." },
+  { title: "Build and deploy", text: "A staffed team ships it in a semester." },
+  { title: "Agents and integrations", text: "Voice, MCP and the tools you already use." },
+  { title: "Talks and recruiting", text: "Meet students at a talk or recruiting event." },
+];
+---
+
+<Base title={meta.partners.title} description={meta.partners.description} current="partners">
+  <PageHeader
+    title="Bring us your platform"
+    lead="Put your platform in front of up to 72 builders in one night, or bring a problem and a student team will build it with you over a semester."
+  />
+
+  <section class="section" id="ways" aria-labelledby="ways-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ways-h">Ways to work with us</h2>
+      </div>
+      <ul class="ledger">
+        {services.map((s) => (
+          <li class="ledger__row services__row">
+            <h3 class="ledger__title">{s.title}</h3>
+            <p class="ledger__text">{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="stories" aria-labelledby="stories-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stories-h">What partners have done with us</h2>
+      </div>
+      <ul class="stories">
+        {stories.map((story) => {
+          const photo = photoFor(story.names);
+          return (
+            <li class:list={["card story", { "story--text": !photo }]}>
+              {photo && <img class="story__photo" src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />}
+              <div class="story__body">
+                <div class="story__head">
+                  <span class="story__logos">
+                    {story.names.map((name) => (
+                      <img
+                        class:list={{ "is-light": !mark(name)?.colorSrc && mark(name)?.light }}
+                        src={logoSrc(name)}
+                        alt={name}
+                        style={`height: ${logoH(name, 1800, 28)}px`}
+                        loading="lazy"
+                      />
+                    ))}
+                  </span>
+                  <span class="story__when">{story.when}</span>
+                </div>
+                {story.stat && <p class="story__stat">{story.stat}</p>}
+                <p class="story__text">{story.text}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="more-link">See every past event on the <a href="/schedule">schedule</a> and our client work on the <a href="/projects">projects page</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .services__row {
+    grid-template-columns: 18rem minmax(0, 1fr);
+  }
+  @media (max-width: 767px) {
+    .services__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .stories {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gutter, 24px);
+  }
+  .story--text {
+    grid-column: span 2;
+  }
+  .story {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+  .story__photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .story__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3, 12px);
+    padding: var(--s-5, 24px);
+  }
+  .story__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3, 12px);
+  }
+  .story__logos {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3, 12px);
+    padding: 8px 12px;
+    background: var(--p-chip);
+    border-radius: var(--r-sm, 8px);
+  }
+  .story__logos img {
+    width: auto;
+  }
+  .story__logos img.is-light {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  .story__when {
+    font-family: var(--font-mono);
+    font-size: var(--t-small, 14px);
+    color: var(--p-muted);
+  }
+  .story__stat {
+    margin: var(--s-2, 8px) 0 0;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(44px, 3.4vw, 60px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--p-ink);
+  }
+  .story__text {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .more-link {
+    margin: var(--s-5, 24px) 0 0;
+  }
+  .more-link a {
+    text-decoration: underline 2px var(--p-accent);
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 1023px) {
+    .stories {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .story--text {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 639px) {
+    .stories {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { initLog } from "../scripts/log-client";
+  // the closing band's copy-address button gets its click handler here
+  initLog();
+</script>

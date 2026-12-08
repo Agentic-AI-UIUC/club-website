@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { getImage } from "astro:assets";
+import PageHeader from "../components/PageHeader.astro";
+import venue from "../assets/photos/scd-night.png";
+import LogList from "../components/LogList.astro";
+import { events, nextBuildNight } from "../data/events";
+import { meta } from "../data/site";
+import { nextBuildNightText, type Entry as LogEntry } from "../lib/log";
+
+const now = new Date();
+const nextText = nextBuildNightText(nextBuildNight, now);
+const dated = nextText !== nextBuildNightText(null, now);
+
+const venueAlt = "Siebel Center for Design at night";
+const venuePhoto = { src: (await getImage({ src: venue, width: 1600, format: "webp" })).src, alt: venueAlt };
+
+const rows: LogEntry[] = events.map((e) => ({
+  ...e,
+  photo: e.photo ?? (e.id === "2026-10-12-microsoft-copilot" ? venuePhoto : undefined),
+}));
+---
+
+<Base title={meta.schedule.title} description={meta.schedule.description} current="schedule">
+  <PageHeader
+    title="Every Monday, something new to build with"
+    keep="something new to build with"
+    lead="Each week centers on a new AI tool, like a company's platform or a new model, and up to 72 people show up to build AI agents with it. Companies also come in for talks and recruiting events."
+  >
+    <p slot="meta" class="page-hero__meta">{dated ? `Next build night: ${nextText}` : nextText}</p>
+  </PageHeader>
+
+  <section class="section" id="fall" aria-labelledby="fall-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="fall-h">Fall 2026</h2>
+        <p class="t-lead">{events.length} events this semester, newest first. Most build nights were on Mondays; a few moved to Thursday or Friday to fit the schedule.</p>
+      </div>
+      <LogList entries={rows} now={now} label="Fall 2026 events" photoHeight="320px" />
+    </div>
+  </section>
+
+</Base>
